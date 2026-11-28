@@ -1,5 +1,5 @@
 /* Service Worker - TopGrammar PWA */
-var CACHE_NAME = 'tg-v66-suneung-top1-202611241108';
+var CACHE_NAME = 'tg-v67-final-jido-202611282358';
 var HOME_BUILD = '20260920-note59';
 
 self.addEventListener('message', function (event) {

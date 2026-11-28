@@ -156,7 +156,7 @@
   var P100 = '20', OVER90 = '47', MOCK100 = '4', MOCKBY = '고1 2·고2 1·고3 1명';
   var now = Date.now();
   if (now < START || now >= UNTIL) return;
-  var HASH = /^#(exam-results|suneung-results)$/;
+  var HASH = /^#(exam-results|suneung-results|final-results)$/;
   if (HASH.test(location.hash)) return;
   function get(store, k) { try { return window[store].getItem(k); } catch (e) { return null; } }
   function set(store, k, v) { try { window[store].setItem(k, v); } catch (e) {} }

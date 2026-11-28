@@ -156,7 +156,7 @@
   var S = [{"school": "백양고", "grade": 3, "surname": "문", "score": 100}, {"school": "서정고", "grade": 3, "surname": "권", "score": 97}, {"school": "서정고", "grade": 3, "surname": "윤", "score": 94}];                            // [{school, grade, surname, score}] — 첫 줄이 만점(가운데 형광 메달)
   var now = Date.now();
   if (now < START || now >= UNTIL) return;
-  var HASH = /^#(exam-results|suneung-results)$/;   // 첫 화면 결과 구획으로 바로 들어온 사람에게는 띄우지 않는다
+  var HASH = /^#(exam-results|suneung-results|final-results)$/;   // 첫 화면 결과 구획으로 바로 들어온 사람에게는 띄우지 않는다
   if (HASH.test(location.hash)) return;
   function get(store, k) { try { return window[store].getItem(k); } catch (e) { return null; } }
   function set(store, k, v) { try { window[store].setItem(k, v); } catch (e) {} }

@@ -1560,6 +1560,73 @@ html:not(.light) .tgm-big__v{color:#e4ff3a;}
 .tgsn__step{background:linear-gradient(180deg,#38607f 0,#2a4864 20px,#203b54 62%,#1a3147 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 1px 0 0 rgba(255,255,255,.07),inset -1px 0 0 rgba(0,0,0,.28),inset 0 -26px 28px -22px rgba(0,0,0,.35)}
 .tgsn__p--1 .tgsn__step{background:linear-gradient(180deg,#416a8f 0,#30526f 22px,#26475f 62%,#1d3a54 100%)}
 </style>
+<style id="tgf-style">
+/* ===== 2026학년도 2학기 기말고사 첫 결과 (tgf-) · 2026-11-28
+   위 수능 구획(남색×형광)과 아래 2학기 중간 구획(자기빛) 사이 — 밝은 청회색 면 · 남색 카드 1 + 흰 카드 1
+   형광 #e4ff3a 는 100점 표지·강조 밑줄·라벨에만 · 남색 면 위 반투명 형광 금지(팝업 검토 교훈) */
+.tgf{--neon:#e4ff3a;--ink:#192f43;--sub:#46525e;--line:#d6dfe7;--silver:#cfdae3;position:relative;padding:88px 24px 80px;scroll-margin-top:88px;color:var(--ink);word-break:keep-all;overflow-wrap:break-word;background:radial-gradient(900px 420px at 10% 0%,#e8f0f6 0%,rgba(232,240,246,0) 70%),linear-gradient(180deg,#f6f9fb 0%,#fff 100%)}
+.tgf *{box-sizing:border-box}
+.tgf__in{max-width:1080px;margin:0 auto}
+.tgf__head{text-align:center;max-width:780px;margin:0 auto 44px}
+.tgf__eyebrow{display:inline-flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 18px;font-size:15px;font-weight:800;letter-spacing:.01em;color:var(--ink)}
+.tgf__new{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:var(--neon);border-radius:999px;padding:5px 12px 5px 10px;font-size:13px;font-weight:900;letter-spacing:.08em;line-height:1.2}
+.tgf__new:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--neon)}
+.tgf__h{margin:0 0 14px;font-size:clamp(30px,4.2vw,46px);line-height:1.24;font-weight:800;letter-spacing:-.035em;color:var(--ink)}
+.tgf__h em{font-style:normal;padding:0 4px;background:linear-gradient(180deg,transparent 56%,var(--neon) 56%,var(--neon) 92%,transparent 92%)}
+.tgf-nw{white-space:nowrap}
+.tgf__lead{margin:0;font-size:17px;line-height:1.75;color:var(--sub);text-wrap:balance}
+.tgf__grid{display:grid;grid-template-columns:7fr 5fr;gap:24px;align-items:stretch}
+.tgf-c{position:relative;border-radius:24px;padding:30px 32px 28px;display:flex;flex-direction:column;margin:0}
+.tgf-c__sch{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:15px;font-weight:800;letter-spacing:-.01em;line-height:1.3}
+.tgf-c__sch i{font-style:normal;font-size:13px;font-weight:900;letter-spacing:.04em;border-radius:6px;padding:4px 8px;line-height:1.1}
+.tgf-c__h{margin:0 0 24px;font-size:clamp(25px,2.7vw,32px);line-height:1.28;font-weight:800;letter-spacing:-.03em}
+.tgf-mk{font-size:max(13.5px,.8em);font-weight:600;letter-spacing:.08em;margin-left:1px;vertical-align:.06em}
+.tgf-c--a{color:#fff;background:radial-gradient(520px 300px at 88% 0%,rgba(130,170,205,.22),rgba(130,170,205,0) 70%),linear-gradient(160deg,#1d3a54 0%,#132637 58%,#0b1824 100%);box-shadow:0 22px 48px rgba(19,38,55,.26)}
+.tgf-c--a .tgf-c__sch{color:#fff}
+.tgf-c--a .tgf-c__sch i{background:var(--neon);color:var(--ink)}
+.tgf-c--a .tgf-c__h{color:#fff}
+.tgf-c--a .tgf-c__h em{font-style:normal;color:var(--neon)}
+.tgf-c--a .tgf-mk{color:var(--silver)}
+.tgf-a{display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center}
+.tgf-seals{display:grid;grid-template-columns:repeat(3,56px);gap:10px;margin:0;padding:0;list-style:none}
+.tgf-seals li{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:900;letter-spacing:-.02em;line-height:1;font-variant-numeric:lining-nums tabular-nums}
+.tgf-seals .is100{background:radial-gradient(circle at 38% 32%,#f2ff9a 0%,#e4ff3a 60%,#d3f222 100%);color:var(--ink);box-shadow:0 0 0 3px #10202f,0 0 0 4.5px var(--neon)}
+.tgf-seals .is90{color:var(--silver);border:1.5px solid rgba(207,218,227,.65)}
+.tgf-a__list{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+.tgf-a__list li{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:800;color:#fff;letter-spacing:-.01em;line-height:1.2}
+.tgf-a__t{display:inline-grid;place-items:center;min-width:44px;height:26px;border-radius:999px;background:var(--neon);color:var(--ink);font-size:13px;font-weight:900;letter-spacing:0}
+.tgf-a__all{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:26px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.16);font-size:14.5px;font-weight:600;line-height:1.5;color:#dbe5ec}
+.tgf-a__d{display:inline-block;width:10px;height:10px;border-radius:50%;margin-left:4px}
+.tgf-a__d:first-child{margin-left:0}
+.tgf-a__d--100{background:var(--neon)}
+.tgf-a__d--90{border:1.5px solid var(--silver)}
+.tgf-c--b{background:#fff;border:1.5px solid var(--ink);box-shadow:0 18px 40px rgba(25,47,67,.10)}
+.tgf-c--b .tgf-c__sch{color:var(--ink)}
+.tgf-c--b .tgf-c__sch i{background:var(--ink);color:var(--neon)}
+.tgf-c--b .tgf-c__h{color:var(--ink)}
+.tgf-c--b .tgf-c__h em{font-style:normal;padding:0 3px;background:linear-gradient(180deg,transparent 54%,var(--neon) 54%,var(--neon) 94%,transparent 94%)}
+.tgf-c--b .tgf-mk{color:var(--sub)}
+.tgf-b__tag{display:inline-block;align-self:flex-start;margin:0 0 10px;padding:3px 10px;border:1.5px solid var(--ink);border-radius:999px;font-size:13px;font-weight:800;line-height:1.3;color:var(--ink);letter-spacing:.02em}
+.tgf-streak{position:relative;display:flex;justify-content:space-between;max-width:250px;margin:0 0 28px;padding:0;list-style:none}
+.tgf-streak:before{content:"";position:absolute;left:28px;right:28px;top:50%;height:2px;margin-top:-1px;background:repeating-linear-gradient(90deg,var(--ink) 0 6px,transparent 6px 11px)}
+.tgf-streak li{position:relative;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--neon);font-size:15px;font-weight:900;line-height:1;box-shadow:0 0 0 4px #fff,0 0 0 5.5px var(--ink)}
+.tgf-b__grp{display:flex;align-items:center;gap:16px;margin:auto 0 0;padding-top:20px;border-top:1px solid var(--line)}
+.tgf-b__n{flex:0 0 auto;font-size:17px;font-weight:800;color:var(--ink);line-height:1.1;white-space:nowrap}
+.tgf-b__nn{display:block;font-size:40px;letter-spacing:-.04em;margin-top:2px}
+.tgf-b__nn small{font-size:.65em;font-weight:800;letter-spacing:-.02em;margin-left:4px}
+.tgf-b__t{font-size:15px;font-weight:600;line-height:1.55;color:var(--sub)}
+.tgf-b__t strong{display:inline-block;margin-top:2px;font-size:18px;font-weight:800;color:var(--ink);padding:0 2px;background:linear-gradient(180deg,transparent 58%,var(--neon) 58%,var(--neon) 92%,transparent 92%)}
+.tgf__fine{max-width:900px;margin:28px auto 0;font-size:13px;line-height:1.8;color:var(--sub);text-align:center}
+@media (max-width:900px){.tgf{padding:72px 20px 64px}.tgf__grid{grid-template-columns:1fr;max-width:620px;margin:0 auto}}
+@media (max-width:560px){.tgf{padding:52px 16px 48px}.tgf__head{margin-bottom:30px}.tgf__h{font-size:28px}.tgf__lead{font-size:15.5px}.tgf__eyebrow{font-size:14px;gap:8px}.tgf-c{padding:24px 20px 22px;border-radius:20px}.tgf-c__h{font-size:24px;margin-bottom:20px}.tgf-a{gap:18px}.tgf-seals{grid-template-columns:repeat(3,44px);gap:7px}.tgf-seals li{width:44px;height:44px;font-size:13px}.tgf-a__list li{font-size:18px;gap:9px}.tgf-a__t{min-width:40px;height:24px;font-size:13px}.tgf-streak{max-width:220px}.tgf-streak li{width:50px;height:50px;font-size:14px}.tgf-b__nn{font-size:34px}.tgf__fine{text-align:left;font-size:14px;line-height:1.75}}
+@media (max-width:360px){.tgf-seals{grid-template-columns:repeat(3,40px);gap:6px}.tgf-seals li{width:40px;height:40px;font-size:13px}.tgf-a{gap:14px}}
+/* 원장 소개 띠 — 중학교 전교회장 · 고등학교 전교 부회장 출신 동기부여 전문가 (2026-11-28) */
+.tg-director__b .tg-director__lead{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:4px 0 16px;padding:12px 18px 12px 12px;border-radius:14px;background:linear-gradient(135deg,#1d3a54 0%,#132637 100%);color:#fff;font-size:16px;font-weight:700;line-height:1.5;letter-spacing:-.01em;box-shadow:0 10px 24px rgba(19,38,55,.18)}
+.tg-director__lead-k{flex:0 0 auto;font-size:13px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:#192f43;background:#e4ff3a;border-radius:999px;padding:4px 10px;line-height:1.2}
+.tg-director__lead-t{color:#fff;word-break:keep-all}
+.tg-director__lead strong{color:#e4ff3a;font-weight:800}
+@media(max-width:880px){.tg-director__b .tg-director__lead{font-size:15px;padding:11px 14px 11px 11px}}
+</style>
 </head>
 <svg aria-hidden="true" focusable="false" style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol fill="none" id="ic-phone" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5Z"></path></symbol>
@@ -1908,6 +1975,35 @@ html:not(.light) .tgm-big__v{color:#e4ff3a;}
 <p class="tgsn__fine">2026. 11. 21. 게시 · 공식 성적 통지 전에 집계한 가채점 점수입니다. 게재 내용의 수정·삭제를 원하시면 학원으로 연락 주십시오.</p>
 </div>
 </section>
+<!-- ===== 2026학년도 2학기 기말고사 첫 결과 — 지도중 (2026-11-28 · _final_1128/final_2026_2fin.json · tgf-) ===== -->
+<section aria-labelledby="tgf-h" class="tgf" id="final-results">
+<div class="tgf__in">
+<header class="tgf__head">
+<p class="tgf__eyebrow"><span class="tgf__new">NEW</span>2026학년도 2학기 기말고사 · 첫 결과</p>
+<h2 class="tgf__h" id="tgf-h">탑그래머 <span class="tgf-nw">지도중 3학년</span> <em>9명 전원</em><br/> 영어 90점 이상</h2>
+<p class="tgf__lead">기말고사 학교 내신 영어 결과가 학교별로 들어오고 있습니다. 가장 먼저 도착한 지도중학교 결과를 전합니다.</p>
+</header>
+<div class="tgf__grid">
+<article aria-labelledby="tgf-a-h" class="tgf-c tgf-c--a">
+<p class="tgf-c__sch"><i>중3</i>지도중학교 3학년 · 9명</p>
+<h3 class="tgf-c__h" id="tgf-a-h">영어 100점 <em>3명</em></h3>
+<div class="tgf-a">
+<ul aria-hidden="true" class="tgf-seals"><li class="is100">100</li><li class="is100">100</li><li class="is100">100</li><li class="is90">90+</li><li class="is90">90+</li><li class="is90">90+</li><li class="is90">90+</li><li class="is90">90+</li><li class="is90">90+</li></ul>
+<ul aria-label="지도중학교 3학년 영어 100점 학생" class="tgf-a__list"><li><span class="tgf-a__t">100</span><span class="tgf-a__nm">남<span class="tgf-mk">○○</span></span></li><li><span class="tgf-a__t">100</span><span class="tgf-a__nm">조<span class="tgf-mk">○○</span></span></li><li><span class="tgf-a__t">100</span><span class="tgf-a__nm">박<span class="tgf-mk">○○</span></span></li></ul>
+</div>
+<p class="tgf-a__all"><span class="tgf-a__d tgf-a__d--100" aria-hidden="true"></span>100점 3명 <span class="tgf-a__d tgf-a__d--90" aria-hidden="true"></span>나머지 6명도 90점 이상</p>
+</article>
+<article aria-labelledby="tgf-b-h" class="tgf-c tgf-c--b">
+<p class="tgf-c__sch"><i>중2</i>지도중학교 2학년</p>
+<p class="tgf-b__tag">연속 기록</p>
+<h3 class="tgf-c__h" id="tgf-b-h">이<span class="tgf-mk">○○</span><br/> <em>3회 연속</em> 100점</h3>
+<ol aria-hidden="true" class="tgf-streak"><li>100</li><li>100</li><li>100</li></ol>
+<p class="tgf-b__grp"><span class="tgf-b__n">4명 중 <span class="tgf-b__nn">3명<small>이상</small></span></span><span class="tgf-b__t">탑그래머 지도중 2학년<br/><strong>100점 또는 97점</strong></span></p>
+</article>
+</div>
+<p class="tgf__fine">2026. 11. 29. 게시 · 2026학년도 2학기 기말고사 학교 내신 영어 성적 가운데 먼저 정리된 지도중학교 결과를 본원이 자체 집계한 것입니다. 인원은 본원 수강생 기준이며, 다른 학교·학년 결과는 정리되는 대로 싣습니다. ‘3회 연속 100점’은 본원이 자체 집계한 연속 기록입니다. 학교명은 재학 학교를 구분하기 위한 표기이며 해당 학교의 추천·제휴를 뜻하지 않습니다. 성적 결과는 학생별 학습 상황에 따라 다릅니다. 게재 내용의 수정·삭제를 원하시면 학원으로 연락 주십시오.</p>
+</div>
+</section>
 <!-- ===== 2026학년도 2학기 중간고사 결과 (2026-11-05 · results_2026_2mid.json 렌더) ===== -->
 <section aria-labelledby="tgr-h" class="tgr" id="exam-results">
 <div class="tgr__in">
@@ -2098,6 +2194,7 @@ html:not(.light) .tgm-big__v{color:#e4ff3a;}
 <div class="tg-director__b">
 <span class="tg-tcard__role">원장 · 대표강사</span>
 <h3>Grace 그래쌤 원장</h3>
+<p class="tg-director__lead"><span class="tg-director__lead-k">Leadership</span><span class="tg-director__lead-t">중학교 전교회장 · 고등학교 전교 부회장 출신 <strong>동기부여 전문가</strong></span></p>
 <div class="tg-director__sub">한국외대 서울캠퍼스 영어·불어 전공 · 영어영문학 석사 · 편입 3년 · 고3 20년+ · 대치동 그룹과외팀 출신</div>
 <p>대학편입 문법·독해 교수 출신으로, 대치동에서 서울대반 그룹과외팀을 이끌고 반포에서 의대 준비생 영어를 지도한 경력을 갖췄습니다. 자체 개발한 <strong>10단계 문법 암기공식</strong>·다의어 암기법·<strong>탑그래머 통찰독해</strong>로 학생 한 명 한 명을 직접 지도하며, 2011년부터 의대 2명을 비롯해 SKY·카이스트·홍익대 미대 등 명문대에 20명 이상을 합격시켜 왔습니다.</p>
 <p style="font-weight:600;color:var(--color-primary);">"모든 아이에게 위대함의 씨앗이 있다는 믿음으로, 안되면 될 때까지 끝까지 함께합니다."</p>
@@ -2345,7 +2442,7 @@ html:not(.light) .tgm-big__v{color:#e4ff3a;}
 </footer>
 <!-- 네이버 애널리틱스 (2026-08-06 · 방문 통계) — 국내 처리.
        개인정보처리방침 수탁자에 네이버(주) 명시. -->
-<script defer="True" src="full-preview.js?v=54"></script><script defer="True" src="visible-nav.js?v=55"></script><script defer="True" src="js/sw-register.js?v=7"></script><script defer="True" src="site-analytics.js?v=54"></script><script defer src="suneung-popup.js?v=202611241108"></script>
-<script defer src="results-popup.js?v=202611210422"></script>
+<script defer="True" src="full-preview.js?v=54"></script><script defer="True" src="visible-nav.js?v=55"></script><script defer="True" src="js/sw-register.js?v=7"></script><script defer="True" src="site-analytics.js?v=54"></script><script defer src="suneung-popup.js?v=202611282358"></script>
+<script defer src="results-popup.js?v=202611282358"></script>
 </body>
 </html>
