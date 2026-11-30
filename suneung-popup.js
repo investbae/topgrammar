@@ -145,13 +145,13 @@
   };
 })();
 /* 탑그래머 2027학년도 수능 영어(가채점) 팝업 v1 — apply.py 가 학생 값·기간·CSS 를 채워 suneung-popup.js 로 낸다.
-   기간: 2026-11-20 00:00 ~ 2026-12-11 00:00 KST · 한 방문(세션)에 한 번 · «7일간 보지 않기»=7일째 자정까지 · 결과 팝업(results-popup.js)과 키를 나눈다
+   기간: 2026-11-20 00:00 KST ~ 별도 지시까지(2026-11-30 박사님) · 한 방문(세션)에 한 번 · «7일간 보지 않기»=7일째 자정까지 · 결과 팝업(results-popup.js)과 키를 나눈다
    2026-11-20 박사님 «팝업창은 2개 모두 띄어주세요» → 결과 팝업과 함께 뜬다(넓은 PC 나란히 · 그 밖 차례). 잠금·키보드·초점은 공용 관리자(popup_mgr.js · window.__tgPopMgr)가 맡는다.
    구글 검색에서 휴대폰으로 들어온 첫 화면·검색 로봇은 본문을 가리지 않는 작은 띠(결과 팝업과 같은 정책) */
 (function () {
   'use strict';
   var START = new Date('2026-11-20T00:00:00+09:00').getTime();
-  var UNTIL = new Date('2026-12-11T00:00:00+09:00').getTime();
+  var UNTIL = Infinity;   // 자동 종료 없음 — 2026-11-30 박사님 «따로 이야기 하기 전까지 계속해서 뜨게». 끝낼 때만 날짜를 다시 넣는다
   var KEY = 'tg_pop_2027_suneung';
   var S = [{"school": "백양고", "grade": 3, "surname": "문", "score": 100}, {"school": "서정고", "grade": 3, "surname": "권", "score": 97}, {"school": "서정고", "grade": 3, "surname": "윤", "score": 94}];                            // [{school, grade, surname, score}] — 첫 줄이 만점(가운데 형광 메달)
   var now = Date.now();
@@ -216,7 +216,7 @@
   var scoreLine = S.map(function (s) { return s.score; }).join(' · ') + '점';
 
   function addCss() { if (document.getElementById('tgs-css')) return; var st = document.createElement('style'); st.id = 'tgs-css'; st.textContent = css; document.head.appendChild(st); }
-  function expire(fn) {                              // 열려 있는 채로 종료 시각(12/11 0시)을 넘기면 스스로 닫는다(R2 GPT)
+  function expire(fn) {                              // 종료 시각을 정해 두면 열린 채로 넘길 때 스스로 닫는다(지금은 종료 시각 없음)
     var left = UNTIL - Date.now();
     if (left <= 0) { fn(); return; }                 // 이미 지났으면 곧바로 닫는다(R3 GPT)
     if (left < 2147483647) setTimeout(fn, left);
@@ -277,7 +277,7 @@
         '</div>' +
         '<div class="tgs__body">' +
           '<a class="tgs__cta" href="leveltest.html"><span>레벨테스트 신청하기</span> <i aria-hidden="true">→</i></a>' +
-          '<p class="tgs__fine" id="tgs-fine">공식 성적 통지 전의 가채점 점수입니다.' + (NAMED ? ' 게재 내용의 수정·삭제를 원하시면 학원으로 연락 주십시오.' : '') + '</p>' +
+          '<p class="tgs__fine" id="tgs-fine">공식 성적 통지 전에 집계한 가채점 점수입니다.' + (NAMED ? ' 게재 내용의 수정·삭제를 원하시면 학원으로 연락 주십시오.' : '') + '</p>' +
         '</div>' +
         '<div class="tgs__foot">' +
           '<button type="button" data-week>7일간 보지 않기</button>' +

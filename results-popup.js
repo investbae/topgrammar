@@ -145,13 +145,13 @@
   };
 })();
 /* 탑그래머 2학기 중간고사 결과 팝업 v3(형광 노랑 × 남색 · 월계관 메달 · PC 560px) — apply.py 가 수치·기간을 채워 results-popup.js 로 낸다(v2.4: 토론 3회 + Opus 판정 반영).
-   기간: 2026-11-06 00:00 ~ 2026-12-06 00:00 KST(달력 1달 = 11/6~12/5) · 한 방문(세션)에 한 번 · «7일간 보지 않기»=7일째 자정까지
+   기간: 2026-11-06 00:00 KST ~ 별도 지시까지(2026-11-30 박사님) · 한 방문(세션)에 한 번 · «7일간 보지 않기»=7일째 자정까지
    구글 검색에서 휴대폰으로 들어온 첫 화면은 본문을 가리지 않는 작은 띠(방해형 전면 광고 신호 회피)
    2026-11-20 박사님 «팝업창은 2개 모두 띄어주세요» → 수능 팝업과 함께 뜬다(넓은 PC 나란히 · 그 밖 차례 · 수능이 먼저). 잠금·키보드·초점은 공용 관리자(popup_mgr.js)가 맡는다. */
 (function () {
   'use strict';
   var START = new Date('2026-11-06T00:00:00+09:00').getTime();
-  var UNTIL = new Date('2026-12-06T00:00:00+09:00').getTime();
+  var UNTIL = Infinity;   // 자동 종료 없음 — 2026-11-30 박사님 «따로 이야기 하기 전까지 계속해서 뜨게». 끝낼 때만 날짜를 다시 넣는다
   var KEY = 'tg_pop_2026_2mid';
   var P100 = '20', OVER90 = '47', MOCK100 = '4', MOCKBY = '고1 2·고2 1·고3 1명';
   var now = Date.now();
@@ -204,7 +204,7 @@
 
   function addCss() { if (document.getElementById('tgp-css')) return; var st = document.createElement('style'); st.id = 'tgp-css'; st.textContent = css; document.head.appendChild(st); }
   function seen() { set('sessionStorage', KEY + '_seen', '1'); }
-  function expire(fn) {                              // 열린 채로 종료 시각(12/6 0시)을 넘기면 스스로 닫는다(R1 GPT 5)
+  function expire(fn) {                              // 종료 시각을 정해 두면 열린 채로 넘길 때 스스로 닫는다(지금은 종료 시각 없음)
     var left = UNTIL - Date.now();
     if (left <= 0) { fn(); return; }
     if (left < 2147483647) setTimeout(fn, left);
