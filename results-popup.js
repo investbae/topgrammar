@@ -1,6 +1,7 @@
 /* 탑그래머 자동 팝업 공용 관리자(2026-11-20 · 박사님 «팝업창은 2개 모두 띄어주세요»).
    apply.py 가 같은 코드를 suneung-popup.js·results-popup.js 맨 앞에 넣고, 먼저 실행된 쪽이 정의한다.
-   넓은 PC(폭 1240px·높이 600px 이상): 두 카드를 한 겹 위에 나란히 · 그 밖: × ·닫기·7일로 닫으면 다음 카드(차례) · 작은 띠도 차례로.
+   넓은 PC(폭 1240px·높이 600px 이상): 두 카드를 한 겹 위에 나란히 · 폭 1239px 이하(휴대폰·접는 폰·태블릿): 두 카드를 작게 줄여 한 겹에 함께(휴대폰 세로=위아래 · 가로·넓은 화면=옆으로 · 2026-11-30 박사님 «스마트폰용홈페이지도 팝업창 2개가 보이게»).
+   작은 띠(구글 검색에서 온 휴대폰·검색 로봇)도 둘을 함께 띄운다. 차례로 뜨는 것은 낮은 PC 창(폭 1240px 이상·높이 600px 미만)뿐이고, 한쪽이 쉬는 중이면 남은 한 장만 종전 모양으로 뜬다.
    Esc·바깥 어두운 곳·아래로 끌기 = «팝업 그만»: 나란히면 둘 다 닫고, 차례면 남은 소식을 작은 띠로 돌린다(R1 GPT 4 · 어디서나 같은 뜻).
    어둡게 덮기·뒤 화면 잠금(inert·스크롤)·키보드(Tab 순환·Esc)·초점 복귀는 여기 한 곳에서만 한다. */
 (function () {
@@ -16,9 +17,11 @@
     '.tgpair .tgs__dim,.tgpair .tgp__dim{display:none}' +
     '.tgpair>.tgs.is-paired{width:600px}.tgpair>.tgp.is-paired{width:520px}.tgpair .tgs__card,.tgpair .tgp__card{width:100%;display:flex;flex-direction:column}' +
     '.tgpair .tgs__card>*,.tgpair .tgp__card>*{flex-shrink:0}.tgpair .tgs__body,.tgpair .tgp__body{flex-grow:1}' +
-    /* 나란히 연 뒤 창을 줄이면(폭 1240·높이 600 미만) 두 카드를 세로로 쌓고 층 전체를 세로 스크롤(R3 GPT 3 — 화면 밖으로 넘치지 않게) */
-    '@media (max-width:1239px),(max-height:599px){.tgpair{grid-auto-flow:row;justify-content:center;align-content:start;align-items:start;gap:16px;padding:16px;overflow-x:hidden;overflow-y:auto}' +
-    '.tgpair>.tgs.is-paired,.tgpair>.tgp.is-paired{width:min(600px,calc(100vw - 32px))}.tgpair .tgs__card,.tgpair .tgp__card{max-height:none;overflow:hidden;border-radius:24px}.tgpair .tgs__foot,.tgpair .tgp__foot{position:static}}' +
+    /* 폭 1239px 이하 — 휴대폰에서도 두 카드를 함께(2026-11-30). PC 에서 나란히 연 뒤 창을 줄여도 같은 모양 */
+    '.tgduo{padding-top:8px!important;padding-bottom:8px!important}@media (max-height:640px){.tgduo{padding-top:4px!important;padding-bottom:4px!important}.tgduo .tgsm__txt b,.tgduo .tgm__txt b{font-size:16px}}@media (max-width:400px){.tgduo{padding-left:12px!important}.tgduo .tgsm__go,.tgduo .tgm__go{padding:0 11px!important}.tgsm.tgduo,.tgm.tgduo{gap:8px}}@media (min-width:641px),(min-width:560px) and (orientation:landscape){.tgduo .tgsm__seal,.tgduo .tgm__seal{display:none}.tgsm.tgduo,.tgm.tgduo{width:calc(50% - 22px)!important;right:16px;gap:8px;padding-left:12px!important}.tgduo .tgsm__go,.tgduo .tgm__go{padding:0 11px!important}.tgsm.tgduo{left:16px!important;right:auto!important}.tgm.tgduo{left:auto!important;right:16px!important}}@media (max-width:1239px){.tgpair{grid-auto-flow:row;grid-auto-columns:minmax(0,1fr);justify-content:center;align-content:start;align-content:safe center;align-items:stretch;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}.tgpair>.tgs.is-paired,.tgpair>.tgp.is-paired{width:100%;max-width:440px;justify-self:center}.tgpair .tgs__card,.tgpair .tgp__card{max-height:none;overflow:hidden;overscroll-behavior:auto;border-radius:20px;padding-bottom:0;opacity:0;transform:translateY(18px) scale(.97);box-shadow:0 0 0 1.5px #e4ff3a,0 14px 40px rgba(0,0,0,.45)}.tgpair .tgs__foot,.tgpair .tgp__foot{position:static}.tgpair .tgs__grab,.tgpair .tgp__grab,.tgpair .tgs__kicker,.tgpair .tgp__kicker,.tgpair .tgp__medal,.tgpair .tgs__frame,.tgpair .tgp__frame{display:none}.tgpair .tgs__title br,.tgpair .tgp__title br{display:none}.tgpair .tgs__x,.tgpair .tgp__x{top:2px;right:2px}.tgpair .tgs__hero{padding:13px 12px 12px}.tgpair .tgp__hero{padding:13px 12px 14px}.tgpair .tgs__eyebrow,.tgpair .tgp__eyebrow{font-size:13.5px;gap:8px;margin-bottom:5px;padding:0 34px}.tgpair .tgs__eyebrow:before,.tgpair .tgs__eyebrow:after,.tgpair .tgp__eyebrow:before,.tgpair .tgp__eyebrow:after{display:none}.tgpair .tgs__title,.tgpair .tgp__title{font-size:23px;line-height:1.2}.tgpair .tgs__podium{margin-top:8px;gap:2px;max-width:360px;grid-template-columns:1fr 1.15fr 1fr}.tgpair .tgs__p .tgs__medal{max-width:66px}.tgpair .tgs__p--1 .tgs__medal{max-width:82px}.tgpair .tgs__who{margin-top:2px;line-height:1.25}.tgpair .tgs__who small,.tgpair .tgs__p--1 .tgs__who small{font-size:13px;letter-spacing:-.02em}.tgpair .tgs__who b{font-size:15px;margin-top:0}.tgpair .tgs__p--1 .tgs__who b{font-size:17px}.tgpair .tgs__band{gap:10px;padding:7px 12px}.tgpair .tgs__band b{font-size:22px;padding:0 4px}.tgpair .tgs__band b small{font-size:13px}.tgpair .tgs__band p{font-size:13.5px;line-height:1.35}.tgpair .tgp__stat{padding:8px 6px 7px}.tgpair .tgp__stat span{font-size:13px;margin-bottom:2px;letter-spacing:-.02em}.tgpair .tgp__stat b{font-size:27px}.tgpair .tgp__stat b small{font-size:14px}.tgpair .tgp__stat em{font-size:13px;margin-top:2px}.tgpair .tgs__body,.tgpair .tgp__body{padding:8px 14px 7px}.tgpair .tgp__lead{font-size:14px;line-height:1.35;margin-bottom:7px}.tgpair .tgs__cta,.tgpair .tgp__cta{min-height:46px;font-size:16px;border-radius:12px}.tgpair .tgs__fine,.tgpair .tgp__fine,.tgpair .tgs__cta+.tgs__fine{font-size:13px;line-height:1.35;margin-top:6px}.tgpair .tgs__foot button,.tgpair .tgp__foot button{min-height:44px;font-size:14px}}@media (min-width:641px) and (max-width:1239px),(min-width:560px) and (max-width:1239px) and (orientation:landscape){.tgpair{grid-auto-flow:column;grid-auto-columns:minmax(0,440px);gap:12px}.tgpair .tgp__body{display:flex;flex-direction:column;justify-content:center}}@media (max-width:350px){.tgpair{padding-left:10px;padding-right:10px}.tgpair .tgs__title,.tgpair .tgp__title{font-size:21px}.tgpair .tgs__band{gap:7px;padding:7px 8px}.tgpair .tgs__band b{font-size:18px;padding:0 2px}.tgpair .tgs__band p{font-size:13px;letter-spacing:-.03em}.tgpair .tgs__fine,.tgpair .tgp__fine,.tgpair .tgs__cta+.tgs__fine{letter-spacing:-.03em}}.tgpair.is-split{grid-auto-rows:minmax(0,1fr);align-content:stretch;overflow:hidden}.tgpair.is-split>.is-paired{min-height:0}.tgpair.is-split .tgs__card,.tgpair.is-split .tgp__card{min-height:0;height:100%;max-height:100%;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain}.tgpair.is-split .tgs__hero,.tgpair.is-split .tgp__hero{padding-top:8px}.tgpair.is-split .tgs__podium{margin-top:2px}' +
+    /* 나란히 연 뒤 PC 창 높이를 600px 미만으로 줄이면 층 전체를 세로 스크롤(R3 GPT 3) */
+    '@media (min-width:1240px) and (max-height:599px){.tgpair{overscroll-behavior:contain;grid-auto-flow:row;justify-content:center;align-content:start;align-items:start;gap:16px;padding:16px;overflow-x:hidden;overflow-y:auto}' +
+    '.tgpair>.tgs.is-paired,.tgpair>.tgp.is-paired{width:min(600px,calc(100vw - 32px))}.tgpair .tgs__card,.tgpair .tgp__card{max-height:none;overflow:hidden;overscroll-behavior:auto;border-radius:24px}.tgpair .tgs__foot,.tgpair .tgp__foot{position:static}}' +
     '@media (min-width:1240px) and (max-height:860px){.tgpair .tgp__title{font-size:40px}.tgpair .tgp__cta{min-height:58px}.tgpair .tgp__foot button{min-height:50px}}' +
     '@media (min-width:1240px) and (max-height:720px){.tgpair .tgp__title{font-size:32px}.tgpair .tgp__cta{min-height:52px;font-size:18px}}' +
     '@media (min-width:1240px) and (max-height:660px){.tgpair .tgp__hero{padding-top:22px}}' +
@@ -27,8 +30,10 @@
     '@media (prefers-reduced-motion:reduce){.tgpair__dim{transition:none}.tgpair .tgp__cta:before,.tgpair .tgp__medal:after{animation:none!important}}';
   function addCss() { if (document.getElementById('tgpair-css')) return; var st = document.createElement('style'); st.id = 'tgpair-css'; st.textContent = CSS; document.head.appendChild(st); }
   function raf2(fn) { requestAnimationFrame(function () { requestAnimationFrame(fn); }); }
-  function wide() { return mq('(min-width: 1240px) and (min-height: 600px)'); }
+  function together() { return mq('(min-width: 1240px) and (min-height: 600px)') || mq('(max-width: 1239px)'); }
   function focusEl(el) { try { el.focus({ preventScroll: true }); } catch (e) {} }
+  var INERT = 'inert' in HTMLElement.prototype;      // 미지원(옛 iOS·안드로이드): aria-hidden 과 초점 되돌리기로 대신한다
+  function onFocus(e) { if (held && open.length && !open.some(function (o) { return o.card.contains(e.target); })) focusEl(open[0].card); }
   function hold() {                                  // 첫 카드가 열릴 때 한 번 — 차례로 다음 카드가 이어지는 동안은 풀지 않는다
     if (held) return;
     held = true; back = document.activeElement;
@@ -36,16 +41,21 @@
     var sbw = window.innerWidth - de.clientWidth; de.style.overflow = 'hidden'; if (sbw > 0) de.style.paddingRight = sbw + 'px';
     inerted = [];
     Array.prototype.forEach.call(document.body.children, function (el) {
-      if (!el.hasAttribute('data-tgpop') && !el.hasAttribute('inert') && el.tagName !== 'SCRIPT') { el.setAttribute('inert', ''); inerted.push(el); }
+      if (!el.hasAttribute('data-tgpop') && !el.hasAttribute('inert') && el.tagName !== 'SCRIPT') {
+        el.setAttribute('inert', ''); inerted.push(el);
+        if (!INERT) { el.setAttribute('data-tgah', el.hasAttribute('aria-hidden') ? el.getAttribute('aria-hidden') : '-'); el.setAttribute('aria-hidden', 'true'); }   // 원래 값을 적어 두고 되돌린다(R2 GPT)
+      }
     });
     document.addEventListener('keydown', onKey, true);
+    if (!INERT) document.addEventListener('focusin', onFocus, true);
   }
   function unhold(mode) {                            // 마지막 카드가 닫힐 때 한 번 — 원래 값으로 되돌린다
     if (!held) return;
     held = false;
-    inerted.forEach(function (el) { el.removeAttribute('inert'); }); inerted = [];
+    inerted.forEach(function (el) { el.removeAttribute('inert'); var ah = el.getAttribute('data-tgah'); if (ah !== null) { if (ah === '-') el.removeAttribute('aria-hidden'); else el.setAttribute('aria-hidden', ah); el.removeAttribute('data-tgah'); } }); inerted = [];
     var de = document.documentElement; de.style.overflow = prevOv; de.style.paddingRight = prevPr;
     document.removeEventListener('keydown', onKey, true);
+    if (!INERT) document.removeEventListener('focusin', onFocus, true);
     if (mode === 'go') return;
     var main = document.querySelector('main');
     var to = (back && back.focus && document.contains(back) && back !== document.body) ? back : (main || document.body);
@@ -89,22 +99,69 @@
     hold();
     document.body.appendChild(L);
     list.forEach(function (p) { show(p, true); });
+    fitPair();
     raf2(function () { if (layer === L) { L.classList.add('is-on'); if (open[0]) focusEl(open[0].card); } });
   }
+  var tgW = null, ro = null, fitOn = false;
+  function miniEls() { return Array.prototype.slice.call(document.querySelectorAll('.tgsm,.tgm')); }
+  function layoutMinis() {                           // 작은 띠의 자리를 한 곳에서: 아래 고정 단추 위 · 폭이 겹치면 수능 띠를 결과 띠 위로(가로 화면은 옆으로)
+    var els = miniEls(), up = document.querySelector('.tgsm'), low = document.querySelector('.tgm'), st = document.querySelector('.tg-sticky');
+    if (!els.length) return;
+    var off = (st && getComputedStyle(st).display !== 'none') ? st.offsetHeight : 0;
+    els.forEach(function (el) { el.style.bottom = 'calc(' + (off + (el.classList.contains('tgduo') ? 10 : 18)) + 'px + ' + (off ? '0px' : 'env(safe-area-inset-bottom)') + ')'; });
+    if (!up) return;
+    var beside = low && up.getBoundingClientRect().right <= low.getBoundingClientRect().left;
+    up.style.marginBottom = (low && !beside) ? (low.offsetHeight + 6) + 'px' : '';
+  }
+  function openMinis(list) {                         // 띠는 하나든 둘이든 여기로만 연다 — 자리 계산·크기 관찰을 빠뜨리지 않게(R2 GPT)
+    addCss();
+    var had = miniEls();
+    list.forEach(function (p) { if (p.ok()) p.openMini(function () { layoutMinis(); next(); }); });
+    var els = miniEls();
+    if (els.length > 1) els.forEach(function (el) { el.classList.add('tgduo'); });
+    layoutMinis();
+    if (!tgW) {
+      tgW = layoutMinis;
+      window.addEventListener('resize', tgW);
+      if (window.visualViewport) visualViewport.addEventListener('resize', tgW);
+      if (window.ResizeObserver) { ro = new ResizeObserver(function () { layoutMinis(); }); var st = document.querySelector('.tg-sticky'); if (st) ro.observe(st); }
+    }
+    if (ro) els.forEach(function (el) { if (had.indexOf(el) < 0) ro.observe(el); });
+  }
+  function topIn(el, L) { var y = 0; while (el && el !== L) { y += el.offsetTop; el = el.offsetParent; } return y; }   // 움직임(transform)과 스크롤을 빼고 잰 자리
+  function fitPair() {                               // 세로 휴대폰: 화면이 짧거나(540px 이하) 글자를 키워 둘째 제목이 첫 화면 밖이면 두 카드가 화면을 반씩 나눠 갖고 카드 안에서 스크롤(R2 GPT)
+    var L = layer;
+    if (!L) return;
+    if (!fitOn) {
+      fitOn = true;
+      window.addEventListener('resize', fitPair);
+      if (window.visualViewport) visualViewport.addEventListener('resize', fitPair);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitPair);
+    }
+    var was = L.classList.contains('is-split'), keep = L.scrollTop, cs = open.map(function (o) { return [o.card, o.card.scrollTop]; });   // 다시 재도 카드 안 스크롤 자리를 지킨다(R3 GPT)
+    L.classList.remove('is-split');                 // 늘 기본 배치에서 잰다(반나눔 배치로 재면 켰다 껐다를 되풀이)
+    if (open.length < 2 || !mq('(max-width: 640px) and (orientation: portrait)')) return;
+    var vh = Math.min(innerHeight, window.visualViewport ? visualViewport.height : innerHeight);
+    var t = open[1].card.querySelector('h2');
+    if (innerHeight <= 540 || (t && topIn(t, L) + t.offsetHeight > vh)) { L.classList.add('is-split'); if (was) cs.forEach(function (c) { c[0].scrollTop = c[1]; }); }
+    else if (!was) L.scrollTop = keep;
+  }
   function take() { while (Q.length) { var p = Q.shift(); if (p.ok()) return p; } return null; }
-  function next() { var n = take(); if (!n) return; if (n.mini) n.openMini(next); else openOne(n); }
+  function next() { var n = take(); if (!n) return; if (n.mini) openMinis([n]); else openOne(n); }
   function close(id, mode) {
     var o = null;
     open.forEach(function (x) { if (x.p.id === id) o = x; });
     if (!o) return;
     open.splice(open.indexOf(o), 1);
-    o.root.setAttribute('inert', '');               // 사라지는 320ms 동안 Tab·클릭이 닿지 않게(R1 GPT 2)
+    o.root.setAttribute('inert', ''); o.root.style.pointerEvents = 'none';
+    if (!INERT) { o.root.setAttribute('aria-hidden', 'true'); Array.prototype.forEach.call(o.root.querySelectorAll('a[href],button'), function (el) { el.tabIndex = -1; }); }               // 사라지는 320ms 동안 Tab·클릭이 닿지 않게(R1 GPT 2)
     if (o.p.closed) o.p.closed(mode);
     o.card.style.transition = ''; o.card.style.transform = '';
     o.root.classList.remove('is-on');
     var r = o.root;
     setTimeout(function () { if (r.parentNode) r.parentNode.removeChild(r); }, reduce ? 0 : 320);
     if (open.length) {                               // 나란히: 남은 카드에 초점(잠금은 유지)
+      fitPair();
       var a = document.activeElement;
       if (!open.some(function (x) { return x.card.contains(a); })) focusEl(open[0].card);
       return;
@@ -114,7 +171,7 @@
     var n = take();
     if (n && !n.mini && mode !== 'esc') { openOne(n); return; }   // 차례: 잠금을 쥔 채 다음 카드를 띄운다
     unhold(mode);
-    if (n) setTimeout(function () { if (n.ok()) n.openMini(next); else next(); }, reduce ? 0 : 360);   // 기다리는 동안 기간이 끝났으면 건너뛴다(R2 GPT 5)   // 작은 띠 차례이거나 Esc 로 끝냈으면 남은 소식은 작은 띠로
+    if (n) setTimeout(function () { if (n.ok()) openMinis([n]); else next(); }, reduce ? 0 : 360);   // 기다리는 동안 기간이 끝났으면 건너뛴다(R2 GPT 5)   // 작은 띠 차례이거나 Esc 로 끝냈으면 남은 소식은 작은 띠로
   }
   function closeAll(mode) {
     if (layer) open.slice().forEach(function (o) { close(o.p.id, mode); });
@@ -124,7 +181,8 @@
     Q.sort(function (a, b) { return a.order - b.order; });
     Q = Q.filter(function (p) { return p.ok(); });
     if (!Q.length) return;
-    if (Q.length > 1 && !Q[0].mini && !Q[1].mini && wide()) { var l = Q; Q = []; openPair(l); return; }
+    if (Q.length > 1 && !Q[0].mini && !Q[1].mini && together()) { var l = Q; Q = []; openPair(l); return; }
+    if (Q.length > 1 && Q[0].mini && Q[1].mini) { var m = Q; Q = []; openMinis(m); return; }
     next();
   }
   window.__tgPopMgr = {
@@ -136,18 +194,18 @@
       if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
     },
     refocus: function () {                         // 작은 띠를 키보드로 닫았을 때 — 다음 띠의 버튼, 없으면 본문(R1 GPT 6)
-      var to = document.querySelector('.tgsm__go,.tgm__go'), main = document.querySelector('main');
+      var to = document.querySelector('.tgsm.is-on .tgsm__go,.tgm.is-on .tgm__go'), main = document.querySelector('main');
       if (!to) { to = main || document.body; if (to === main && !main.hasAttribute('tabindex')) main.setAttribute('tabindex', '-1'); }
       focusEl(to);
     },
-    openOne: function (p) { if (p.ok() && !open.some(function (o) { return o.p === p; })) openOne(p); },
+    openOne: function (p) { if ((p.live || p.ok)() && !open.some(function (o) { return o.p === p; })) openOne(p); },
     close: close, closeAll: closeAll, next: next
   };
 })();
 /* 탑그래머 2학기 중간고사 결과 팝업 v3(형광 노랑 × 남색 · 월계관 메달 · PC 560px) — apply.py 가 수치·기간을 채워 results-popup.js 로 낸다(v2.4: 토론 3회 + Opus 판정 반영).
    기간: 2026-11-06 00:00 KST ~ 별도 지시까지(2026-11-30 박사님) · 한 방문(세션)에 한 번 · «7일간 보지 않기»=7일째 자정까지
    구글 검색에서 휴대폰으로 들어온 첫 화면은 본문을 가리지 않는 작은 띠(방해형 전면 광고 신호 회피)
-   2026-11-20 박사님 «팝업창은 2개 모두 띄어주세요» → 수능 팝업과 함께 뜬다(넓은 PC 나란히 · 그 밖 차례 · 수능이 먼저). 잠금·키보드·초점은 공용 관리자(popup_mgr.js)가 맡는다. */
+   2026-11-20 박사님 «팝업창은 2개 모두 띄어주세요» → 수능 팝업과 함께 뜬다(2026-11-30부터 휴대폰에서도 함께 · 수능이 먼저). 잠금·키보드·초점은 공용 관리자(popup_mgr.js)가 맡는다. */
 (function () {
   'use strict';
   var START = new Date('2026-11-06T00:00:00+09:00').getTime();
@@ -177,7 +235,8 @@
   var isBot = /Googlebot|Google-InspectionTool|AdsBot-Google|bingbot|Yeti|Daumoa|DuckDuckBot|Applebot|YandexBot|Baiduspider|crawler|spider|slurp/i.test(navigator.userAgent || '');
   // 구글 검색에서 휴대폰으로 온 사람과 검색 로봇(구글봇 포함)은 같은 «작은 띠»를 본다(R3 Gemini).
   // 리퍼러가 빈 사람(카카오톡·직접 입력 등)과 다른 곳에서 온 사람은 운영자 지시대로 시트 — 빈 리퍼러로 들어온 구글 검색 사용자는 가려내지 못한다(R3 GPT: 정책 선택이지 해결이 아님).
-  var MINI = mobile && (fromGoogle || isBot);
+  var phone = mobile || mq('(max-width: 960px) and (max-height: 500px)');   // 가로로 눕힌 휴대폰도 휴대폰(2026-11-30 R1 GPT) — 크기로만 가른다(터치 개수 값은 엔진마다 다름)
+  var MINI = phone && (fromGoogle || isBot);
 
   var css = ".tgp{--neon:#e4ff3a;--neon2:#c9ee12;--ink:#192f43;position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;padding:24px;font-family:inherit;-webkit-font-smoothing:antialiased}.tgp__dim{position:absolute;inset:0;background:rgba(7,15,23,.72);opacity:0;transition:opacity .2s ease}.tgp__card{position:relative;width:min(560px,100%);max-height:calc(100vh - 48px);overflow:auto;overscroll-behavior:contain;background:#fff;border-radius:28px;box-shadow:0 0 0 1.5px rgba(228,255,58,.85),0 2px 8px rgba(0,0,0,.25),0 40px 100px rgba(0,0,0,.55);opacity:0;transform:translateY(24px) scale(.96);transition:opacity .22s cubic-bezier(.4,0,1,1),transform .22s cubic-bezier(.4,0,1,1);outline:none}.tgp.is-on .tgp__dim{opacity:1;transition:opacity .3s ease}.tgp.is-on .tgp__card{opacity:1;transform:none;transition:opacity .38s cubic-bezier(.2,.8,.2,1),transform .38s cubic-bezier(.2,.8,.2,1)}.tgp__hero{position:relative;overflow:hidden;padding:40px 44px 36px;text-align:center;color:#fff;background:radial-gradient(90% 70% at 50% 0%,rgba(130,170,205,.22),rgba(130,170,205,0) 60%),linear-gradient(170deg,#1d3a54 0%,#132637 52%,#0a1622 100%)}.tgp__hero:before{content:\"\";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.5px);background-size:24px 24px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 80%);mask-image:linear-gradient(180deg,#000,transparent 80%)}.tgp__frame{position:absolute!important;inset:14px;border:1px solid rgba(255,255,255,.13);border-radius:18px;pointer-events:none}.tgp__frame:before,.tgp__frame:after{content:\"\";position:absolute;width:22px;height:22px;border:2px solid var(--neon);border-radius:4px}.tgp__frame:before{top:-2px;left:-2px;border-right:0;border-bottom:0;border-radius:18px 0 0 0}.tgp__frame:after{bottom:-2px;right:-2px;border-left:0;border-top:0;border-radius:0 0 18px 0}.tgp__hero:after{content:\"\";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,transparent,var(--neon) 20%,var(--neon) 80%,transparent)}.tgp__hero>*{position:relative}.tgp__x{position:absolute!important;z-index:3;top:18px;right:18px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#eef3f6;font-family:inherit;font-size:30px;line-height:44px;font-weight:300;cursor:pointer;transition:background .2s,color .2s}.tgp__x:hover,.tgp__x:focus-visible{background:rgba(255,255,255,.12);color:var(--neon);outline:none}.tgp__medal{position:relative;width:124px;height:124px;margin:0 auto 6px;filter:drop-shadow(0 0 5px rgba(228,255,58,.5)) drop-shadow(0 10px 18px rgba(0,0,0,.35))}.tgp__medal svg{display:block;width:100%;height:100%;overflow:visible}.tgp__medal:after{content:\"\";position:absolute;left:50%;top:50%;width:52%;height:52%;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.85) 50%,transparent 62%) no-repeat;background-size:260% 100%;background-position:130% 0;animation:tgpShine 1.5s .55s cubic-bezier(.3,.6,.3,1) 2}@keyframes tgpShine{to{background-position:-40% 0}}.tgp__kicker{font:italic 400 18px/1.3 Georgia,\"Times New Roman\",serif;color:var(--neon);letter-spacing:.01em;margin:0 0 16px}.tgp__eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:15px;font-weight:600;color:#e3e9ee;letter-spacing:.03em;margin:0 0 12px}.tgp__eyebrow:before,.tgp__eyebrow:after{content:\"\";width:24px;height:2px;border-radius:2px;background:var(--neon)}.tgp__title{margin:0;font-size:46px;line-height:1.16;font-weight:800;letter-spacing:-.03em;color:#fff;word-break:keep-all}.tgp__title em{font-style:normal;color:var(--neon);text-shadow:0 0 10px rgba(228,255,58,.4)}.tgp__stats{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto;background:#fff;border-bottom:1px solid #edf0f3}.tgp__stat{display:grid;grid-row:span 3;grid-template-rows:subgrid;align-content:start;padding:22px 14px 18px;text-align:center}.tgp__stat+.tgp__stat{border-left:1px solid #e6eaee}.tgp__stat span{display:block;align-self:end;font-size:15px;font-weight:600;color:#3f4d5a;margin-bottom:6px;word-break:keep-all}.tgp__stat b{display:inline-block;justify-self:center;align-self:start;font-size:42px;line-height:1.05;font-weight:900;color:var(--ink);letter-spacing:-.03em;padding:0 6px;background:linear-gradient(180deg,transparent 64%,var(--neon) 64%,var(--neon) 90%,transparent 90%)}.tgp__stat b small{font-size:18px;margin-left:2px;font-weight:800}.tgp__stat em{display:block;font-style:normal;font-size:14px;font-weight:500;color:#55626e;margin-top:6px}.tgp__body{padding:22px 34px 20px;text-align:center;background:linear-gradient(180deg,#fff,#f7f9fa)}.tgp__lead{margin:0 0 18px;font-size:17px;line-height:1.55;color:#24323f;font-weight:500;word-break:keep-all}.tgp__cta{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:64px;border:0;border-radius:16px;cursor:pointer;background:linear-gradient(180deg,#efff78 0%,#d8f71e 100%);color:var(--ink);font:inherit;font-size:19px;font-weight:800;text-decoration:none;letter-spacing:-.01em;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 0 0 1px rgba(25,47,67,.12),0 1px 2px rgba(25,47,67,.18),0 10px 18px -8px rgba(110,140,0,.55);transition:transform .15s,box-shadow .15s;animation:tgpPulse 2.4s 1.1s ease-in-out 3}.tgp__cta:before{content:\"\";position:absolute;top:0;bottom:0;left:-60%;width:40%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);animation:tgpSweep 3s 1.3s ease-in-out 2}@keyframes tgpSweep{0%{left:-60%}35%,100%{left:130%}}@keyframes tgpPulse{0%,100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 0 0 1px rgba(25,47,67,.12),0 1px 2px rgba(25,47,67,.18),0 10px 18px -8px rgba(110,140,0,.55)}50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 0 0 1px rgba(25,47,67,.12),0 1px 2px rgba(25,47,67,.18),0 10px 18px -8px rgba(110,140,0,.55),0 0 0 6px rgba(228,255,58,.38)}}.tgp__cta:hover{transform:translateY(-1px)}.tgp__cta:active{transform:none}.tgp__cta:focus-visible{outline:3px solid var(--ink);outline-offset:3px}.tgp__cta i{font-style:normal;position:relative}.tgp__cta span{position:relative}.tgp__fine{margin:13px 0 0;font-size:14px;line-height:1.5;color:#55626e;word-break:keep-all}.tgp__foot{position:sticky;bottom:0;display:flex;border-top:1px solid #e3e7eb;background:#fbfcfc}.tgp__foot button{flex:1;min-height:56px;border:0;background:transparent;font:inherit;font-size:15px;font-weight:500;color:#45525e;cursor:pointer}.tgp__foot button+button{border-left:1px solid #dfe3e8;color:var(--ink);font-weight:700}.tgp__foot button:hover{background:#f1f4f6}.tgp__foot button:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}#exam-results:focus{outline:none}@media (min-width:641px){.tgp__grab{display:none}.tgp__dim{-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}}@media (max-width:640px){.tgp{align-items:flex-end;padding:0}.tgp__card{width:100%;max-height:88vh;max-height:min(88dvh,720px);border-radius:26px 26px 0 0;opacity:1;transform:translateY(100%);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 0 0 1.5px rgba(228,255,58,.85),0 -12px 36px rgba(0,0,0,.35);transition:transform .26s cubic-bezier(.4,0,1,1)}.tgp.is-on .tgp__card{transition:transform .4s cubic-bezier(.22,1,.36,1)}.tgp__grab{position:absolute;z-index:3;top:0;left:50%;width:120px;height:26px;margin-left:-60px;display:flex;justify-content:center;padding-top:9px;touch-action:none}.tgp__grab:before{content:\"\";width:44px;height:4px;border-radius:4px;background:rgba(228,255,58,.9)}.tgp__hero{padding:32px 24px 26px}.tgp__frame{inset:10px}.tgp__x{top:12px;right:12px}.tgp__medal{width:92px;height:92px;margin-bottom:4px}.tgp__kicker{font-size:16px;margin-bottom:12px}.tgp__eyebrow{font-size:14px;margin-bottom:10px;gap:10px}.tgp__title{font-size:33px}.tgp__stat{padding:16px 10px 14px}.tgp__stat span{font-size:14px}.tgp__stat b{font-size:34px}.tgp__stat b small{font-size:16px}.tgp__body{padding:20px 20px 16px}.tgp__lead{font-size:16px;margin-bottom:14px}.tgp__cta{min-height:58px;font-size:18px}.tgp__foot button{min-height:52px;font-size:15px}}@media (max-width:380px){.tgp__eyebrow:before,.tgp__eyebrow:after{display:none}}@media (max-height:820px){.tgp__hero{padding:30px 40px 26px}.tgp__medal{width:96px;height:96px;margin-bottom:6px}.tgp__kicker{display:none}.tgp__title{font-size:40px}.tgp__stat{padding:16px 12px 14px}.tgp__stat b{font-size:36px}.tgp__body{padding:16px 30px 14px}.tgp__lead{margin-bottom:12px;font-size:16px}.tgp__cta{min-height:58px}.tgp__fine{margin-top:10px}.tgp__foot button{min-height:50px}}@media (max-height:660px){.tgp__medal{display:none}.tgp__hero{padding:30px 36px 22px}.tgp__title{font-size:34px}.tgp__stat b{font-size:30px}.tgp__stat em{margin-top:3px}}@media (max-width:640px) and (max-height:820px){.tgp__hero{padding:30px 20px 20px}.tgp__medal{width:76px;height:76px}.tgp__title{font-size:29px}.tgp__stat b{font-size:30px}.tgp__cta{min-height:54px;font-size:17px}}@media (max-width:640px) and (max-height:640px){.tgp__card{max-height:96vh;max-height:96dvh}.tgp__medal{display:none}.tgp__hero{padding-top:52px}.tgp__title{font-size:26px}.tgp__eyebrow{margin-bottom:8px}.tgp__stat{padding:12px 8px 10px}.tgp__stat b{font-size:27px}.tgp__stat em{font-size:13px}.tgp__lead{font-size:15px;margin-bottom:10px}.tgp__fine{font-size:13px}}.tgm{position:fixed;left:12px;right:12px;z-index:9000;display:flex;align-items:center;gap:12px;padding:12px 2px 12px 16px;border-radius:18px;border:1.5px solid rgba(228,255,58,.75);background:linear-gradient(170deg,#1d3a54,#132637 55%,#0a1622);color:#fff;box-shadow:0 0 22px rgba(228,255,58,.28),0 16px 36px rgba(0,0,0,.4);font-family:inherit;opacity:0;transform:translateY(16px);transition:opacity .3s,transform .3s cubic-bezier(.2,.8,.2,1)}.tgm.is-on{opacity:1;transform:none}.tgm__seal{flex:0 0 auto;width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#e4ff3a;background:#0c1b28;box-shadow:inset 0 0 0 1.5px #e4ff3a}.tgm__txt{flex:1;min-width:0;line-height:1.3}.tgm__txt small{display:block;font-size:13px;font-weight:500;color:#e3e9ee}.tgm__txt b{font-size:17px;font-weight:800}.tgm__txt b em{font-style:normal;color:#fff;font-weight:900}.tgm__go{flex:0 0 auto;min-height:44px;display:flex;align-items:center;padding:0 15px;border-radius:12px;font-size:15px;font-weight:800;color:#192f43;text-decoration:none;background:linear-gradient(180deg,#efff78,#d8f71e);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 6px 14px -6px rgba(110,140,0,.6)}.tgm__x{flex:0 0 auto;width:40px;height:44px;border:0;background:transparent;color:#eef3f6;font-family:inherit;font-size:26px;line-height:44px;font-weight:300;cursor:pointer}@media (min-width:641px){.tgm{left:auto;right:24px;bottom:24px;width:min(460px,calc(100% - 48px))}}@media (max-width:640px) and (max-height:700px) and (min-height:641px){.tgp__medal{width:60px;height:60px}}@media (prefers-reduced-motion:reduce){.tgp__dim,.tgp__card,.tgm{transition:none!important}.tgp__medal:after,.tgp__cta,.tgp__cta:before{animation:none!important}}.tgm{border-color:#e4ff3a}.tgm,.tgsm{box-shadow:0 16px 36px rgba(0,0,0,.4)}@media (hover:none){.tgp__foot button:hover{background:transparent}}@media (max-width:400px){.tgm__seal{display:none}.tgm{padding-left:16px}}.tgp__hero:after{background:var(--neon)}.tgp__title em{text-shadow:none}.tgp__medal{filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}.tgp__grab:before{background:var(--neon)}.tgp__card{box-shadow:0 0 0 1.5px #e4ff3a,0 2px 8px rgba(0,0,0,.25),0 40px 100px rgba(0,0,0,.55)}@media (max-width:640px){.tgp__card{box-shadow:0 0 0 1.5px #e4ff3a,0 -12px 36px rgba(0,0,0,.35)}}@media (max-width:640px){.tgp__frame{inset:20px 10px 10px}.tgp__x{top:24px;right:14px}}@media (max-width:640px) and (min-height:641px){.tgp__hero{padding-top:36px}}.tgp__fine{text-wrap:balance}@media (max-width:640px) and (min-height:641px) and (max-height:700px){.tgp__hero{padding-top:30px}}";                              // popup_v3.css 를 apply.py 가 넣는다
 
@@ -240,8 +299,8 @@
     seen();
     requestAnimationFrame(function () { requestAnimationFrame(function () { bar.classList.add('is-on'); }); });
     var gone = false;
-    function rm(keep) { if (gone) return; gone = true; var had = !keep && bar.contains(document.activeElement); bar.classList.remove('is-on');   // keep = 결과 구획으로 옮긴 초점을 지킨다(R2 GPT 2)
-      setTimeout(function () { if (bar.parentNode) bar.parentNode.removeChild(bar); done(); if (had) M.refocus(); }, reduce ? 0 : 300); }
+    function rm(keep) { if (gone) return; gone = true; bar.classList.remove('is-on');   // keep = 결과 구획으로 옮긴 초점을 지킨다(R2 GPT 2)
+      setTimeout(function () { var had = !keep && bar.contains(document.activeElement); if (bar.parentNode) bar.parentNode.removeChild(bar); done(); if (had) M.refocus(); }, reduce ? 0 : 300); }
     bar.querySelector('.tgm__x').addEventListener('click', function () { rm(); });
     bar.querySelector('.tgm__go').addEventListener('click', function (e) { goResults(e); if (onHome) rm(true); });
     expire(function () { rm(); });
@@ -261,14 +320,14 @@
           '<div class="tgp__medal" aria-hidden="true">' + medalSvg() + '</div>' +
           '<p class="tgp__kicker">Congratulations</p>' +
           '<p class="tgp__eyebrow">2026학년도 2학기 중간고사 결과</p>' +
-          '<h2 class="tgp__title" id="tgp-title">영어 100점<br><em>' + P100 + '명</em>이 나왔습니다</h2>' +
+          '<h2 class="tgp__title" id="tgp-title">영어 100점 <br><em>' + P100 + '명</em>이 나왔습니다</h2>' +
         '</div>' +
         '<div class="tgp__stats">' +
           '<div class="tgp__stat"><span>내신 영어 90점 이상</span><b>' + OVER90 + '<small>명</small></b><em>100점 ' + P100 + '명 포함</em></div>' +
           '<div class="tgp__stat"><span>10월 모의고사 영어 100점</span><b>' + MOCK100 + '<small>명</small></b><em>' + MOCKBY + '</em></div>' +
         '</div>' +
         '<div class="tgp__body">' +
-          '<p class="tgp__lead" id="tgp-lead">학교별 명단과 원장이 꼽은<br>레전드 TOP 5를 확인해 보세요.</p>' +
+          '<p class="tgp__lead" id="tgp-lead">학교별 명단과 원장이 꼽은 <br>레전드 TOP 5를 확인해 보세요.</p>' +
           '<a class="tgp__cta" href="' + href + '" data-go><span>학교별 결과 보기</span> <i aria-hidden="true">→</i></a>' +
           '<p class="tgp__fine">학생·학부모가 알려 온 성적을 본원이 자체 집계한 결과입니다.</p>' +
         '</div>' +
@@ -313,6 +372,7 @@
       if (mode !== 'week') return;
       var t = new Date(); t.setHours(24, 0, 0, 0); set('localStorage', KEY + '_hide', String(t.getTime() + 6 * 864e5));
     },
+    live: function () { return Date.now() < UNTIL; },
     openMini: openMini, seen: seen
   };
   M.add(P);
