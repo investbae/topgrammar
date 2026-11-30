@@ -1,5 +1,5 @@
 /* Service Worker - TopGrammar PWA */
-var CACHE_NAME = 'tg-v67-final-jido-202611282358';
+var CACHE_NAME = 'tg-v68-longterm-202611301400';
 var HOME_BUILD = '20260920-note59';
 
 self.addEventListener('message', function (event) {
