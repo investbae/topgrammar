@@ -1,5 +1,5 @@
 /* Service Worker - TopGrammar PWA */
-var CACHE_NAME = 'tg-v70-popup-mobile2-202611302330';
+var CACHE_NAME = 'tg-v71-consult-student-202612040030';
 var HOME_BUILD = '20260920-note59';
 
 self.addEventListener('message', function (event) {
