@@ -1,5 +1,5 @@
 /* Service Worker - TopGrammar PWA */
-var CACHE_NAME = 'tg-v71-consult-student-202612040030';
+var CACHE_NAME = 'tg-v72-local-ai-202612131930';
 var HOME_BUILD = '20260920-note59';
 
 self.addEventListener('message', function (event) {
@@ -73,6 +73,12 @@ var STATIC_ASSETS = [
   '/privacy.html',
   '/terms.html',
   '/404.html',
+  '/schools.html',
+  '/guide.html',
+  '/haengsin.html',
+  '/hwajeong.html',
+  '/css/local-seo.css?v=1',
+  '/js/local-seo.js?v=1',
   '/css/core.css',
   '/css/mobile.css',
   '/css/components.css',
