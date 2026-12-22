@@ -29,11 +29,13 @@
   /* 메뉴 줄: 지금 쪽을 보이게, 끝까지 밀면 흐림 없앰 */
   const nav = d.querySelector('.site-nav');
   if (nav) {
+    const on = () => { if (nav.inert) nav.inert = false; };   /* 옛 접이식 메뉴 코드가 휴대폰에서 메뉴를 잠그는 쪽(404)이 있다 */
+    on(); addEventListener('load', on); new MutationObserver(on).observe(nav, { attributes: true, attributeFilter: ['inert'] });
     const now = [...nav.querySelectorAll('a')].find(a => a.getAttribute('href') === here);
     if (now) { now.setAttribute('aria-current', 'page'); if (nav.scrollWidth > nav.clientWidth) snap(nav, [...nav.querySelectorAll('a')], [...nav.querySelectorAll('a')].indexOf(now) - 1, 'auto'); }
   }
   /* 옆으로 밀리는 줄: 가려진 쪽 끝만 흐리게 해 더 있음을 알린다 */
-  [nav, ...d.querySelectorAll('.academy-nav__row, .tg27-jump ul, .ls-chips__row')].filter(Boolean).forEach(r => {
+  [nav, ...d.querySelectorAll('.academy-nav__row, .tg27-jump ul, .ls-chips__row, .tg27-rv ul')].filter(Boolean).forEach(r => {
     const f = () => { r.classList.toggle('has-l', r.scrollLeft > 6); r.classList.toggle('has-r', r.scrollLeft + r.clientWidth < r.scrollWidth - 6); };
     r.addEventListener('scroll', f, { passive: true }); addEventListener('resize', f); addEventListener('load', f); f();
   });
@@ -58,7 +60,7 @@
     chat: '<path class="f" d="M7 8h10v5H7z"/><path d="M4 5h16v11H10l-4 3.500V16H4z"/>', pin: '<circle class="f" cx="12" cy="9.500" r="4"/><path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.300"/>' };
   const ic = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${P[k]}</svg>`;
   const H = here === '' || here === 'index.html' ? '' : 'index.html';
-  const TILES = [['school', '우리 학교 내신', 'schools.html'], ['clock', '수업 시간표', 'curriculum.html#schedule'], ['won', '수강료', 'curriculum.html#pricing'], ['star', '성적 결과', H + '#exam-results'], ['chat', '학생 후기', H + '#student-stories'], ['pin', '오시는 길', 'campus.html']];
+  const TILES = [['chat', '학생 후기', H + '#student-stories'], ['school', '우리 학교 내신', 'schools.html'], ['clock', '수업 시간표', 'curriculum.html#schedule'], ['won', '수강료', 'curriculum.html#pricing'], ['star', '성적 결과', H + '#exam-results'], ['pin', '오시는 길', 'campus.html']];
   const HS = [['백양고', 'baekyang-hs'], ['서정고', 'seojeong-hs'], ['화정고', 'hwajeong-hs'], ['행신고', 'haengsin-hs'], ['무원고', 'muwon-hs'], ['능곡고', 'neunggok-hs'], ['고양외고', 'goyang-fls']];
   const MS = [['화정중', 'hwajeong-ms'], ['지도중', 'jido-ms'], ['백양중', 'baekyang-ms'], ['무원중', 'muwon-ms']];
   const sch = l => l.map(([n, i]) => `<a href="schools.html#${i}">${n}</a>`).join('');
@@ -73,12 +75,14 @@
   }
   if (bar) {
     const call = bar.querySelector('.tg-sticky__btn--call');
-    const find = el('<button type="button" class="tg-sticky__btn tg-sticky__btn--find" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg><span class="tg27-more">학교·시간표·수강료</span> 찾기</button>');
+    const find = el('<button type="button" class="tg-sticky__btn tg-sticky__btn--find" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg><span class="tg27-more">학교·시간표<span class="tg27-more2">·수강료</span></span> 찾기</button>');
+    const story = el(`<a class="tg-sticky__btn tg-sticky__btn--story" href="${H}#student-stories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H10l-4 3.500V16H4z"/><path d="M8 9h8M8 12.300h5"/></svg>학생 후기</a>`);
     if (call) {
-      call.after(find);
+      call.after(story, find);
       if (only === undefined) { call.setAttribute('aria-haspopup', 'dialog'); call.setAttribute('aria-label', '전화 상담 — 캠퍼스 고르기'); call.addEventListener('click', e => { if (sheet('tg27-call', '어느 캠퍼스로 전화할까요?', callHtml)) e.preventDefault(); }); }
       else call.href = 'tel:' + CALLS[only][1];
-    } else bar.prepend(find);
+    } else bar.prepend(story, find);
+    bar.classList.add('has-rv');
     find.addEventListener('click', () => sheet('tg27-find', '무엇을 찾으세요?', findHtml));
     /* 첫 화면의 신청 단추가 보이는 동안에는 막대의 같은 단추 대신 찾기를 넓게 */
     const hero = d.querySelector('.tg-hero__cta .tg-btn--primary');
