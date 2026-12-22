@@ -13,10 +13,6 @@
 <meta content="탑그래머잉글리쉬학원" property="og:site_name"/>
 <meta content="https://topgrammar.co.kr/gallery.html" property="og:url"/>
 <link crossorigin="" href="https://cdn.jsdelivr.net" rel="preconnect"/>
-<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet"/>
-<link href="css/core.css?v=23" rel="stylesheet"/>
-<link href="css/components.css?v=11" rel="stylesheet"/>
-<link href="css/premium.css?v=2" rel="stylesheet"/>
 <link href="manifest.json" rel="manifest"/>
 <link href="images/logo-icon.svg" rel="icon" type="image/svg+xml"/>
 <link href="images/icon-192.png" rel="apple-touch-icon"/>
@@ -26,100 +22,10 @@
 <meta content="사진 모음 | 탑그래머잉글리쉬 화정·행신 캠퍼스" name="twitter:title"/>
 <meta content="탑그래머잉글리쉬학원 화정캠퍼스·행신캠퍼스의 교실·자습실·상담 공간 사진 30장." name="twitter:description"/>
 <meta content="https://topgrammar.co.kr/images/og-image.png" name="twitter:image"/>
-<meta content="#1B3A5C" name="theme-color"/>
-<style>body{opacity:1!important}.slide-up{opacity:1!important;transform:none!important}
-    /* ===== 아이콘 시스템 (2026-08-06) =====
-       이모지 77개를 인라인 SVG 로 교체했다. 이모지는 OS 마다 다른 글리프로 렌더되어
-       색·크기·baseline 을 통제할 수 없고, 다색이라 브랜드 팔레트를 깨뜨린다.
-       SVG 는 currentColor 를 상속하므로 라이트/다크가 자동으로 따라온다. */
-    .ico{width:1em;height:1em;display:inline-block;vertical-align:-0.125em;flex:0 0 auto;
-      color:inherit;stroke:currentColor;}
-    /* 맥락별 광학 크기 — 1em 상속만으로는 푸터 15px·히어로 21px 로 작게 잡힌다(실측).
-       기능 아이콘 20px / 실적 패널 24px / 별점 18px 로 고정한다(GPT R1 규격). */
-    .tgf-ic .ico{width:20px;height:20px;}
-    .ic .ico,.tg-assist__ic .ico{width:24px;height:24px;}
-    .tg-rev__stars .ico,.tg-rev__av .ico{width:18px;height:18px;}
-    /* 별점은 비텍스트 그래픽이라 3:1 이 필요하다(WCAG 1.4.11).
-       #E8A33A 는 흰 카드에서 2.16:1 로 미달이었다(실측) → 라이트만 딥 앰버로. */
-    .ico--star{color:#D97706;}
-    html.dark .ico--star{color:#FFC06B;}
-    @media(prefers-color-scheme:dark){html:not(.light) .ico--star{color:#FFC06B;}}
-  </style>
-<style>
-    /* 모바일 하단 sticky CTA 바 (≤64px·데스크톱 숨김) — index에서 이식 2026-07-04 */
-    .tg-sticky{position:fixed;left:0;right:0;bottom:0;z-index:90;display:none;gap:0;
-      background:rgba(15,38,64,.93);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-      box-shadow:0 -6px 24px rgba(5,14,28,.4);border-top:1px solid rgba(255,255,255,.12);
-      padding-bottom:env(safe-area-inset-bottom);}
-    .tg-sticky__btn{flex:1;height:58px;display:flex;align-items:center;justify-content:center;gap:7px;
-      font-weight:800;font-size:1rem;text-decoration:none;}
-    .tg-sticky__btn--call{color:#fff;background:transparent;}
-    .tg-sticky__btn--call:active{background:rgba(255,255,255,.08);}
-    .tg-sticky__btn--test{color:#fff;background:linear-gradient(135deg,#F59E5E,#E87A3A);}
-    @media(max-width:1023px){.tg-sticky{display:flex;}body{padding-bottom:calc(58px + env(safe-area-inset-bottom) + 10px);}}
-  </style>
-<link href="css/mobile.css?v=6" rel="stylesheet"/>
-<style>
-/* 개인정보 수집·이용 고지 컴포넌트 (self-contained·라이트/다크 대응) */
-.tg-pn{margin-top:1.2rem;text-align:left;border:1px solid rgba(27,58,92,.16);border-radius:12px;
-  background:rgba(246,248,252,.92);padding:1rem 1.1rem;font-size:0.8125rem;line-height:1.72;color:#2b3648}
-.tg-pn__h{font-weight:800;color:#1B3A5C;margin-bottom:.55rem;font-size:0.875rem}
-.tg-pn__h span{font-weight:600;color:#5b6472;font-size:0.875rem;margin-left:.35rem}
-.tg-pn__list{margin:0}
-.tg-pn__list>div{display:flex;gap:.7rem;padding:.34rem 0;border-top:1px solid rgba(27,58,92,.09)}
-.tg-pn__list>div:first-child{border-top:0}
-.tg-pn dt{flex:0 0 7.4em;font-weight:700;color:#1B3A5C}
-.tg-pn dd{margin:0;flex:1 1 auto}
-.tg-pn__child{margin-top:.9rem;padding:.8rem .9rem;border-radius:12px;
-  background:rgba(232,122,58,.09);border:1px solid rgba(232,122,58,.3)}
-.tg-pn__child>b{color:#8a3d10}
-.tg-pn__child ul{margin:.45rem 0 0;padding-left:1.3rem;list-style:disc outside}
-.tg-pn__child li::marker{color:#8a3d10}
-.tg-pn__child li{margin:.22rem 0}
-.tg-pn__law{display:block;margin-top:.55rem;font-size:0.875rem;color:#5b6472}
-.tg-pn a{color:#1a3d8f;text-decoration:underline}
-@media (max-width:560px){.tg-pn__list>div{flex-direction:column;gap:.05rem}.tg-pn dt{flex:none}}
-html.dark .tg-pn{background:#1B2333;border-color:rgba(255,255,255,.2);color:#E3E8F0}
-html.dark .tg-pn__list>div{border-top-color:rgba(255,255,255,.12)}
-html.dark .tg-pn__h,html.dark .tg-pn dt{color:#9EC5FF}
-html.dark .tg-pn a{color:#9EC5FF}
-html.dark .tg-pn__law,html.dark .tg-pn__h span{color:#B9C2CF}
-html.dark .tg-pn__child{background:#3A2418;border-color:rgba(232,122,58,.55);color:#F3E7DC}
-html.dark .tg-pn__child>b{color:#FFC08A}
-html.dark .tg-pn__child li::marker{color:#FFC08A}
-</style>
-<style>
-.tg-guard{flex:0 0 100%;width:100%;box-sizing:border-box;margin:.7rem 0 0;font-size:0.8125rem;line-height:1.6;text-align:center;color:#8a3d10;
-  background:rgba(232,122,58,.1);border:1px solid rgba(232,122,58,.32);border-radius:8px;padding:.55rem .7rem}
-html.dark .tg-guard{color:#FFC08A;background:#3A2418;border-color:rgba(232,122,58,.55)}
-</style>
-<meta content="light" name="color-scheme"/><link href="institute.css?v=55" rel="stylesheet"/><link href="palette.css?v=58" rel="stylesheet"/><link href="global-layout.css?v=55" rel="stylesheet"/><meta content="index, follow, max-image-preview:large, max-snippet:-1" name="robots"/><meta content="20260919-contrast58" name="tg-home-build"/><style id="tg-pg-style">
-.tg-pg__jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 var(--space-6)}
-.tg-pg__jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid rgba(27,58,92,.28);background:#fff;color:#1B3A5C;font-weight:700;font-size:.9375rem;text-decoration:none}
-.tg-pg__jump a:hover{border-color:#E87A3A;color:#9a4a14}
-.tg-pg__h{font-size:var(--text-xl);font-weight:800;color:var(--color-primary);margin:var(--space-10) 0 var(--space-4);scroll-margin-top:96px}
-.tg-pg__h:first-of-type{margin-top:var(--space-4)}
-.tg-pg__h small{font-size:.9375rem;font-weight:600;color:#4a5b6c;margin-left:.4rem}
-.tg-pg__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
-.tg-pg__item{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;border-radius:14px;background:#e8edf2;box-shadow:var(--shadow-md);scroll-margin-top:96px}
-.tg-pg__item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
-.tg-pg__item:hover img{transform:scale(1.05)}
-.tg-pg__item:focus-visible{outline:3px solid #E87A3A;outline-offset:3px}
-.tg-pg__more{margin:var(--space-10) 0 0;text-align:center}
-.tg-pg__more a{font-weight:700;color:#1B3A5C}
-.tg-pg-lb__fig{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px;max-width:92vw}
-.tg-pg-lb .lightbox__img{max-width:92vw;max-height:78vh}
-.tg-pg-lb__cap{color:#fff;font-size:.9375rem;line-height:1.5;text-align:center;max-width:40rem;padding:0 12px}
-.tg-pg-lb .lightbox__counter{top:24px;bottom:auto;left:20px;transform:none;color:rgba(255,255,255,.85)}
-.tg-pg-lb .lightbox__close,.tg-pg-lb .lightbox__nav{z-index:2}
-html.dark .tg-pg__jump a{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
-html.dark .tg-pg__h small{color:#c9d4df}
-html.dark .tg-pg__more a{color:#FFC08A}
-@media(max-width:480px){.tg-pg__grid{grid-template-columns:repeat(2,1fr);gap:8px}.tg-pg__item{border-radius:10px}
-.tg-pg-lb .lightbox__img{max-height:64vh}
-.tg-pg-lb .lightbox__nav{top:auto;bottom:calc(24px + env(safe-area-inset-bottom));transform:none;width:52px;height:52px;font-size:1.5rem;background:rgba(255,255,255,.22)}
-.tg-pg-lb .lightbox__nav--prev{left:calc(50% - 68px)}.tg-pg-lb .lightbox__nav--next{right:calc(50% - 68px)}}
-</style>
+<meta content="#ffffff" name="theme-color"/>
+<meta content="light" name="color-scheme"/><meta content="index, follow, max-image-preview:large, max-snippet:-1" name="robots"/><meta content="20260919-contrast58" name="tg-home-build"/><link as="font" crossorigin href="/fonts/tg27-da.woff2" rel="preload" type="font/woff2"/><link as="font" crossorigin href="/fonts/tg27-t4a.woff2" rel="preload" type="font/woff2"/><link as="font" crossorigin href="/fonts/tg27-t8a.woff2" rel="preload" type="font/woff2"/>
+<link href="css/tg27-fonts.css?v=202612230710" rel="stylesheet"/>
+<link href="css/tg27.css?v=202612230710" rel="stylesheet"/>
 </head>
 <svg aria-hidden="true" focusable="false" style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol fill="none" id="ic-phone" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5Z"></path></symbol>
@@ -141,7 +47,7 @@ html.dark .tg-pg__more a{color:#FFC08A}
 <symbol fill="none" id="ic-book" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M4 5.5A2 2 0 0 1 6 3.5h13v14H6a2 2 0 0 0-2 2v-14Z"></path><path d="M4 19.5a2 2 0 0 1 2-2h13v3H6a2 2 0 0 1-2-1Z"></path></symbol>
 <symbol fill="currentColor" id="ic-star" stroke="none" viewbox="0 0 24 24"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.8l5.9-.9L12 3.6Z"></path></symbol>
 </defs></svg>
-<body class="institute">
+<body class="institute tg27 p-gallery">
 <a class="skip-link" href="#main">본문 바로가기</a>
 <header class="site-header">
 <div class="site-header__inner">
@@ -168,10 +74,10 @@ html.dark .tg-pg__more a{color:#FFC08A}
 </div>
 </header>
 <main class="page-enter" id="main">
-<section class="hero hero--compact" style="min-height:220px;">
+<section class="hero hero--compact">
 <div class="container">
 <div class="hero__content slide-up">
-<span class="section-label" style="color:var(--color-accent-light);">Photo Gallery</span>
+<span class="section-label">Photo Gallery</span>
 <h1 class="hero__title">사진 모음</h1>
 <p class="hero__desc">행신캠퍼스 · 화정캠퍼스 사진 30장 — 사진을 누르면 크게 볼 수 있습니다</p>
 </div>
@@ -233,29 +139,6 @@ html.dark .tg-pg__more a{color:#FFC08A}
 <footer class="site-footer texture-noise">
 <div class="container">
 <!-- [BLOCK-0] 푸터 아이콘 허브 전용 스타일 (self-contained · tgf- 접두사) -->
-<style>
-        .tgf-hub{list-style:none;margin:0;padding:0;}
-        .tgf-hub li{margin:0;}
-        .tgf-hub a{
-          display:flex;align-items:center;gap:10px;
-          min-height:44px;padding:6px 8px 6px 0;
-          color:rgba(255,255,255,.72);text-decoration:none;
-          font-size:var(--text-sm,.875rem);line-height:1.45;
-          border-radius:8px;transition:color .2s,background .2s;
-          touch-action:manipulation;
-        }
-        .tgf-hub a:hover{color:#FFB877;background:rgba(255,255,255,.06);}
-        .tgf-hub a:focus-visible{outline:2px solid #FFB877;outline-offset:2px;color:#fff;}
-        .tgf-hub .tgf-ic{
-          flex:0 0 auto;width:30px;height:30px;border-radius:8px;
-          display:flex;align-items:center;justify-content:center;
-          background:rgba(255,255,255,.09);font-size:1rem;
-        }
-        .tgf-hub b{color:rgba(255,255,255,.92);font-weight:700;}
-        .tgf-hub small{display:block;font-size:0.8125rem;color:rgba(255,255,255,.7);margin-top:1px;}
-        .tgf-hub a:hover small{color:rgba(255,255,255,.82);}
-        .tgf-note{margin-top:10px;font-size:0.8125rem;color:rgba(255,255,255,.72);line-height:1.6;}
-      </style>
 <!-- [BLOCK-1] 공통 푸터 허브 그리드 -->
 <div class="site-footer__grid">
 <div>
@@ -333,7 +216,7 @@ html.dark .tg-pg__more a{color:#FFC08A}
 <div class="site-footer__info">
 <span>상호: 탑그래머잉글리쉬학원</span>
 <span>대표: Grace 그래쌤</span>
-<span>사업자등록번호 행신캠퍼스 888-99-00613 · 화정캠퍼스 173-98-01129</span>
+<span>사업자등록번호 <span class="tg27-nw">행신캠퍼스 888-99-00613</span> · <span class="tg27-nw">화정캠퍼스 173-98-01129</span></span>
 <span>학원 설립·운영 등록번호 행신캠퍼스 제4553호 · 화정캠퍼스 제5908호 (경기도고양교육지원청)</span>
 <span>등록 학원명 행신캠퍼스 탑그래머잉글리쉬학원 · 화정캠퍼스 탑그래머잉글리쉬화정캠퍼스학원</span>
 <span>교습과정 보습(영어)</span>
@@ -372,5 +255,6 @@ html.dark .tg-pg__more a{color:#FFC08A}
     if (window.wcs && location.hostname === "topgrammar.co.kr") { wcs_do(); }
   </script>
 <script defer="True" src="visible-nav.js?v=55"></script><script defer src="gallery-page.js?v=0b56a012b9"></script>
+<script defer src="js/tg27.js?v=202612230710"></script>
 </body>
 </html>

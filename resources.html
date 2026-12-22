@@ -13,10 +13,6 @@
 <meta content="탑그래머잉글리쉬학원" property="og:site_name"/>
 <meta content="https://topgrammar.co.kr/resources.html" property="og:url"/>
 <link crossorigin="" href="https://cdn.jsdelivr.net" rel="preconnect"/>
-<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet"/>
-<link href="css/core.css?v=23" rel="stylesheet"/>
-<link href="css/components.css?v=11" rel="stylesheet"/>
-<link href="css/premium.css?v=2" rel="stylesheet"/>
 <link href="manifest.json" rel="manifest"/>
 <link href="images/logo-icon.svg" rel="icon" type="image/svg+xml"/>
 <link href="images/icon-192.png" rel="apple-touch-icon"/>
@@ -26,51 +22,11 @@
 <meta content="공지사항 | 탑그래머잉글리쉬 화정·행신 영어학원" name="twitter:title"/>
 <meta content="개강·특강·시간표 등 학원 소식을 한곳에서." name="twitter:description"/>
 <meta content="https://topgrammar.co.kr/images/og-image.png" name="twitter:image"/>
-<meta content="#1B3A5C" name="theme-color"/>
-<style>
-    body{opacity:1!important}.slide-up{opacity:1!important;transform:none!important}
-    .res-badge{display:inline-block;font-size:0.8125rem;font-weight:700;color:#1a3d8f;background:#eaf1fb;border-radius:9999px;padding:.25rem .7rem}
-    .notice{max-width:760px;margin:1.6rem auto 0;background:#fff;border:1px solid #e5e9f2;border-radius:16px;overflow:hidden}
-    .notice__row{display:flex;gap:1rem;align-items:center;padding:1rem 1.3rem;border-top:1px solid #eef1f7}
-    .notice__row:first-child{border-top:none}
-    .notice__date{flex:0 0 auto;font-size:0.8125rem;color:var(--color-text-sub)}  /* R2 게이트 조건②: #9aa3b2 는 기본 2.54:1 · 호버 2.39:1 로 **기본 상태부터** AA 미달이었다 */
-    .notice__title{font-size:1rem;color:#222;font-weight:600}
-    .notice__tag{flex:0 0 auto;font-size:0.8125rem;font-weight:700;color:#fff;background:#1a3d8f;border-radius:9999px;padding:.2rem .6rem}
-    .notice__tag--event{background:#A2530A}
-    .notice__tag--result{background:#775831}
-    .notice__row--pin{position:relative;background:linear-gradient(90deg,#f7ffd2 0%,#fff 72%)}
-    .notice__row--pin:before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:4px;border-radius:0 4px 4px 0;background:#192f43}
-    .notice__row--pin .notice__new{margin-left:-.5rem}
-    a.notice__row--pin:hover{background:linear-gradient(90deg,#efffb0 0%,#fafcef 72%)}
-    .notice__row--pin .notice__title{color:#192f43;font-weight:800}
-    .notice__new{flex:0 0 auto;font-size:.8125rem;font-weight:900;letter-spacing:.08em;color:#192f43;background:#e4ff3a;border-radius:6px;padding:.16rem .5rem;box-shadow:0 0 0 1px rgba(25,47,67,.16)}
-    a.notice__row{text-decoration:none;color:inherit;transition:background .15s}
-    a.notice__row:hover{background:#f6f8fc}
-    a.notice__row:focus-visible{outline:2px solid #1a3d8f;outline-offset:-2px}
-    .notice__go{flex:0 0 auto;margin-left:auto;font-size:0.8125rem;font-weight:700;color:#1a3d8f;white-space:nowrap}
-    .quick{display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center;margin-top:2rem}
-    .quick a{flex:1 1 200px;max-width:240px;text-align:center;padding:1rem;border-radius:12px;text-decoration:none;font-weight:700;border:1.5px solid #1a3d8f;color:#1a3d8f;background:#fff}
-    .quick a.fill{background:#1a3d8f;color:#fff}
-  
-    /* ===== 아이콘 시스템 (2026-08-06) =====
-       이모지 77개를 인라인 SVG 로 교체했다. 이모지는 OS 마다 다른 글리프로 렌더되어
-       색·크기·baseline 을 통제할 수 없고, 다색이라 브랜드 팔레트를 깨뜨린다.
-       SVG 는 currentColor 를 상속하므로 라이트/다크가 자동으로 따라온다. */
-    .ico{width:1em;height:1em;display:inline-block;vertical-align:-0.125em;flex:0 0 auto;
-      color:inherit;stroke:currentColor;}
-    /* 맥락별 광학 크기 — 1em 상속만으로는 푸터 15px·히어로 21px 로 작게 잡힌다(실측).
-       기능 아이콘 20px / 실적 패널 24px / 별점 18px 로 고정한다(GPT R1 규격). */
-    .tgf-ic .ico{width:20px;height:20px;}
-    .ic .ico,.tg-assist__ic .ico{width:24px;height:24px;}
-    .tg-rev__stars .ico,.tg-rev__av .ico{width:18px;height:18px;}
-    /* 별점은 비텍스트 그래픽이라 3:1 이 필요하다(WCAG 1.4.11).
-       #E8A33A 는 흰 카드에서 2.16:1 로 미달이었다(실측) → 라이트만 딥 앰버로. */
-    .ico--star{color:#D97706;}
-    html.dark .ico--star{color:#FFC06B;}
-    @media(prefers-color-scheme:dark){html:not(.light) .ico--star{color:#FFC06B;}}
-  </style>
-<link href="css/mobile.css?v=6" rel="stylesheet"/>
-<meta content="light" name="color-scheme"/><link href="institute.css?v=55" rel="stylesheet"/><link href="palette.css?v=58" rel="stylesheet"/><link href="global-layout.css?v=55" rel="stylesheet"/><meta content="index, follow, max-image-preview:large, max-snippet:-1" name="robots"/><meta content="20260919-contrast58" name="tg-home-build"/></head>
+<meta content="#ffffff" name="theme-color"/>
+<meta content="light" name="color-scheme"/><meta content="index, follow, max-image-preview:large, max-snippet:-1" name="robots"/><meta content="20260919-contrast58" name="tg-home-build"/><link as="font" crossorigin href="/fonts/tg27-da.woff2" rel="preload" type="font/woff2"/><link as="font" crossorigin href="/fonts/tg27-t4a.woff2" rel="preload" type="font/woff2"/><link as="font" crossorigin href="/fonts/tg27-t8a.woff2" rel="preload" type="font/woff2"/>
+<link href="css/tg27-fonts.css?v=202612230710" rel="stylesheet"/>
+<link href="css/tg27.css?v=202612230710" rel="stylesheet"/>
+</head>
 <svg aria-hidden="true" focusable="false" style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol fill="none" id="ic-phone" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5Z"></path></symbol>
 <symbol fill="none" id="ic-pin" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M12 21s7-5.7 7-11a7 7 0 1 0-14 0c0 5.3 7 11 7 11Z"></path><circle cx="12" cy="10" r="2.6"></circle></symbol>
@@ -91,7 +47,7 @@
 <symbol fill="none" id="ic-book" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M4 5.5A2 2 0 0 1 6 3.5h13v14H6a2 2 0 0 0-2 2v-14Z"></path><path d="M4 19.5a2 2 0 0 1 2-2h13v3H6a2 2 0 0 1-2-1Z"></path></symbol>
 <symbol fill="currentColor" id="ic-star" stroke="none" viewbox="0 0 24 24"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.8l5.9-.9L12 3.6Z"></path></symbol>
 </defs></svg>
-<body class="institute">
+<body class="institute tg27 p-resources">
 <a class="skip-link" href="#main">본문 바로가기</a>
 <header class="site-header">
 <div class="site-header__inner">
@@ -118,17 +74,17 @@
 </div>
 </header>
 <main class="page-enter" id="main">
-<section class="hero hero--compact" style="min-height:320px;">
-<div class="container slide-up" style="text-align:center;">
-<h1 style="font-size:1.875rem;font-weight:800;margin-bottom:.6rem;color:#192f43;">공지사항</h1>
-<p style="opacity:.92;line-height:1.7;">개강·특강·시간표 등 탑그래머의 학원 소식을 안내합니다.<br/>재원생 학습자료는 수업 중 배부·제공됩니다.</p>
+<section class="hero hero--compact">
+<div class="container slide-up">
+<h1>공지사항</h1>
+<p>개강·특강·시간표 등 탑그래머의 학원 소식을 안내합니다.<br/>재원생 학습자료는 수업 중 배부·제공됩니다.</p>
 </div>
 </section>
-<section class="section" style="padding:3.5rem 0;background:#f6f8fc;">
+<section class="section section--alt">
 <div class="container">
-<div style="text-align:center;">
+<div>
 <span class="res-badge">Notice</span>
-<h2 style="font-size:1.875rem;font-weight:800;margin:.8rem 0 .3rem;color:#16233a;">학원 소식</h2>
+<h2>학원 소식</h2>
 </div>
 <div class="notice">
 <a aria-label="2026학년도 2학기 기말고사 첫 결과 보기" class="notice__row notice__row--link notice__row--pin" data-new-until="2026-12-28" href="index.html#final-results"><span class="notice__tag notice__tag--result">성적</span><span class="notice__new">NEW</span><span class="notice__date">2026.11</span><span class="notice__title">2026학년도 2학기 기말고사 첫 결과 — 탑그래머 지도중 3학년 9명 전원 90점 이상</span><span aria-hidden="true" class="notice__go">결과 보기 →</span></a>
@@ -139,14 +95,14 @@
 <div class="notice__row"><span class="notice__tag">안내</span><span class="notice__date">상시</span><span class="notice__title">화정·행신 캠퍼스 반별 시간표는 전화 상담으로 문의해 주세요.</span></div>
 <div class="notice__row"><span class="notice__tag">안내</span><span class="notice__date">상시</span><span class="notice__title">재원생 학습자료(10단계 문법 암기공식·다의어 단어장·학년별 기출·수능특강 정리노트)는 수업 중 배부·제공됩니다.</span></div>
 </div>
-<p style="text-align:center;color:#56616b;font-size:0.875rem;margin-top:1.4rem;">자세한 일정과 모집 현황은 <a href="payment.html" style="color:#1a3d8f;font-weight:600;">상담 신청</a> 또는 전화로 확인하세요.</p>
+<p class="t-s t-sub">자세한 일정과 모집 현황은 <a href="payment.html">상담 신청</a> 또는 전화로 확인하세요.</p>
 </div>
 </section>
-<section class="section" style="padding:3.5rem 0;">
-<div class="container" style="text-align:center;">
+<section class="section">
+<div class="container">
 <span class="res-badge">Quick</span>
-<h2 style="font-size:1.875rem;font-weight:800;margin:.8rem 0 .3rem;color:#16233a;">바로 신청·문의</h2>
-<p style="color:#5a6373;">레벨테스트와 상담은 아래에서 바로 진행하세요.</p>
+<h2>바로 신청·문의</h2>
+<p>레벨테스트와 상담은 아래에서 바로 진행하세요.</p>
 <div class="quick">
 <a class="fill" href="leveltest.html">레벨테스트 안내</a>
 <a href="payment.html">상담 신청</a>
@@ -159,31 +115,6 @@
 <footer class="site-footer texture-noise">
 <div class="container">
 <!-- [BLOCK-0] 푸터 아이콘 허브 전용 스타일 (공통 블록 · 2026-07-04) -->
-<style>
-        /* 탑그래머 푸터 아이콘 허브 — 다크네이비(#0F2640) 푸터 위 흰 글자 톤 정합 */
-        .tgf-hub{list-style:none;margin:0;padding:0;}
-        .tgf-hub li{margin:0;}
-        .tgf-hub a{
-          display:flex;align-items:center;gap:10px;
-          min-height:44px;padding:6px 8px 6px 0;              /* 44px 터치타깃 */
-          color:rgba(255,255,255,.72);text-decoration:none;
-          font-size:var(--text-sm,.875rem);line-height:1.45;
-          border-radius:8px;transition:color .2s,background .2s;
-          touch-action:manipulation;
-        }
-        .tgf-hub a:hover{color:#FFB877;background:rgba(255,255,255,.06);}
-        .tgf-hub a:focus-visible{outline:2px solid #FFB877;outline-offset:2px;color:#fff;}
-        .tgf-hub .tgf-ic{
-          flex:0 0 auto;width:30px;height:30px;border-radius:8px;
-          display:flex;align-items:center;justify-content:center;
-          background:rgba(255,255,255,.09);font-size:1rem;
-        }
-        .tgf-hub b{color:rgba(255,255,255,.92);font-weight:700;}
-        .tgf-hub small{display:block;font-size:0.8125rem;color:rgba(255,255,255,.7);margin-top:1px;}
-        .tgf-hub a:hover small{color:rgba(255,255,255,.82);}
-        /* 두 열 페어(전화·오시는길 행신/화정)를 좁게 붙이는 보조 — 모바일 1열 자동 */
-        .tgf-note{margin-top:10px;font-size:0.8125rem;color:rgba(255,255,255,.72);line-height:1.6;}
-      </style>
 <!-- [BLOCK-1] 공통 푸터 허브 그리드 -->
 <div class="site-footer__grid">
 <!-- 열 1: 브랜드 (전 페이지 문구 통일 — 종전 3종 혼재 해소) -->
@@ -266,7 +197,7 @@
 <div class="site-footer__info">
 <span>상호: 탑그래머잉글리쉬학원</span>
 <span>대표: Grace 그래쌤</span>
-<span>사업자등록번호 행신캠퍼스 888-99-00613 · 화정캠퍼스 173-98-01129</span>
+<span>사업자등록번호 <span class="tg27-nw">행신캠퍼스 888-99-00613</span> · <span class="tg27-nw">화정캠퍼스 173-98-01129</span></span>
 <span>학원 설립·운영 등록번호 행신캠퍼스 제4553호 · 화정캠퍼스 제5908호 (경기도고양교육지원청)</span>
 <span>등록 학원명 행신캠퍼스 탑그래머잉글리쉬학원 · 화정캠퍼스 탑그래머잉글리쉬화정캠퍼스학원</span>
 <span>교습과정 보습(영어)</span>
@@ -298,5 +229,6 @@
     if (window.wcs && location.hostname === "topgrammar.co.kr") { wcs_do(); }
   </script>
 <script defer="True" src="visible-nav.js?v=55"></script><script>(function(){var n=Date.now();document.querySelectorAll('[data-new-until]').forEach(function(r){if(n<Date.parse(r.getAttribute('data-new-until')+'T00:00:00+09:00'))return;var e=r.querySelector('.notice__new');if(e)e.remove();r.classList.remove('notice__row--pin')})})();</script>
+<script defer src="js/tg27.js?v=202612230710"></script>
 </body>
 </html>

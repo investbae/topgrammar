@@ -13,10 +13,6 @@
 <meta content="탑그래머잉글리쉬학원" property="og:site_name"/>
 <meta content="https://topgrammar.co.kr/campus.html" property="og:url"/>
 <link crossorigin="" href="https://cdn.jsdelivr.net" rel="preconnect"/>
-<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet"/>
-<link href="css/core.css?v=23" rel="stylesheet"/>
-<link href="css/components.css?v=11" rel="stylesheet"/>
-<link href="css/premium.css?v=2" rel="stylesheet"/>
 <link href="manifest.json" rel="manifest"/>
 <link href="images/logo-icon.svg" rel="icon" type="image/svg+xml"/>
 <link href="images/icon-192.png" rel="apple-touch-icon"/>
@@ -26,39 +22,7 @@
 <meta content="화정동·행신동 영어학원 캠퍼스 안내 | 탑그래머잉글리쉬" name="twitter:title"/>
 <meta content="행신캠퍼스, 화정캠퍼스 위치 안내 및 상담 신청." name="twitter:description"/>
 <meta content="https://topgrammar.co.kr/images/og-image.png" name="twitter:image"/>
-<meta content="#1B3A5C" name="theme-color"/>
-<style>body{opacity:1!important}.slide-up{opacity:1!important;transform:none!important}
-    /* ===== 아이콘 시스템 (2026-08-06) =====
-       이모지 77개를 인라인 SVG 로 교체했다. 이모지는 OS 마다 다른 글리프로 렌더되어
-       색·크기·baseline 을 통제할 수 없고, 다색이라 브랜드 팔레트를 깨뜨린다.
-       SVG 는 currentColor 를 상속하므로 라이트/다크가 자동으로 따라온다. */
-    .ico{width:1em;height:1em;display:inline-block;vertical-align:-0.125em;flex:0 0 auto;
-      color:inherit;stroke:currentColor;}
-    /* 맥락별 광학 크기 — 1em 상속만으로는 푸터 15px·히어로 21px 로 작게 잡힌다(실측).
-       기능 아이콘 20px / 실적 패널 24px / 별점 18px 로 고정한다(GPT R1 규격). */
-    .tgf-ic .ico{width:20px;height:20px;}
-    .ic .ico,.tg-assist__ic .ico{width:24px;height:24px;}
-    .tg-rev__stars .ico,.tg-rev__av .ico{width:18px;height:18px;}
-    /* 별점은 비텍스트 그래픽이라 3:1 이 필요하다(WCAG 1.4.11).
-       #E8A33A 는 흰 카드에서 2.16:1 로 미달이었다(실측) → 라이트만 딥 앰버로. */
-    .ico--star{color:#D97706;}
-    html.dark .ico--star{color:#FFC06B;}
-    @media(prefers-color-scheme:dark){html:not(.light) .ico--star{color:#FFC06B;}}
-  </style>
-<style>
-    /* 모바일 하단 sticky CTA 바 (≤64px·데스크톱 숨김) — index에서 이식 2026-07-04 */
-    .tg-sticky{position:fixed;left:0;right:0;bottom:0;z-index:90;display:none;gap:0;
-      background:rgba(15,38,64,.93);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-      box-shadow:0 -6px 24px rgba(5,14,28,.4);border-top:1px solid rgba(255,255,255,.12);
-      padding-bottom:env(safe-area-inset-bottom);}
-    .tg-sticky__btn{flex:1;height:58px;display:flex;align-items:center;justify-content:center;gap:7px;
-      font-weight:800;font-size:1rem;text-decoration:none;}
-    .tg-sticky__btn--call{color:#fff;background:transparent;}
-    .tg-sticky__btn--call:active{background:rgba(255,255,255,.08);}
-    .tg-sticky__btn--test{color:#fff;background:linear-gradient(135deg,#F59E5E,#E87A3A);}
-    @media(max-width:1023px){.tg-sticky{display:flex;}body{padding-bottom:calc(58px + env(safe-area-inset-bottom) + 10px);}}
-  </style>
-<link href="css/mobile.css?v=6" rel="stylesheet"/>
+<meta content="#ffffff" name="theme-color"/>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -144,41 +108,10 @@
   ]
 }
 </script>
-<style>
-/* 개인정보 수집·이용 고지 컴포넌트 (self-contained·라이트/다크 대응) */
-.tg-pn{margin-top:1.2rem;text-align:left;border:1px solid rgba(27,58,92,.16);border-radius:12px;
-  background:rgba(246,248,252,.92);padding:1rem 1.1rem;font-size:0.8125rem;line-height:1.72;color:#2b3648}
-.tg-pn__h{font-weight:800;color:#1B3A5C;margin-bottom:.55rem;font-size:0.875rem}
-.tg-pn__h span{font-weight:600;color:#5b6472;font-size:0.875rem;margin-left:.35rem}
-.tg-pn__list{margin:0}
-.tg-pn__list>div{display:flex;gap:.7rem;padding:.34rem 0;border-top:1px solid rgba(27,58,92,.09)}
-.tg-pn__list>div:first-child{border-top:0}
-.tg-pn dt{flex:0 0 7.4em;font-weight:700;color:#1B3A5C}
-.tg-pn dd{margin:0;flex:1 1 auto}
-.tg-pn__child{margin-top:.9rem;padding:.8rem .9rem;border-radius:12px;
-  background:rgba(232,122,58,.09);border:1px solid rgba(232,122,58,.3)}
-.tg-pn__child>b{color:#8a3d10}
-.tg-pn__child ul{margin:.45rem 0 0;padding-left:1.3rem;list-style:disc outside}
-.tg-pn__child li::marker{color:#8a3d10}
-.tg-pn__child li{margin:.22rem 0}
-.tg-pn__law{display:block;margin-top:.55rem;font-size:0.875rem;color:#5b6472}
-.tg-pn a{color:#1a3d8f;text-decoration:underline}
-@media (max-width:560px){.tg-pn__list>div{flex-direction:column;gap:.05rem}.tg-pn dt{flex:none}}
-html.dark .tg-pn{background:#1B2333;border-color:rgba(255,255,255,.2);color:#E3E8F0}
-html.dark .tg-pn__list>div{border-top-color:rgba(255,255,255,.12)}
-html.dark .tg-pn__h,html.dark .tg-pn dt{color:#9EC5FF}
-html.dark .tg-pn a{color:#9EC5FF}
-html.dark .tg-pn__law,html.dark .tg-pn__h span{color:#B9C2CF}
-html.dark .tg-pn__child{background:#3A2418;border-color:rgba(232,122,58,.55);color:#F3E7DC}
-html.dark .tg-pn__child>b{color:#FFC08A}
-html.dark .tg-pn__child li::marker{color:#FFC08A}
-</style>
-<style>
-.tg-guard{flex:0 0 100%;width:100%;box-sizing:border-box;margin:.7rem 0 0;font-size:0.8125rem;line-height:1.6;text-align:center;color:#8a3d10;
-  background:rgba(232,122,58,.1);border:1px solid rgba(232,122,58,.32);border-radius:8px;padding:.55rem .7rem}
-html.dark .tg-guard{color:#FFC08A;background:#3A2418;border-color:rgba(232,122,58,.55)}
-</style>
-<meta content="light" name="color-scheme"/><link href="institute.css?v=55" rel="stylesheet"/><link href="palette.css?v=58" rel="stylesheet"/><link href="global-layout.css?v=55" rel="stylesheet"/><link href="css/local-seo.css?v=1" rel="stylesheet"/><meta content="index, follow, max-image-preview:large, max-snippet:-1" name="robots"/><meta content="20260919-contrast58" name="tg-home-build"/></head>
+<meta content="light" name="color-scheme"/><meta content="index, follow, max-image-preview:large, max-snippet:-1" name="robots"/><meta content="20260919-contrast58" name="tg-home-build"/><link as="font" crossorigin href="/fonts/tg27-da.woff2" rel="preload" type="font/woff2"/><link as="font" crossorigin href="/fonts/tg27-t4a.woff2" rel="preload" type="font/woff2"/><link as="font" crossorigin href="/fonts/tg27-t8a.woff2" rel="preload" type="font/woff2"/>
+<link href="css/tg27-fonts.css?v=202612230710" rel="stylesheet"/>
+<link href="css/tg27.css?v=202612230710" rel="stylesheet"/>
+</head>
 <svg aria-hidden="true" focusable="false" style="display:none" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol fill="none" id="ic-phone" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5Z"></path></symbol>
 <symbol fill="none" id="ic-pin" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M12 21s7-5.7 7-11a7 7 0 1 0-14 0c0 5.3 7 11 7 11Z"></path><circle cx="12" cy="10" r="2.6"></circle></symbol>
@@ -199,7 +132,7 @@ html.dark .tg-guard{color:#FFC08A;background:#3A2418;border-color:rgba(232,122,5
 <symbol fill="none" id="ic-book" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M4 5.5A2 2 0 0 1 6 3.5h13v14H6a2 2 0 0 0-2 2v-14Z"></path><path d="M4 19.5a2 2 0 0 1 2-2h13v3H6a2 2 0 0 1-2-1Z"></path></symbol>
 <symbol fill="currentColor" id="ic-star" stroke="none" viewbox="0 0 24 24"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.8l5.9-.9L12 3.6Z"></path></symbol>
 </defs></svg>
-<body class="institute">
+<body class="institute tg27 p-campus">
 <a class="skip-link" href="#main">본문 바로가기</a>
 <header class="site-header">
 <div class="site-header__inner">
@@ -226,10 +159,10 @@ html.dark .tg-guard{color:#FFC08A;background:#3A2418;border-color:rgba(232,122,5
 </div>
 </header>
 <main class="page-enter" id="main">
-<section class="hero hero--compact" style="min-height:220px;">
+<section class="hero hero--compact">
 <div class="container">
 <div class="hero__content slide-up">
-<span class="section-label" style="color:var(--color-accent-light);">Campus Guide</span>
+<span class="section-label">Campus Guide</span>
 <h1 class="hero__title">화정·행신 캠퍼스 안내</h1>
 <p class="hero__desc">행신캠퍼스 · 화정캠퍼스, 두 곳에서 만나보세요</p>
 </div>
@@ -239,24 +172,24 @@ html.dark .tg-guard{color:#FFC08A;background:#3A2418;border-color:rgba(232,122,5
 <section class="section section--mesh">
 <div class="container">
 <span id="haengsin"></span><span id="hwajeong"></span><!-- 외부 #haengsin/#hwajeong 링크 스크롤 앵커 (탭 선택은 core.js hash 매핑) -->
-<div aria-label="캠퍼스 선택" class="tabs slide-up" role="tablist" style="margin-bottom:var(--space-8);">
+<div aria-label="캠퍼스 선택" class="tabs slide-up" role="tablist">
 <button aria-controls="tab-haengsin" aria-selected="true" class="tab-btn is-active" data-tab="tab-haengsin" role="tab">행신캠퍼스</button>
 <button aria-controls="tab-hwajeong" aria-selected="false" class="tab-btn" data-tab="tab-hwajeong" role="tab">화정캠퍼스</button>
 </div>
 <div aria-label="행신캠퍼스" class="tab-panel is-active" id="tab-haengsin" role="tabpanel">
 <div class="slide-up">
 <!-- 상단: 주소 + 연락처 카드 -->
-<div class="campus-info-card glass-card hover-lift" style="margin-bottom:var(--space-6);">
-<div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:var(--space-4);">
+<div class="campus-info-card glass-card hover-lift">
+<div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:var(--space-4)">
 <div>
-<span class="title-badge title-badge--accent" style="margin-bottom:var(--space-2);">Main Campus</span>
-<h3 style="font-size:var(--text-xl);font-weight:800;margin-bottom:var(--space-2);margin-top:var(--space-2);color:var(--color-primary);">행신캠퍼스</h3>
-<p style="font-size:var(--text-base);color:var(--color-text);margin-bottom:var(--space-1);">경기도 고양시 덕양구 중앙로 559, 201호</p>
-<p style="font-size:var(--text-sm);color:var(--color-text-sub);">(행신동, 그랑프리빌딩 2층)</p>
+<span class="title-badge title-badge--accent">Main Campus</span>
+<h3>행신캠퍼스</h3>
+<p>경기도 고양시 덕양구 중앙로 559, 201호</p>
+<p class="t-s t-sub">(행신동, 그랑프리빌딩 2층)</p>
 </div>
-<div style="text-align:right;">
-<a href="tel:031-938-8889" style="font-size:var(--text-2xl);font-weight:800;color: var(--color-accent-ink);text-decoration:none;">031-938-8889</a>
-<div style="font-size:var(--text-xs);color:var(--color-text-light);margin-top:var(--space-1);">학기중 16:00~22:00 · 방학중 14:00~22:00 (월·화·목·금)</div>
+<div class="t-phone">
+<a href="tel:031-938-8889" style="text-decoration:none" class="t-key">031-938-8889</a>
+<div class="t-xs t-sub">학기중 16:00~22:00 · 방학중 14:00~22:00 (월·화·목·금)</div>
 </div>
 </div>
 </div>
@@ -266,58 +199,58 @@ html.dark .tg-guard{color:#FFC08A;background:#3A2418;border-color:rgba(232,122,5
 <div class="map-container__pin">
 <svg aria-hidden="true" fill="none" focusable="false" height="24" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
 </div>
-<div style="display:flex;gap:var(--space-3);flex-wrap:wrap;">
-<a class="btn btn--sm" href="https://map.naver.com/p/search/%ED%83%91%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%9E%89%EA%B8%80%EB%A6%AC%EC%89%AC%20%ED%96%89%EC%8B%A0" rel="noopener" style="background:#03C75A;color:#0A2E18;border-color:#03C75A;" target="_blank">네이버지도</a>
-<a class="btn btn--sm" href="https://map.kakao.com/link/search/%EA%B3%A0%EC%96%91%EC%8B%9C%20%EB%8D%95%EC%96%91%EA%B5%AC%20%EC%A4%91%EC%95%99%EB%A1%9C%20559" rel="noopener" style="background:#FEE500;color:#3C1E1E;border-color:#FEE500;" target="_blank">카카오맵</a>
-<a class="btn btn--sm" href="https://www.google.com/maps/search/%EA%B2%BD%EA%B8%B0%EB%8F%84+%EA%B3%A0%EC%96%91%EC%8B%9C+%EB%8D%95%EC%96%91%EA%B5%AC+%EC%A4%91%EC%95%99%EB%A1%9C+559" rel="noopener" style="background:#245bb2;color:#fff;border-color:#245bb2;" target="_blank">구글지도</a>
+<div style="display:flex;gap:var(--space-3);flex-wrap:wrap">
+<a class="btn btn--sm" href="https://map.naver.com/p/search/%ED%83%91%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%9E%89%EA%B8%80%EB%A6%AC%EC%89%AC%20%ED%96%89%EC%8B%A0" rel="noopener" style="background:#03C75A;color:#0A2E18;border-color:#03C75A" target="_blank">네이버지도</a>
+<a class="btn btn--sm" href="https://map.kakao.com/link/search/%EA%B3%A0%EC%96%91%EC%8B%9C%20%EB%8D%95%EC%96%91%EA%B5%AC%20%EC%A4%91%EC%95%99%EB%A1%9C%20559" rel="noopener" style="background:#FEE500;color:#3C1E1E;border-color:#FEE500" target="_blank">카카오맵</a>
+<a class="btn btn--sm" href="https://www.google.com/maps/search/%EA%B2%BD%EA%B8%B0%EB%8F%84+%EA%B3%A0%EC%96%91%EC%8B%9C+%EB%8D%95%EC%96%91%EA%B5%AC+%EC%A4%91%EC%95%99%EB%A1%9C+559" rel="noopener" style="background:#245bb2;color:#fff;border-color:#245bb2" target="_blank">구글지도</a>
 </div>
 </div>
 </div>
 <!-- 교통·시설·운영 그리드 -->
-<div class="section-divider" style="margin-bottom:var(--space-6);"><div class="section-divider__dot"></div></div>
-<div class="grid grid--3 slide-up" style="gap:var(--space-5);margin-bottom:var(--space-6);">
-<div class="card hover-lift slide-up stagger-1" style="padding:var(--space-5);">
-<div style="display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-4);">
-<div style="width:40px;height:40px;border-radius:var(--radius-md);background:rgba(27,58,92,0.08);display:flex;align-items:center;justify-content:center;">
+<div class="section-divider"><div class="section-divider__dot"></div></div>
+<div class="grid grid--3 slide-up" style="gap:var(--space-5)">
+<div class="card hover-lift slide-up stagger-1">
+<div style="display:flex;align-items:center;gap:var(--space-3)" class="t-row">
+<div class="t-ic">
 <svg aria-hidden="true" fill="none" focusable="false" height="20" stroke="var(--color-primary)" stroke-width="2" viewbox="0 0 24 24" width="20"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
 </div>
-<h4 style="font-size:var(--text-base);font-weight:700;">운영 시간</h4>
+<h4>운영 시간</h4>
 </div>
-<div style="font-size:var(--text-sm);line-height:1.8;color:var(--color-text-sub);">
-<div style="display:flex;justify-content:space-between;gap:12px;"><span style="font-weight:600;color:var(--color-text);flex:0 0 auto;">학기 중</span><span style="text-align:right;">월·화·목·금 16:00~22:00</span></div>
-<div style="display:flex;justify-content:space-between;gap:12px;"><span style="font-weight:600;color:var(--color-text);flex:0 0 auto;">방학 중</span><span style="text-align:right;">월·화·목·금 14:00~22:00</span></div>
-<div style="display:flex;justify-content:space-between;gap:12px;"><span style="font-weight:600;color:var(--color-text);flex:0 0 auto;">휴무</span><span style="color: var(--color-accent-ink);text-align:right;">수·토·일·공휴일</span></div>
+<div class="t-s t-sub">
+<div style="display:flex;justify-content:space-between;gap:12px" class="t-kv"><span>학기 중</span><span>월·화·목·금 16:00~22:00</span></div>
+<div style="display:flex;justify-content:space-between;gap:12px" class="t-kv"><span>방학 중</span><span>월·화·목·금 14:00~22:00</span></div>
+<div style="display:flex;justify-content:space-between;gap:12px" class="t-kv"><span>휴무</span><span class="t-key">수·토·일·공휴일</span></div>
 </div>
 </div>
-<div class="card hover-lift slide-up stagger-2" style="padding:var(--space-5);">
-<div style="display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-4);">
-<div style="width:40px;height:40px;border-radius:var(--radius-md);background:rgba(232,122,58,0.08);display:flex;align-items:center;justify-content:center;">
+<div class="card hover-lift slide-up stagger-2">
+<div style="display:flex;align-items:center;gap:var(--space-3)" class="t-row">
+<div class="t-ic">
 <svg aria-hidden="true" fill="none" focusable="false" height="20" stroke="var(--color-accent)" stroke-width="2" viewbox="0 0 24 24" width="20"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><line x1="4" x2="4" y1="22" y2="15"></line></svg>
 </div>
-<h4 style="font-size:var(--text-base);font-weight:700;">찾아오시는 길</h4>
+<h4>찾아오시는 길</h4>
 </div>
-<ul style="list-style:none;padding:0;margin:0;font-size:var(--text-sm);color:var(--color-text-sub);line-height:2;">
-<li><strong style="color:var(--color-text);">지하철</strong> — 경의중앙선 행신역 도보 5분</li>
-<li><strong style="color:var(--color-text);">버스</strong> — 행신2동 버스정류장 도보 3분</li>
-<li><strong style="color:var(--color-text);">랜드마크</strong> — 행신동 우체국 옆</li>
+<ul class="t-s t-sub">
+<li><strong>지하철</strong> — 경의중앙선 행신역 도보 5분</li>
+<li><strong>버스</strong> — 행신2동 버스정류장 도보 3분</li>
+<li><strong>랜드마크</strong> — 행신동 우체국 옆</li>
 </ul>
 </div>
-<div class="card hover-lift slide-up stagger-3" style="padding:var(--space-5);">
-<div style="display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-4);">
-<div style="width:40px;height:40px;border-radius:var(--radius-md);background:rgba(16,185,129,0.08);display:flex;align-items:center;justify-content:center;">
+<div class="card hover-lift slide-up stagger-3">
+<div style="display:flex;align-items:center;gap:var(--space-3)" class="t-row">
+<div class="t-ic">
 <svg aria-hidden="true" fill="none" focusable="false" height="20" stroke="var(--color-success)" stroke-width="2" viewbox="0 0 24 24" width="20"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
 </div>
-<h4 style="font-size:var(--text-base);font-weight:700;">시설 안내</h4>
+<h4>시설 안내</h4>
 </div>
-<ul style="list-style:none;padding:0;margin:0;font-size:var(--text-sm);color:var(--color-text-sub);line-height:2;">
-<li><strong style="color:var(--color-text);">자습실</strong> — 1인 1지정석 하루 종일 · 커피·간식 제공</li>
-<li><strong style="color:var(--color-text);">소수정예</strong> — 학생별 맞춤 밀착 관리</li>
-<li><strong style="color:var(--color-text);">주차</strong> — 건물 내 가능 (1시간 무료)</li>
+<ul class="t-s t-sub">
+<li><strong>자습실</strong> — 1인 1지정석 하루 종일 · 커피·간식 제공</li>
+<li><strong>소수정예</strong> — 학생별 맞춤 밀착 관리</li>
+<li><strong>주차</strong> — 건물 내 가능 (1시간 무료)</li>
 </ul>
 </div>
 </div>
 <!-- 시설 사진 갤러리 -->
-<div class="section-divider" style="margin-bottom:var(--space-6);"><div class="section-divider__dot"></div></div>
+<div class="section-divider"><div class="section-divider__dot"></div></div>
 <div class="campus-gallery slide-up">
 <h4 class="campus-gallery__title">행신캠퍼스 시설 둘러보기</h4>
 <div class="campus-gallery__grid" id="gallery-haengsin">
@@ -349,7 +282,7 @@ html.dark .tg-guard{color:#FFC08A;background:#3A2418;border-color:rgba(232,122,5
 </div>
 </div>
 <!-- 네이버 플레이스 + CTA -->
-<div style="display:flex;align-items:center;justify-content:center;gap:var(--space-4);flex-wrap:wrap;padding:var(--space-6) 0;">
+<div style="display:flex;align-items:center;gap:var(--space-4);flex-wrap:wrap">
 <a class="btn btn--outline btn--lg" href="https://m.place.naver.com/place/31824912" rel="noopener" target="_blank">네이버 플레이스 보기</a>
 <a class="btn btn--outline btn--lg" href="haengsin.html">행신캠퍼스 수업·교습비 안내</a>
 <a class="btn btn--primary btn--lg" data-campus="haengsin" href="#consultForm">행신캠퍼스 상담 신청</a>
@@ -359,18 +292,18 @@ html.dark .tg-guard{color:#FFC08A;background:#3A2418;border-color:rgba(232,122,5
 <div aria-label="화정캠퍼스" class="tab-panel" id="tab-hwajeong" role="tabpanel">
 <div class="slide-up">
 <!-- 상단: 주소 + 연락처 카드 -->
-<div class="campus-info-card glass-card hover-lift" style="margin-bottom:var(--space-6);">
-<div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:var(--space-4);">
+<div class="campus-info-card glass-card hover-lift">
+<div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:var(--space-4)">
 <div>
-<span class="title-badge" style="margin-bottom:var(--space-2);">Branch Campus</span>
-<h3 style="font-size:var(--text-xl);font-weight:800;margin-bottom:var(--space-2);margin-top:var(--space-2);color:var(--color-primary);">화정캠퍼스</h3>
-<p style="font-size:var(--text-base);color:var(--color-text);margin-bottom:var(--space-1);">경기도 고양시 덕양구 중앙로 628, 307호</p>
-<p style="font-size:var(--text-sm);color:var(--color-text-sub);">(화정동, 예일프라자 3층)</p>
+<span class="title-badge">Branch Campus</span>
+<h3>화정캠퍼스</h3>
+<p>경기도 고양시 덕양구 중앙로 628, 307호</p>
+<p class="t-s t-sub">(화정동, 예일프라자 3층)</p>
 </div>
-<div style="text-align:right;">
-<a href="tel:031-994-3090" style="font-size:var(--text-2xl);font-weight:800;color: var(--color-accent-ink);text-decoration:none;">031-994-3090</a>
-<div style="font-size:var(--text-xs);color:var(--color-text-light);margin-top:var(--space-1);">
-<a href="tel:0507-1301-7903" style="color:var(--color-text-sub);text-decoration:none;">0507-1301-7903</a> · 학기중 16:00~22:00 · 방학중 14:00~22:00
+<div class="t-phone">
+<a href="tel:031-994-3090" style="text-decoration:none" class="t-key">031-994-3090</a>
+<div class="t-xs t-sub">
+<a href="tel:0507-1301-7903" style="text-decoration:none" class="t-sub">0507-1301-7903</a> · 학기중 16:00~22:00 · 방학중 14:00~22:00
                   </div>
 </div>
 </div>
@@ -381,58 +314,58 @@ html.dark .tg-guard{color:#FFC08A;background:#3A2418;border-color:rgba(232,122,5
 <div class="map-container__pin">
 <svg aria-hidden="true" fill="none" focusable="false" height="24" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
 </div>
-<div style="display:flex;gap:var(--space-3);flex-wrap:wrap;">
-<a class="btn btn--sm" href="https://map.naver.com/p/search/%ED%83%91%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%9E%89%EA%B8%80%EB%A6%AC%EC%89%AC%20%ED%99%94%EC%A0%95" rel="noopener" style="background:#03C75A;color:#0A2E18;border-color:#03C75A;" target="_blank">네이버지도</a>
-<a class="btn btn--sm" href="https://map.kakao.com/link/search/%ED%83%91%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%9E%89%EA%B8%80%EB%A6%AC%EC%89%AC%20%ED%99%94%EC%A0%95" rel="noopener" style="background:#FEE500;color:#3C1E1E;border-color:#FEE500;" target="_blank">카카오맵</a>
-<a class="btn btn--sm" href="https://www.google.com/maps/search/%EA%B2%BD%EA%B8%B0%EB%8F%84+%EA%B3%A0%EC%96%91%EC%8B%9C+%EB%8D%95%EC%96%91%EA%B5%AC+%EC%A4%91%EC%95%99%EB%A1%9C+628+%EC%98%88%EC%9D%BC%ED%94%84%EB%9D%BC%EC%9E%90" rel="noopener" style="background:#245bb2;color:#fff;border-color:#245bb2;" target="_blank">구글지도</a>
+<div style="display:flex;gap:var(--space-3);flex-wrap:wrap">
+<a class="btn btn--sm" href="https://map.naver.com/p/search/%ED%83%91%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%9E%89%EA%B8%80%EB%A6%AC%EC%89%AC%20%ED%99%94%EC%A0%95" rel="noopener" style="background:#03C75A;color:#0A2E18;border-color:#03C75A" target="_blank">네이버지도</a>
+<a class="btn btn--sm" href="https://map.kakao.com/link/search/%ED%83%91%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%9E%89%EA%B8%80%EB%A6%AC%EC%89%AC%20%ED%99%94%EC%A0%95" rel="noopener" style="background:#FEE500;color:#3C1E1E;border-color:#FEE500" target="_blank">카카오맵</a>
+<a class="btn btn--sm" href="https://www.google.com/maps/search/%EA%B2%BD%EA%B8%B0%EB%8F%84+%EA%B3%A0%EC%96%91%EC%8B%9C+%EB%8D%95%EC%96%91%EA%B5%AC+%EC%A4%91%EC%95%99%EB%A1%9C+628+%EC%98%88%EC%9D%BC%ED%94%84%EB%9D%BC%EC%9E%90" rel="noopener" style="background:#245bb2;color:#fff;border-color:#245bb2" target="_blank">구글지도</a>
 </div>
 </div>
 </div>
 <!-- 교통·시설·운영 그리드 -->
-<div class="section-divider" style="margin-bottom:var(--space-6);"><div class="section-divider__dot"></div></div>
-<div class="grid grid--3 slide-up" style="gap:var(--space-5);margin-bottom:var(--space-6);">
-<div class="card hover-lift slide-up stagger-1" style="padding:var(--space-5);">
-<div style="display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-4);">
-<div style="width:40px;height:40px;border-radius:var(--radius-md);background:rgba(27,58,92,0.08);display:flex;align-items:center;justify-content:center;">
+<div class="section-divider"><div class="section-divider__dot"></div></div>
+<div class="grid grid--3 slide-up" style="gap:var(--space-5)">
+<div class="card hover-lift slide-up stagger-1">
+<div style="display:flex;align-items:center;gap:var(--space-3)" class="t-row">
+<div class="t-ic">
 <svg aria-hidden="true" fill="none" focusable="false" height="20" stroke="var(--color-primary)" stroke-width="2" viewbox="0 0 24 24" width="20"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
 </div>
-<h4 style="font-size:var(--text-base);font-weight:700;">운영 시간</h4>
+<h4>운영 시간</h4>
 </div>
-<div style="font-size:var(--text-sm);line-height:1.8;color:var(--color-text-sub);">
-<div style="display:flex;justify-content:space-between;gap:12px;"><span style="font-weight:600;color:var(--color-text);flex:0 0 auto;">학기 중</span><span style="text-align:right;">월·화·목·금 16:00~22:00 · 수 17:00~22:00 · 토 16:00~22:00</span></div>
-<div style="display:flex;justify-content:space-between;gap:12px;"><span style="font-weight:600;color:var(--color-text);flex:0 0 auto;">방학 중</span><span style="text-align:right;">월·화·목·금 14:00~22:00 · 수·토 16:00~22:00</span></div>
-<div style="display:flex;justify-content:space-between;gap:12px;"><span style="font-weight:600;color:var(--color-text);flex:0 0 auto;">휴무</span><span style="color: var(--color-accent-ink);text-align:right;">일·공휴일</span></div>
+<div class="t-s t-sub">
+<div style="display:flex;justify-content:space-between;gap:12px" class="t-kv"><span>학기 중</span><span>월·화·목·금 16:00~22:00 · 수 17:00~22:00 · 토 16:00~22:00</span></div>
+<div style="display:flex;justify-content:space-between;gap:12px" class="t-kv"><span>방학 중</span><span>월·화·목·금 14:00~22:00 · 수·토 16:00~22:00</span></div>
+<div style="display:flex;justify-content:space-between;gap:12px" class="t-kv"><span>휴무</span><span class="t-key">일·공휴일</span></div>
 </div>
 </div>
-<div class="card hover-lift slide-up stagger-2" style="padding:var(--space-5);">
-<div style="display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-4);">
-<div style="width:40px;height:40px;border-radius:var(--radius-md);background:rgba(232,122,58,0.08);display:flex;align-items:center;justify-content:center;">
+<div class="card hover-lift slide-up stagger-2">
+<div style="display:flex;align-items:center;gap:var(--space-3)" class="t-row">
+<div class="t-ic">
 <svg aria-hidden="true" fill="none" focusable="false" height="20" stroke="var(--color-accent)" stroke-width="2" viewbox="0 0 24 24" width="20"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><line x1="4" x2="4" y1="22" y2="15"></line></svg>
 </div>
-<h4 style="font-size:var(--text-base);font-weight:700;">찾아오시는 길</h4>
+<h4>찾아오시는 길</h4>
 </div>
-<ul style="list-style:none;padding:0;margin:0;font-size:var(--text-sm);color:var(--color-text-sub);line-height:2;">
-<li><strong style="color:var(--color-text);">지하철</strong> — 화정역 2번 출구 926m</li>
-<li><strong style="color:var(--color-text);">버스</strong> — 고양경찰서역 하차 바로 앞</li>
-<li><strong style="color:var(--color-text);">랜드마크</strong> — 예일프라자 3층</li>
+<ul class="t-s t-sub">
+<li><strong>지하철</strong> — 화정역 2번 출구 926m</li>
+<li><strong>버스</strong> — 고양경찰서역 하차 바로 앞</li>
+<li><strong>랜드마크</strong> — 예일프라자 3층</li>
 </ul>
 </div>
-<div class="card hover-lift slide-up stagger-3" style="padding:var(--space-5);">
-<div style="display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-4);">
-<div style="width:40px;height:40px;border-radius:var(--radius-md);background:rgba(16,185,129,0.08);display:flex;align-items:center;justify-content:center;">
+<div class="card hover-lift slide-up stagger-3">
+<div style="display:flex;align-items:center;gap:var(--space-3)" class="t-row">
+<div class="t-ic">
 <svg aria-hidden="true" fill="none" focusable="false" height="20" stroke="var(--color-success)" stroke-width="2" viewbox="0 0 24 24" width="20"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
 </div>
-<h4 style="font-size:var(--text-base);font-weight:700;">시설 안내</h4>
+<h4>시설 안내</h4>
 </div>
-<ul style="list-style:none;padding:0;margin:0;font-size:var(--text-sm);color:var(--color-text-sub);line-height:2;">
-<li><strong style="color:var(--color-text);">자습실</strong> — 1인 1지정석 하루 종일 · 커피·간식 제공</li>
-<li><strong style="color:var(--color-text);">Wi-Fi</strong> — 무료 무선 인터넷</li>
-<li><strong style="color:var(--color-text);">주차</strong> — 건물 내 주차 가능</li>
+<ul class="t-s t-sub">
+<li><strong>자습실</strong> — 1인 1지정석 하루 종일 · 커피·간식 제공</li>
+<li><strong>Wi-Fi</strong> — 무료 무선 인터넷</li>
+<li><strong>주차</strong> — 건물 내 주차 가능</li>
 </ul>
 </div>
 </div>
 <!-- 시설 사진 갤러리 -->
-<div class="section-divider" style="margin-bottom:var(--space-6);"><div class="section-divider__dot"></div></div>
+<div class="section-divider"><div class="section-divider__dot"></div></div>
 <div class="campus-gallery slide-up">
 <h4 class="campus-gallery__title">화정캠퍼스 시설 둘러보기</h4>
 <div class="campus-gallery__grid" id="gallery-hwajeong">
@@ -464,7 +397,7 @@ html.dark .tg-guard{color:#FFC08A;background:#3A2418;border-color:rgba(232,122,5
 </div>
 </div>
 <!-- 커뮤니티 + CTA -->
-<div style="display:flex;align-items:center;justify-content:center;gap:var(--space-4);flex-wrap:wrap;padding:var(--space-6) 0;">
+<div style="display:flex;align-items:center;gap:var(--space-4);flex-wrap:wrap">
 <a class="btn btn--outline btn--lg" href="https://m.place.naver.com/place/1191291640" rel="noopener" target="_blank">네이버 플레이스 보기</a>
 <a class="btn btn--outline btn--lg" href="https://cafe.naver.com/lilac1004" rel="noopener" target="_blank">네이버 카페</a>
 <a class="btn btn--outline btn--lg" href="hwajeong.html">화정캠퍼스 수업·교습비 안내</a>
@@ -486,17 +419,17 @@ html.dark .tg-guard{color:#FFC08A;background:#3A2418;border-color:rgba(232,122,5
 </div>
 <div class="section-divider mb-8"><div class="section-divider__dot"></div></div>
 <!-- 상담 신청 — 국내 온라인 폼(네이버폼) + 전화. 신청 정보는 네이버 국내 접수. -->
-<div class="card slide-up" id="consultForm" style="max-width:560px;margin:0 auto;padding:var(--space-8);text-align:center;scroll-margin-top:96px;">
-<p style="font-size:var(--text-base);color:var(--color-text);line-height:1.9;margin-bottom:var(--space-6);">
+<div class="card slide-up" id="consultForm">
+<p>
             온라인 상담 신청은 <strong>국내(네이버폼)</strong>로 접수합니다.<br/>
             온라인 신청 정보는 네이버폼(국내)에서 접수됩니다. 웹사이트 정적 호스팅·접속기록 처리에 관한 사항은 개인정보처리방침을 따릅니다.</p>
-<div style="display:flex;flex-direction:column;gap:var(--space-3);max-width:420px;margin:0 auto;">
+<div style="display:grid;gap:var(--space-3)">
 <a class="btn btn--primary btn--lg btn--full" href="https://naver.me/5Ol33LGS" rel="noopener" target="_blank"><svg aria-hidden="true" class="ico" focusable="false"><use href="#ic-form"></use></svg> 온라인 상담 신청하기 (네이버폼)</a>
 <p class="tg-guard"><svg aria-hidden="true" class="ico" focusable="false"><use href="#ic-pin"></use></svg> <b>보호자(부모님 등 법정대리인)가 작성</b>하는 신청서입니다. 만 14세 미만 학생은 직접 작성하지 마시고 보호자께 부탁하거나 학원으로 전화해 주세요.</p>
 <a class="btn btn--outline btn--lg btn--full" href="tel:031-938-8889"><svg aria-hidden="true" class="ico" focusable="false"><use href="#ic-phone"></use></svg> 행신캠퍼스 · 031-938-8889</a>
 <a class="btn btn--outline btn--lg btn--full" href="tel:031-994-3090"><svg aria-hidden="true" class="ico" focusable="false"><use href="#ic-phone"></use></svg> 화정캠퍼스 · 031-994-3090</a>
 </div>
-<p style="font-size:var(--text-sm);color:var(--color-text-sub);margin-top:var(--space-5);line-height:1.75;">온라인 신청은 <strong>국내(네이버폼)</strong>로 접수되며, 신청 후 24시간 내 연락이 없으면 캠퍼스로 전화 주세요.</p>
+<p class="t-s t-sub">온라인 신청은 <strong>국내(네이버폼)</strong>로 접수되며, 신청 후 24시간 내 연락이 없으면 캠퍼스로 전화 주세요.</p>
 <div class="tg-pn">
 <div class="tg-pn__h">개인정보 수집·이용 안내<span>「개인정보 보호법」 제15조제2항</span></div>
 <dl class="tg-pn__list">
@@ -533,29 +466,6 @@ html.dark .tg-guard{color:#FFC08A;background:#3A2418;border-color:rgba(232,122,5
 <footer class="site-footer texture-noise">
 <div class="container">
 <!-- [BLOCK-0] 푸터 아이콘 허브 전용 스타일 (self-contained · tgf- 접두사) -->
-<style>
-        .tgf-hub{list-style:none;margin:0;padding:0;}
-        .tgf-hub li{margin:0;}
-        .tgf-hub a{
-          display:flex;align-items:center;gap:10px;
-          min-height:44px;padding:6px 8px 6px 0;
-          color:rgba(255,255,255,.72);text-decoration:none;
-          font-size:var(--text-sm,.875rem);line-height:1.45;
-          border-radius:8px;transition:color .2s,background .2s;
-          touch-action:manipulation;
-        }
-        .tgf-hub a:hover{color:#FFB877;background:rgba(255,255,255,.06);}
-        .tgf-hub a:focus-visible{outline:2px solid #FFB877;outline-offset:2px;color:#fff;}
-        .tgf-hub .tgf-ic{
-          flex:0 0 auto;width:30px;height:30px;border-radius:8px;
-          display:flex;align-items:center;justify-content:center;
-          background:rgba(255,255,255,.09);font-size:1rem;
-        }
-        .tgf-hub b{color:rgba(255,255,255,.92);font-weight:700;}
-        .tgf-hub small{display:block;font-size:0.8125rem;color:rgba(255,255,255,.7);margin-top:1px;}
-        .tgf-hub a:hover small{color:rgba(255,255,255,.82);}
-        .tgf-note{margin-top:10px;font-size:0.8125rem;color:rgba(255,255,255,.72);line-height:1.6;}
-      </style>
 <!-- [BLOCK-1] 공통 푸터 허브 그리드 -->
 <div class="site-footer__grid">
 <div>
@@ -633,7 +543,7 @@ html.dark .tg-guard{color:#FFC08A;background:#3A2418;border-color:rgba(232,122,5
 <div class="site-footer__info">
 <span>상호: 탑그래머잉글리쉬학원</span>
 <span>대표: Grace 그래쌤</span>
-<span>사업자등록번호 행신캠퍼스 888-99-00613 · 화정캠퍼스 173-98-01129</span>
+<span>사업자등록번호 <span class="tg27-nw">행신캠퍼스 888-99-00613</span> · <span class="tg27-nw">화정캠퍼스 173-98-01129</span></span>
 <span>학원 설립·운영 등록번호 행신캠퍼스 제4553호 · 화정캠퍼스 제5908호 (경기도고양교육지원청)</span>
 <span>등록 학원명 행신캠퍼스 탑그래머잉글리쉬학원 · 화정캠퍼스 탑그래머잉글리쉬화정캠퍼스학원</span>
 <span>교습과정 보습(영어)</span>
@@ -755,7 +665,8 @@ html.dark .tg-guard{color:#FFC08A;background:#3A2418;border-color:rgba(232,122,5
     //   실사용자 통계만 남기려면 운영 도메인에서만 전송해야 한다.
     if (window.wcs && location.hostname === "topgrammar.co.kr") { wcs_do(); }
   </script>
-<script defer="True" src="gallery-accessibility.js?v=55"></script><script defer="True" src="visible-nav.js?v=55"></script><script defer src="suneung-popup.js?v=202611302330"></script>
-<script defer src="results-popup.js?v=202611302330"></script>
+<script defer="True" src="gallery-accessibility.js?v=55"></script><script defer="True" src="visible-nav.js?v=55"></script><script defer src="suneung-popup.js?v=202612230710"></script>
+<script defer src="results-popup.js?v=202612230710"></script>
+<script defer src="js/tg27.js?v=202612230710"></script>
 </body>
 </html>
