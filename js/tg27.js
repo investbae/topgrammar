@@ -118,4 +118,15 @@
     };
     addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true }); upd();
   }
+
+  /* 후기 목차(PC 왼쪽에 고정): 지금 읽는 후기 표시 */
+  const rv = [...d.querySelectorAll('.tg27-rv a')], wide = matchMedia('(min-width:1024px)');
+  if (rv.length) {
+    const cs = rv.map(a => d.getElementById(a.hash.slice(1))); let c0 = -2, busy = false;
+    const f = () => {
+      busy = false; let n = -1; if (wide.matches) cs.forEach((c, i) => { if (c && c.getBoundingClientRect().top <= Math.min(innerHeight * .42, 240)) n = i; });
+      if (n === c0) return; c0 = n; rv.forEach((a, i) => i === n ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+    };
+    addEventListener('scroll', () => { if (!busy) { busy = true; requestAnimationFrame(f); } }, { passive: true }); addEventListener('resize', f); f();
+  }
 })();

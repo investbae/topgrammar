@@ -1,6 +1,7 @@
 :root{--ink:#12224a;--sub:#3a4a6f;--blue:#1d4fe0;--blue-d:#1740b9;--sky:#e8f1ff;--sky2:#f4f8ff;--line:#d3e0f6;--yel:#ffdc45;--yel2:#fff6d2;--red:#f0452f;--redt:#c2301c;--red2:#ffeee9;--mint:#d8f6ea;--mintt:#0a674c;--wh:#fff;
 --disp:"TG Display","TG Text","Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;--txt:"TG Text","Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
 --gut:20px;--w:1160px;--r:20px;--rs:12px;--hd:0px;--bar:0px}
+:root{--sky:#eaf1ff;--sky2:#f5f8fe;--line:#dce5f4;--sh:0 1px 2px rgba(18,34,74,.05),0 12px 32px -8px rgba(18,34,74,.09);--sh2:0 2px 4px rgba(18,34,74,.05),0 24px 56px -16px rgba(18,34,74,.18);--deep:radial-gradient(120% 90% at 88% 0%,#2558ea 0%,rgba(37,88,234,0) 62%),linear-gradient(165deg,#1b4bd8 0%,#153aae 55%,#0f2a80 100%);--hl:linear-gradient(transparent 62%,#ffe473 62% 94%,transparent 94%)}
 @media(min-width:1024px){:root{--gut:32px;--r:24px;--rs:14px;--hd:72px}}
 html body.tg27{font-family:var(--txt);color:var(--ink);background:var(--wh);word-break:keep-all;overflow-wrap:break-word;-webkit-tap-highlight-color:rgba(29,79,224,.12)}
 .tg27 .skip-link{position:absolute;left:12px;top:-80px;z-index:2000;background:var(--ink);color:#fff;padding:12px 18px;border-radius:0 0 12px 12px;font-weight:700}
@@ -50,7 +51,8 @@ body.tg27 .site-nav__link:nth-last-child(1)::after{content:none}
 body.tg27:has(.tg-sticky) .site-footer{padding-bottom:calc(97px + env(safe-area-inset-bottom))}
 }
 @media(max-width:389px){.tg27-more2{display:none}}
-@media(max-width:374px){.tg27 .tg-sticky{gap:3px;padding-inline:8px}.tg27 .tg-sticky.has-rv{grid-template-columns:52px 54px 38px minmax(0,1fr)}.tg27 .tg-sticky.has-rv.is-top{grid-template-columns:52px 54px minmax(0,1fr)}.tg27 .tg-sticky .tg-sticky__btn--test:last-child{padding:0 6px;font-size:15px;letter-spacing:-.05em}}
+@media(min-width:354px) and (max-width:389px){body.tg27 .institute-ribbon>div{gap:8px}body.tg27 .institute-ribbon span,body.tg27 .institute-ribbon span:first-child{font-size:13.5px;letter-spacing:-.035em;white-space:nowrap}}
+@media(max-width:374px){.tg27 .tg-sticky{gap:3px;padding-inline:8px}.tg27 .tg-sticky.has-rv{grid-template-columns:52px 57px 38px minmax(0,1fr)}.tg27 .tg-sticky.has-rv.is-top{grid-template-columns:52px 57px minmax(0,1fr)}.tg27 .tg-sticky .tg-sticky__btn--test:last-child{padding:0 6px;font-size:15px;letter-spacing:-.05em}}
 .tg27-sheet{position:fixed;inset:0;width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;background:none;color:var(--ink);font-family:var(--txt)}
 .tg27-sheet::backdrop{background:rgba(18,34,74,.5)}
 .tg27-sheet__in{position:absolute;left:0;right:0;bottom:0;max-height:min(88vh,88dvh);overflow:auto;overscroll-behavior:contain;padding:10px 20px calc(24px + env(safe-area-inset-bottom));background:#fff;border-radius:24px 24px 0 0}
@@ -318,3 +320,12 @@ dd>.tg27-nw{white-space:normal}
 @media(max-width:899px) and (max-height:500px){.lightbox{padding:16px 80px}.lightbox__img{max-height:calc(100dvh - 72px)}.lightbox__nav{top:50%;bottom:auto;margin-top:-26px}.lightbox__nav--prev{left:14px}.lightbox__nav--next{right:14px}}
 .ls-fees td:nth-child(2){white-space:nowrap}
 @media(max-width:339px){.btn--full[href^="tel:"]{font-size:15px;letter-spacing:-.04em;gap:6px;padding-inline:8px}}
+.btn,.hero__btn,.ls-btn{border-radius:14px}
+.section--primary{background:var(--sky2)}
+.section--alt .card,.section--primary .card,.value-card,.pricing-card,.stage-card,.material-card,.tg-sch__card,.ls-card,.wrap .card{box-shadow:var(--sh)}
+.card,.value-card,.pricing-card,.stage-card,.material-card,.ls-card{border-width:1px}
+.pricing-card--featured{border-width:2px;box-shadow:var(--sh2)}
+.t-mentor,.section:has(>.container>.cta-premium),.section.cta-premium,.section.t-blue,.ls-cta,.tgl-final{background:var(--deep)}
+.section:has(>.container>.cta-premium) .cta-premium{background:none}
+.tg-dir-lead,#director .stagger-2>.tg-dir-lead{background:var(--yel2)}
+.material-card--highlight,.t-hire{background:linear-gradient(150deg,#ffe78a,#fff3c4)!important;border-color:transparent!important}
