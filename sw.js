@@ -1,6 +1,6 @@
 /* Service Worker - TopGrammar PWA */
-var CACHE_NAME = 'tg-v75-tg27-202612230900';
-var HOME_BUILD = '202612230900-tg27';
+var CACHE_NAME = 'tg-v75-tg27-202612231333';
+var HOME_BUILD = '202612231333-tg27';
 
 self.addEventListener('message', function (event) {
   if (event.data && event.data.type === 'TG_GET_BUILD' && event.ports[0]) {

@@ -3,7 +3,7 @@
 <html class="light" data-site-theme="light" lang="ko">
 <head>
 <meta content="default-src 'self'; script-src 'self' https://wcs.pstatic.net https://ssl.pstatic.net/melona/libs/gfp-nac-module/synchronizer.js; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.naver.com https://*.naver.net; font-src 'self'; connect-src 'self' https://*.naver.com https://*.naver.net; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'" http-equiv="Content-Security-Policy"/><meta content="strict-origin-when-cross-origin" name="referrer"/><meta charset="utf-8"/>
-<meta content="202612230900-tg27" name="tg-home-build"/>
+<meta content="202612231333-tg27" name="tg-home-build"/>
 <meta content="light" name="color-scheme"/>
 <style>html{color-scheme:only light}</style>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
@@ -357,7 +357,7 @@ main>.academy-nav{position:sticky;top:var(--hd);z-index:800;padding:0;background
 .tge__who{font-size:16px;line-height:1.6;color:var(--sub)}
 .tge__who strong{margin-left:7px;font:800 21px/1.4 var(--disp);color:var(--ink)}
 .tge__c--a .tge__who{margin-top:auto;padding-top:14px;border-top:1.5px solid var(--line)}
-.tge__row{display:grid;gap:6px}
+.tge__row{display:grid;gap:6px}.tge__nw{display:inline-block}
 .tge__legend{font-weight:700;font-size:15.5px;line-height:1.5}
 .tge__legend span::before{content:"";display:inline-block;width:11px;height:11px;margin-right:7px;border-radius:50%;background:var(--blue)}
 .tge__legend small{display:block;font-size:14.5px;font-weight:500;color:var(--sub)}
@@ -369,23 +369,31 @@ main>.academy-nav{position:sticky;top:var(--hd);z-index:800;padding:0;background
 .tge__pl{font-size:15.5px;font-weight:600;color:var(--sub)}.tge__pv{font:800 38px/1.1 var(--disp);letter-spacing:-.03em}.tge__pv small{font-size:.6em}
 .tge__bars{width:100%;height:26px;margin-top:10px;border-radius:4px;background:linear-gradient(90deg,var(--blue) 1.47%,#d3e0f6 1.47%)}.tge__bars>*{visibility:hidden}
 .tge__scale{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 14px;margin-top:8px!important;font-size:14.5px;color:var(--sub)}.tge__scale span:first-child{font-weight:800;color:var(--blue-d)}
-.tge__first{margin-top:12px!important}.tge__first .tge__who{display:flex;align-items:baseline;gap:0 22px}.tge__first .tge__sc{flex:none;width:3.4em}
-.tge__first li{padding:11px 0;border-top:1.5px solid var(--line)}
-.tge__first li span:first-child:not(.tge__mk){font-size:15.5px;color:var(--sub)}.tge .tge__first strong{display:block;margin:0;font:800 23px/1.35 var(--disp)}
+.tge__c--d .tge__t{font-size:clamp(22px,2.2vw,28px);margin-top:4px}
+.tge__c--d .tge__first+.tge__t{margin-top:20px}
+.tge__first{margin-top:10px!important;border-top:2px solid var(--blue)}
+.tge__first li+li{border-top:1px solid var(--line)}
+.tge__first .tge__who{display:flex;align-items:baseline;gap:0 clamp(10px,3vw,22px);padding:6px 0}
+.tge__first .tge__sc{flex:none;width:3.4em}
+.tge .tge__first strong{display:block;margin:0;font:800 21px/1.35 var(--disp);white-space:nowrap}
 .tge__foot{display:grid;gap:22px;margin-top:20px}
 .tge__go{display:grid;gap:8px}
 .tge__btn--1{background:var(--yel);color:var(--ink)}.tge__btn--1:hover{background:#ffe778}
 .tge__btn--2{border-color:rgba(255,255,255,.6);color:#fff}.tge__btn--2:hover{background:rgba(255,255,255,.12)}
 .tge__fine{color:#e6eeff}
-@media(min-width:760px){.tge__grid{grid-template-columns:repeat(12,1fr);gap:16px}.tge__c{grid-column:span 6;padding:30px}.tge__dots{height:140px}}
+@media(min-width:760px){.tge__grid{grid-template-columns:repeat(12,1fr);gap:16px}.tge__c{grid-column:span 6;padding:30px}.tge__dots{height:140px}
+.tge__c--c .tge__row{display:flex;flex:1;flex-direction:column;align-items:stretch;justify-content:space-between;gap:20px}
+.tge__c--c .tge__who{margin-top:12px}
+.tge__pct{margin:0!important;border-top:1px solid var(--line);padding-top:18px;align-items:center}
+.tge__pl{font-size:17px}.tge__pv{font-size:clamp(52px,6vw,84px);color:var(--blue-d)}
+.tge__bars{height:clamp(54px,5vw,72px);margin-top:18px;background:none;border-radius:0}.tge__bars>*{visibility:visible}
+}
 @media(min-width:1024px){
 .tge__lead{font-size:19px}.tge__h{font-size:54px;line-height:1.24}
 .tge__head{display:grid;grid-template-columns:1fr 340px;gap:40px;align-items:end;margin-bottom:36px}.tge__year{margin:0;padding:26px 30px}.tge__yv{font-size:42px}
 .tge__c{padding:34px}.tge__c--a{grid-column:span 5}.tge__c--b{grid-column:span 7}.tge__c--c{grid-column:span 7}.tge__c--d{grid-column:span 5}
 .tge__t{font-size:31px}.tge__k{font-size:17px}.tge__100{font-size:168px;margin:34px 0 32px 8px!important;padding-left:22px!important}.tge__100::after{right:38px;top:-14px;bottom:-16px}.tge__100 small{font-size:30px;margin-bottom:22px;margin-left:31px}
 .tge__row{grid-template-columns:1fr auto;align-items:start}.tge__duo{margin-top:auto!important;padding-top:24px!important;gap:32px}.tge__dots{height:180px}
-.tge__pct{flex-direction:column;gap:2px;margin:0!important;text-align:right}.tge__pv{font-size:50px;align-self:flex-end}
-.tge__bars{height:72px;margin-top:auto;background:none;border-radius:0}.tge__bars>*{visibility:visible}
 .tge__foot{grid-template-columns:auto 1fr;gap:44px;align-items:center;margin-top:28px}.tge__go{display:flex}
 }
 main>.tg-trust{padding-top:44px;padding-bottom:0}
@@ -823,7 +831,7 @@ main>#teachers{padding-top:96px}
 <p class="tge__lead">탑그래머가 고등 수능·내신에 강한 증거</p>
 <h2 class="tge__h" id="tge-h"><span>수능 영어 만점자와 </span><span>전교 유일 100점 연속 배출! </span><span class="tge__end">결코 우연이 아닙니다.</span></h2>
 </div>
-<p class="tge__year"><span class="tge__yk">전과목 전교 1등 </span><span class="tge__yv">매년 3명 이상!</span><span class="tge__yn">본원 수강생 · 재원 당시 교내 성적 기준</span></p>
+<p class="tge__year"><span class="tge__yk">전 과목 전교 1등 </span><span class="tge__yv">매년 3명 이상!</span><span class="tge__yn">본원 수강생 · 재원 당시 교내 성적 기준</span></p>
 </header>
 <ul class="tge__grid" role="list">
 <li class="tge__c tge__c--a">
@@ -846,19 +854,25 @@ main>#teachers{padding-top:96px}
 <svg aria-hidden="true" class="tge__bars" focusable="false" preserveAspectRatio="none" viewBox="0 0 1000 64"><path class="tge__off" d="M2 0h6v64h-6zM12 0h6v64h-6zM22 0h6v64h-6zM32 0h6v64h-6zM42 0h6v64h-6zM52 0h6v64h-6zM62 0h6v64h-6zM72 0h6v64h-6zM82 0h6v64h-6zM92 0h6v64h-6zM102 0h6v64h-6zM112 0h6v64h-6zM122 0h6v64h-6zM132 0h6v64h-6zM142 0h6v64h-6zM152 0h6v64h-6zM162 0h6v64h-6zM172 0h6v64h-6zM182 0h6v64h-6zM192 0h6v64h-6zM202 0h6v64h-6zM212 0h6v64h-6zM222 0h6v64h-6zM232 0h6v64h-6zM242 0h6v64h-6zM252 0h6v64h-6zM262 0h6v64h-6zM272 0h6v64h-6zM282 0h6v64h-6zM292 0h6v64h-6zM302 0h6v64h-6zM312 0h6v64h-6zM322 0h6v64h-6zM332 0h6v64h-6zM342 0h6v64h-6zM352 0h6v64h-6zM362 0h6v64h-6zM372 0h6v64h-6zM382 0h6v64h-6zM392 0h6v64h-6zM402 0h6v64h-6zM412 0h6v64h-6zM422 0h6v64h-6zM432 0h6v64h-6zM442 0h6v64h-6zM452 0h6v64h-6zM462 0h6v64h-6zM472 0h6v64h-6zM482 0h6v64h-6zM492 0h6v64h-6zM502 0h6v64h-6zM512 0h6v64h-6zM522 0h6v64h-6zM532 0h6v64h-6zM542 0h6v64h-6zM552 0h6v64h-6zM562 0h6v64h-6zM572 0h6v64h-6zM582 0h6v64h-6zM592 0h6v64h-6zM602 0h6v64h-6zM612 0h6v64h-6zM622 0h6v64h-6zM632 0h6v64h-6zM642 0h6v64h-6zM652 0h6v64h-6zM662 0h6v64h-6zM672 0h6v64h-6zM682 0h6v64h-6zM692 0h6v64h-6zM702 0h6v64h-6zM712 0h6v64h-6zM722 0h6v64h-6zM732 0h6v64h-6zM742 0h6v64h-6zM752 0h6v64h-6zM762 0h6v64h-6zM772 0h6v64h-6zM782 0h6v64h-6zM792 0h6v64h-6zM802 0h6v64h-6zM812 0h6v64h-6zM822 0h6v64h-6zM832 0h6v64h-6zM842 0h6v64h-6zM852 0h6v64h-6zM862 0h6v64h-6zM872 0h6v64h-6zM882 0h6v64h-6zM892 0h6v64h-6zM902 0h6v64h-6zM912 0h6v64h-6zM922 0h6v64h-6zM932 0h6v64h-6zM942 0h6v64h-6zM952 0h6v64h-6zM962 0h6v64h-6zM972 0h6v64h-6zM982 0h6v64h-6zM992 0h6v64h-6z"/><rect class="tge__on" x="2" y="0" width="6.00" height="64"/><rect class="tge__on" x="12" y="0" width="2.82" height="64"/></svg>
 <p class="tge__scale"><span aria-hidden="true">1등급 1.47%</span><span>응시자 전체 · 한국교육과정평가원 발표</span></p>
 </li>
-<li class="tge__c tge__c--d">
-<p class="tge__k">학생별 재원 당시 교내 성적 기준</p>
-<h3 class="tge__t">영어 전교 1등</h3>
-<ul class="tge__first" role="list">
-<li><p class="tge__who"><span class="tge__sc">서정고</span> <strong>윤<span aria-hidden="true" class="tge__mk">○○</span><span class="tge-sr">(이름 일부 비공개)</span></strong></p></li>
-<li><p class="tge__who"><span class="tge__sc">능곡고</span> <strong>박<span aria-hidden="true" class="tge__mk">○○</span><span class="tge-sr">(이름 일부 비공개)</span></strong> <strong>장<span aria-hidden="true" class="tge__mk">○○</span><span class="tge-sr">(이름 일부 비공개)</span></strong></p></li>
+<li class="tge__c tge__c--d" id="student-case-ranks">
+<p class="tge__k">재원 당시 교내 성적 기준</p>
+<h3 class="tge__t" id="tge-all">영어·전 과목 전교 1등</h3>
+<ul aria-labelledby="tge-all" class="tge__first" role="list">
+<li><p class="tge__who"><span class="tge__sc">백양고</span> <strong>이<span aria-hidden="true" class="tge__mk">○○</span><span class="tge-sr">(이름 일부 비공개)</span></strong></p></li>
+<li><p class="tge__who"><span class="tge__sc">서정고</span> <strong>권<span aria-hidden="true" class="tge__mk">○○</span><span class="tge-sr">(이름 일부 비공개)</span></strong> <strong>윤<span aria-hidden="true" class="tge__mk">○○</span><span class="tge-sr">(이름 일부 비공개)</span></strong></p></li>
+<li><p class="tge__who"><span class="tge__sc">능곡고</span> <strong>장<span aria-hidden="true" class="tge__mk">○○</span><span class="tge-sr">(이름 일부 비공개)</span></strong></p></li>
+<li><p class="tge__who"><span class="tge__sc">행신고</span> <strong>강<span aria-hidden="true" class="tge__mk">○○</span><span class="tge-sr">(이름 일부 비공개)</span></strong></p></li>
+</ul>
+<h3 class="tge__t" id="tge-english">영어 전교 1등</h3>
+<ul aria-labelledby="tge-english" class="tge__first" role="list">
+<li><p class="tge__who"><span class="tge__sc">능곡고</span> <strong>박<span aria-hidden="true" class="tge__mk">○○</span><span class="tge-sr">(이름 일부 비공개)</span></strong></p></li>
 <li><p class="tge__who"><span class="tge__sc">행신고</span> <strong>최<span aria-hidden="true" class="tge__mk">○○</span><span class="tge-sr">(이름 일부 비공개)</span></strong> <strong>장<span aria-hidden="true" class="tge__mk">○○</span><span class="tge-sr">(이름 일부 비공개)</span></strong></p></li>
 </ul>
 </li>
 </ul>
 <div class="tge__foot">
 <div class="tge__go"><a class="tge__btn tge__btn--1" href="leveltest.html">레벨테스트 신청하기 <span aria-hidden="true">→</span></a><a class="tge__btn tge__btn--2" href="#suneung-results">100·97·94점 결과 보기 <span aria-hidden="true">↓</span></a></div>
-<p class="tge__fine">수능 영어 점수는 공식 성적 통지 전에 집계한 가채점 기준입니다. 교내 석차·내신·모의평가 성적은 학생이 알려 온 내용을 포함한 본원 자체 집계이고, ‘전교 유일’ 여부는 학생 본인이 알려 온 내용입니다. 영어 전교 1등은 학생마다 학년·시험이 다를 수 있습니다. 본원은 영어 과목을 지도하며, 결과는 학생별로 다를 수 있습니다. 게재 내용의 수정·삭제를 원하시면 학원으로 연락 주십시오.</p>
+<p class="tge__fine">수능 영어 점수는 공식 성적 통지 전에 집계한 가채점 기준입니다. 교내 석차·내신·모의평가 성적은 학생이 알려 온 내용을 포함한 본원 자체 집계이고, ‘전교 유일’ 여부는 학생 본인이 알려 온 내용입니다. 전교 1등을 기록한 학년과 시험은 학생마다 다를 수 있습니다. 본원은 영어 과목을 지도하며, 결과는 학생별로 다를 수 있습니다. 게재 내용의 수정·삭제를 원하시면 학원으로 연락 주십시오.</p>
 </div>
 </div>
 </section>
