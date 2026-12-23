@@ -60,7 +60,7 @@
     chat: '<path class="f" d="M7 8h10v5H7z"/><path d="M4 5h16v11H10l-4 3.500V16H4z"/>', pin: '<circle class="f" cx="12" cy="9.500" r="4"/><path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.300"/>' };
   const ic = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${P[k]}</svg>`;
   const H = here === '' || here === 'index.html' ? '' : 'index.html';
-  const TILES = [['chat', '학생 후기', H + '#student-stories'], ['school', '우리 학교 내신', 'schools.html'], ['clock', '수업 시간표', 'curriculum.html#schedule'], ['won', '수강료', 'curriculum.html#pricing'], ['star', '성적 결과', H + '#exam-results'], ['pin', '오시는 길', 'campus.html']];
+  const TILES = [['chat', '학생 후기', H + '#student-stories'], ['school', '우리 학교 내신', 'schools.html'], ['clock', '수업 시간표', 'curriculum.html#schedule'], ['won', '수강료', 'curriculum.html#pricing'], ['star', '성적 결과', H + '#proof'], ['pin', '오시는 길', 'campus.html']];
   const HS = [['백양고', 'baekyang-hs'], ['서정고', 'seojeong-hs'], ['화정고', 'hwajeong-hs'], ['행신고', 'haengsin-hs'], ['무원고', 'muwon-hs'], ['능곡고', 'neunggok-hs'], ['고양외고', 'goyang-fls']];
   const MS = [['화정중', 'hwajeong-ms'], ['지도중', 'jido-ms'], ['백양중', 'baekyang-ms'], ['무원중', 'muwon-ms']];
   const sch = l => l.map(([n, i]) => `<a href="schools.html#${i}">${n}</a>`).join('');
