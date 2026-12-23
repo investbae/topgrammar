@@ -3,7 +3,7 @@
 <html class="light" data-site-theme="light" lang="ko">
 <head>
 <meta content="default-src 'self'; script-src 'self' https://wcs.pstatic.net https://ssl.pstatic.net/melona/libs/gfp-nac-module/synchronizer.js; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.naver.com https://*.naver.net; font-src 'self'; connect-src 'self' https://*.naver.com https://*.naver.net; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; worker-src 'self'; manifest-src 'self'" http-equiv="Content-Security-Policy"/><meta content="strict-origin-when-cross-origin" name="referrer"/><meta charset="utf-8"/>
-<meta content="202612231333-tg27" name="tg-home-build"/>
+<meta content="202612231850-tg27" name="tg-home-build"/>
 <meta content="light" name="color-scheme"/>
 <style>html{color-scheme:only light}</style>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
@@ -340,62 +340,74 @@ main>.academy-nav{position:sticky;top:var(--hd);z-index:800;padding:0;background
 .academy-nav a::after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--blue);transform:scaleX(0);transition:transform .18s}
 .academy-nav a:hover,.academy-nav a[aria-current]{color:var(--ink)}.academy-nav a[aria-current]::after{transform:none}
 @media(min-width:1024px){.academy-nav a{flex:1 1 0;justify-content:center;min-height:56px;font-size:17px}.academy-nav__row{padding-left:max(var(--gut),calc((100% - var(--w))/2))}}
-.tge{background:var(--blue);color:#fff}
-.tge__lead{color:#dce7ff;font-size:16px}
-.tge__h{color:#fff;font-size:31px}.tge__h span{display:block}.tge__h .tge__end{color:var(--yel)}
-.tge__year{display:grid;gap:2px;margin:24px 0 10px;padding:20px 22px;border-radius:var(--rs);background:var(--yel);color:var(--ink)}
-.tge__yk{font-weight:700}.tge__yv{font:800 31px/1.3 var(--disp);letter-spacing:-.018em}.tge__yn{font-size:15px}
+.tge{background:var(--deep);color:#fff}
+.tge__lead{color:#e6eeff;font-size:16px}
+.tge__h{color:#fff;font-size:clamp(26px,8vw,31px)}.tge__h span{display:block}.tge__h .tge__end{color:var(--yel)}
+.tge__year{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;margin:20px 0 10px;padding:12px 18px 14px;border-radius:var(--rs);background:var(--yel);color:var(--ink)}
+.tge__yk{font-weight:700;font-size:16px}.tge__yv{font:800 25px/1.4 var(--disp);letter-spacing:-.02em}.tge__yn{flex-basis:100%;font-size:14.5px;line-height:1.5}
 .tge__grid{display:grid;gap:10px}
-.tge__c{display:flex;flex-direction:column;min-width:0;padding:22px;border-radius:var(--rs);background:#fff;color:var(--ink)}
-.tge__c--a{border-radius:var(--r)}
+.tge__c{display:flex;flex-direction:column;min-width:0;padding:22px 20px;border-radius:var(--rs);background:#fff;color:var(--ink)}
 .tge__k{display:block;font:600 15.5px/1.55 var(--txt);letter-spacing:-.02em;color:var(--sub)}
 .tge__t{font:800 25px/1.32 var(--disp);letter-spacing:-.022em}
 .tge__tag{display:inline-block;margin-left:4px;padding:3px 9px;border-radius:8px;background:var(--ink);color:#fff;font:700 17px/1.35 var(--txt);letter-spacing:-.02em;vertical-align:.1em}
-.tge__100{position:relative;display:inline-flex;align-items:flex-end;align-self:flex-start;margin:22px 0 18px!important;padding:6px 0 2px 16px!important;font:800 112px/1 var(--disp);letter-spacing:-.012em;font-variant-numeric:lining-nums}
-.tge__100::after{content:"";position:absolute;left:-6px;top:-10px;right:26px;bottom:-12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 130' preserveAspectRatio='none'%3E%3Cpath d='M164 9C104-3 23 15 10 61c-13 45 57 65 122 60 67-6 107-34 101-68C226 21 172 6 104 13' fill='none' stroke='%23f0452f' stroke-width='4' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;pointer-events:none}
-.tge__100 small{margin:0 0 12px 24px;font-size:24px;letter-spacing:0}
-.tge__who{font-size:16px;line-height:1.6;color:var(--sub)}
-.tge__who strong{margin-left:7px;font:800 21px/1.4 var(--disp);color:var(--ink)}
-.tge__c--a .tge__who{margin-top:auto;padding-top:14px;border-top:1.5px solid var(--line)}
-.tge__row{display:grid;gap:6px}.tge__nw{display:inline-block}
+.tge__nw{display:inline-block}
+.tge__who{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 9px;font-size:16px;line-height:1.5;color:var(--sub)}
+.tge__who strong{font:800 23px/1.4 var(--disp);color:var(--ink);white-space:nowrap}
+.tge__c--a{--f:clamp(84px,26.8vw,112px);--s:24px}
+.tge__100{display:flex;flex-wrap:wrap;row-gap:calc(var(--f)*.3);align-items:flex-end;justify-content:center;align-self:center;max-width:100%;margin:24px 0 0!important;font:800 var(--f)/1 var(--disp);letter-spacing:-.012em;font-variant-numeric:lining-nums}
+.tge__n{position:relative;margin:0 .17em 0 .13em}
+.tge__n::after{content:"";position:absolute;inset:-8% -9.6% -8% -7.1%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 130' preserveAspectRatio='none'%3E%3Cpath d='M164 9C104-3 23 15 10 61c-13 45 57 65 122 60 67-6 107-34 101-68C226 21 172 6 104 13' fill='none' stroke='%23f0452f' stroke-width='4' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;pointer-events:none}
+.tge__100 small{margin:0 0 .5em 8px;font-size:var(--s);letter-spacing:0;line-height:1}
+.tge__c--a .tge__who{justify-content:center;margin-top:18px;padding-right:calc(var(--s) + 8px)}
+.tge__row{display:grid;gap:6px}
 .tge__legend{font-weight:700;font-size:15.5px;line-height:1.5}
-.tge__legend span::before{content:"";display:inline-block;width:11px;height:11px;margin-right:7px;border-radius:50%;background:var(--blue)}
-.tge__legend small{display:block;font-size:14.5px;font-weight:500;color:var(--sub)}
-.tge__duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px!important}
-.tge__dots{width:100%;height:104px;-webkit-mask-image:linear-gradient(90deg,#000 78%,transparent);mask-image:linear-gradient(90deg,#000 78%,transparent)}
-.tge__off{fill:#bfd2f7}.tge__blank{fill:#fff}.tge__on{fill:var(--blue)}.tge__ring{fill:none;stroke:var(--blue);stroke-width:2.5}
-.tge__duo .tge__who{margin-top:10px}.tge__duo .tge__who strong{display:block;margin:0}
-.tge__pct{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:14px!important}
-.tge__pl{font-size:15.5px;font-weight:600;color:var(--sub)}.tge__pv{font:800 38px/1.1 var(--disp);letter-spacing:-.03em}.tge__pv small{font-size:.6em}
-.tge__bars{width:100%;height:26px;margin-top:10px;border-radius:4px;background:linear-gradient(90deg,var(--blue) 1.47%,#d3e0f6 1.47%)}.tge__bars>*{visibility:hidden}
+.tge__one::before{content:"";flex:none;display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--blue)}
+.tge__duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px!important;padding-top:16px!important;border-top:1px solid var(--line)}
+.tge__one{display:grid;grid-template-columns:auto 1fr;gap:0 8px;align-items:start}.tge__one::before{margin-top:8px}
+.tge__one .tge__who{display:grid;gap:0}
+.tge__pct{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:12px!important}
+.tge__pl{font-size:15.5px;font-weight:600;color:var(--sub)}.tge__pv{font:800 40px/1.1 var(--disp);letter-spacing:-.03em;color:var(--blue-d)}.tge__pv small{font-size:.6em}
+.tge__bars{display:block;height:16px;margin-top:10px;border-radius:2px;background:linear-gradient(90deg,var(--blue-d) 1.47%,#dce7fa 1.47%)}
 .tge__scale{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 14px;margin-top:8px!important;font-size:14.5px;color:var(--sub)}.tge__scale span:first-child{font-weight:800;color:var(--blue-d)}
-.tge__c--d .tge__t{font-size:clamp(22px,2.2vw,28px);margin-top:4px}
-.tge__c--d .tge__first+.tge__t{margin-top:20px}
-.tge__first{margin-top:10px!important;border-top:2px solid var(--blue)}
-.tge__first li+li{border-top:1px solid var(--line)}
-.tge__first .tge__who{display:flex;align-items:baseline;gap:0 clamp(10px,3vw,22px);padding:6px 0}
-.tge__first .tge__sc{flex:none;width:3.4em}
-.tge .tge__first strong{display:block;margin:0;font:800 21px/1.35 var(--disp);white-space:nowrap}
+.tge__c--d{margin-top:8px;padding-block:24px 26px}
+.tge__gs{display:grid;gap:26px;margin-top:4px}
+.tge__g .tge__t{font-size:clamp(21px,6.1vw,24px);padding-bottom:11px;border-bottom:3px solid var(--blue)}.tge__g--eng .tge__t{border-color:#b4caf6}
+.tge__roll{display:grid;grid-template-columns:1fr 1fr;gap:16px 10px;margin-top:16px!important}
+.tge__roll .tge__who{display:grid;grid-template-columns:repeat(2,max-content);gap:0 clamp(8px,3vw,12px)}.tge__sc{grid-column:1/-1}
+.tge__roll strong{font-size:clamp(20px,5.9vw,23px)}.tge__kw{color:var(--blue-d)}
 .tge__foot{display:grid;gap:22px;margin-top:20px}
 .tge__go{display:grid;gap:8px}
 .tge__btn--1{background:var(--yel);color:var(--ink)}.tge__btn--1:hover{background:#ffe778}
 .tge__btn--2{border-color:rgba(255,255,255,.6);color:#fff}.tge__btn--2:hover{background:rgba(255,255,255,.12)}
-.tge__fine{color:#e6eeff}
-@media(min-width:760px){.tge__grid{grid-template-columns:repeat(12,1fr);gap:16px}.tge__c{grid-column:span 6;padding:30px}.tge__dots{height:140px}
-.tge__c--c .tge__row{display:flex;flex:1;flex-direction:column;align-items:stretch;justify-content:space-between;gap:20px}
-.tge__c--c .tge__who{margin-top:12px}
-.tge__pct{margin:0!important;border-top:1px solid var(--line);padding-top:18px;align-items:center}
-.tge__pl{font-size:17px}.tge__pv{font-size:clamp(52px,6vw,84px);color:var(--blue-d)}
-.tge__bars{height:clamp(54px,5vw,72px);margin-top:18px;background:none;border-radius:0}.tge__bars>*{visibility:visible}
+.tge__fine{color:#fff;font-size:15px;line-height:1.67}.tge__fine span{display:block;text-wrap:pretty}.tge__fine span+span{margin-top:10px}
+.tge__rem{margin-top:22px!important;font-size:15px;line-height:1.6;color:var(--sub);text-wrap:balance}
+@media(max-width:359px){.tge__year{padding-inline:16px;column-gap:8px}.tge__yk{font-size:15px}.tge__yv{font-size:23.5px}}
+@media(min-width:760px){
+.tge__fine span+span{text-wrap:balance}
+.tge__year{padding:16px 28px 17px}.tge__yv{font-size:30px}.tge__yn{flex-basis:auto;margin-left:auto}
+.tge__grid{grid-template-columns:repeat(12,1fr);gap:16px}.tge__c{padding:28px}
+.tge__c--a{grid-column:span 5;grid-row:span 2}.tge__c--b,.tge__c--c{grid-column:span 7}.tge__c--d{grid-column:1/-1;margin-top:8px;padding:30px 28px 32px}
+.tge__c--a{--f:clamp(86px,11.6vw,119px);padding-bottom:4px}.tge__c--a .tge__100{margin:auto 0 0!important}.tge__c--a .tge__who{margin:16px 0 auto}.tge__c--a .tge__who strong{font-size:26px}
+.tge__one{align-items:center}.tge__one .tge__who{display:flex;gap:0 10px}.tge__one::before{margin-top:3px}
+.tge__c--c .tge__row{grid-template-columns:1fr auto;align-items:end}.tge__pct{display:grid;justify-items:end;gap:2px;margin:0!important}.tge__pv{font-size:clamp(48px,5.2vw,70px)}
+.tge__bars{height:20px;margin-top:18px}
+.tge__gs{grid-template-columns:minmax(0,2fr) minmax(0,1.06fr);gap:0 32px;margin-top:6px}
+.tge__roll{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px clamp(14px,2.4vw,36px)}
 }
 @media(min-width:1024px){
-.tge__lead{font-size:19px}.tge__h{font-size:54px;line-height:1.24}
-.tge__head{display:grid;grid-template-columns:1fr 340px;gap:40px;align-items:end;margin-bottom:36px}.tge__year{margin:0;padding:26px 30px}.tge__yv{font-size:42px}
-.tge__c{padding:34px}.tge__c--a{grid-column:span 5}.tge__c--b{grid-column:span 7}.tge__c--c{grid-column:span 7}.tge__c--d{grid-column:span 5}
-.tge__t{font-size:31px}.tge__k{font-size:17px}.tge__100{font-size:168px;margin:34px 0 32px 8px!important;padding-left:22px!important}.tge__100::after{right:38px;top:-14px;bottom:-16px}.tge__100 small{font-size:30px;margin-bottom:22px;margin-left:31px}
-.tge__row{grid-template-columns:1fr auto;align-items:start}.tge__duo{margin-top:auto!important;padding-top:24px!important;gap:32px}.tge__dots{height:180px}
+.tge__lead{font-size:19px}.tge__h{font-size:50px;line-height:1.24}
+.tge__head{display:grid;grid-template-columns:1fr 380px;gap:40px;align-items:end;margin-bottom:36px}
+.tge__year{display:grid;gap:2px;margin:0;padding:20px 30px 22px}.tge__yk{font-size:17px}.tge__yv{font-size:41px;line-height:1.3}.tge__yn{margin:0;font-size:15px}
+.tge__c{padding:34px}.tge__c--d{margin-top:8px;padding:36px 36px 40px}
+.tge__t{font-size:30px}.tge__k{font-size:17px}
+.tge__c--a{--f:clamp(120px,11.7vw,168px);--s:30px;padding-bottom:4px}
+.tge__who{font-size:17px}.tge__who strong{font-size:25px}.tge__one .tge__who strong{font-size:29px}.tge__c--a .tge__who strong{font-size:30px}
+.tge__c--b .tge__row{grid-template-columns:1fr auto;align-items:start}.tge__duo{gap:30px;margin-top:22px!important;padding-top:22px!important}
+.tge__gs{grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:0 48px;margin-top:8px}
+.tge__g .tge__t{font-size:27px;padding-bottom:14px}.tge__roll{margin-top:22px!important}.tge__roll strong{font-size:27px}.tge__roll .tge__who{gap:2px 14px}
 .tge__foot{grid-template-columns:auto 1fr;gap:44px;align-items:center;margin-top:28px}.tge__go{display:flex}
 }
+@media(min-width:1200px){.tge__roll{justify-content:flex-start;column-gap:0}.tge__roll>li{flex:0 0 23%;min-width:max-content;padding-right:14px}.tge__roll>li:nth-child(2){flex-basis:31%}.tge__g--eng .tge__roll>li{flex-basis:46%}.tge__g--eng .tge__roll>li:nth-child(2){flex-basis:54%}}
 main>.tg-trust{padding-top:44px;padding-bottom:0}
 .tg-trust__grid{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
 .tg-trust__grid>div{padding:16px 0;border-bottom:1.5px solid var(--line)}
@@ -649,9 +661,8 @@ main>.tg-final{background:var(--blue);color:#fff}.tg-final h2{color:#fff;font-si
 @media(max-width:374px){.tgr-grade{padding-inline:14px}.tgr-sch__row{grid-template-columns:3.5em minmax(0,1fr);gap:4px 6px}.tgr-n{white-space:normal}.tgr-mock__list{grid-template-columns:1fr}.tgr-ns{min-width:0}.tgr-kpi__i{padding:0 8px}.tgr-kpi__n{font-size:36px}}
 .tgr-ns{min-width:0}.tgr-n a{display:inline-flex;align-items:center;min-height:44px;margin:-9px 0}.tgr-n .tgr-rank{display:inline-flex;align-items:center;justify-content:center;min-width:46px;min-height:44px;margin:-9px 0;border:solid transparent;border-width:9px 0;border-radius:8px/17px;background-clip:padding-box}
 .tgr-n{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:0 5px;max-width:100%;white-space:normal}.tgr-n>*{margin-left:0;margin-right:0}
-@media(max-width:599px){.tge__100{flex-wrap:wrap}.tgr-mock__head,.tgr-mock__who small{white-space:normal}}
-@media(min-width:1024px) and (max-width:1240px){.tge__100{font-size:118px}.tge__100 small{margin-left:26px;margin-bottom:14px}.tge__100::after{right:32px}}
-@media(max-width:374px){.tge__100{font-size:92px;flex-wrap:nowrap;padding-left:10px!important}.tge__100 small{margin-left:14px}.tge__100::after{right:18px}.tgsn__step{min-height:112px}.tgsn__p--1 .tgsn__step{min-height:140px}.tgsn__p--3 .tgsn__step{min-height:100px}}
+@media(max-width:599px){.tgr-mock__head,.tgr-mock__who small{white-space:normal}}
+@media(max-width:374px){.tgsn__step{min-height:112px}.tgsn__p--1 .tgsn__step{min-height:140px}.tgsn__p--3 .tgsn__step{min-height:100px}}
 @media(max-width:339px){.tgr-legend__who{margin-right:0}.tgr-legend__who b{white-space:nowrap}}
 .tg-btn,.story-shortcut,.tge__btn,.tgsn__cta,.tgr-btn,.tgm-go,.tgk-long__go,.tg-more-btn,.tg-hero__panel-cta,.ls-band__links a{border-radius:14px;border-width:1px;font-weight:700;letter-spacing:-.025em}
 .tg-btn--ghost,.tgr-btn--ghost,.tgm-go,.tgk-long__go,.tg-more-btn,.ls-band__links a{border-color:#c9d7f2}
@@ -666,11 +677,6 @@ main>.tg-final{background:var(--blue);color:#fff}.tg-final h2{color:#fff;font-si
 .tg27-find--home .tg27-sch a{border-width:1px}
 @media(max-width:1023px){.tgr-flag{min-height:46px;padding-block:7px;margin-bottom:7px}.tg-hero__eyebrow{margin-top:10px}.tg-hero{padding-top:10px}.tg-hero__slogan{margin-top:10px}.tg-hero__cta{margin-top:16px}}
 @media(max-width:599px) and (max-height:720px){.tg-hero h1{margin-top:4px;font-size:34px}.tg-hero h1 em{font-size:20.5px}.tg-hero__slogan{margin-top:6px;font-size:16.5px;line-height:1.55}.tg-hero__cta{margin-top:12px}.tgr-flag{min-height:42px;margin-bottom:6px}}
-.tge{position:relative;background:var(--deep)}.tge__lead{color:#e6eeff}
-.tge::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px) 0 0/100% 40px;-webkit-mask-image:linear-gradient(#000,transparent 46%);mask-image:linear-gradient(#000,transparent 46%);pointer-events:none}
-.tge__in{position:relative}
-.tge__c{box-shadow:0 18px 40px -18px rgba(6,20,72,.5)}
-.tge__c--a .tge__who,.tge__first li{border-width:1px}
 .tg-trust__grid>div{border-width:1px}
 .academy-outcome{background:#fff;border-color:var(--line);border-width:1px}
 .academy-outcome strong,.tg-pcard__to{background:var(--hl);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 2px;margin-left:-2px}
@@ -720,7 +726,6 @@ main>*{padding-top:104px;padding-bottom:104px}
 .tg-hero__cta{gap:10px}.tg-hero__cta>a.story-shortcut{padding:0 34px}
 .tg-hero__chips{margin-top:24px}
 .tg27-find--home{border:1px solid #e3ebfa;box-shadow:var(--sh2)}
-.tge__h{font-size:50px}
 main>.tg-proof{display:grid;grid-template-columns:292px minmax(0,1fr);gap:0 52px;align-items:start}
 .tg-proof>*{grid-column:1/-1}
 .tg-proof>.tg27-rv{grid-column:1;position:sticky;top:calc(var(--hd) + 57px + 24px);margin:36px 0 0}
@@ -836,43 +841,46 @@ main>#teachers{padding-top:96px}
 <ul class="tge__grid" role="list">
 <li class="tge__c tge__c--a">
 <h3 class="tge__t"><span class="tge__k">2027학년도 수능 영어 </span>만점 배출 <span class="tge__tag">가채점</span></h3>
-<p class="tge__100">100<small>점</small></p>
+<p class="tge__100"><span class="tge__n">100</span><small>점</small></p>
 <p class="tge__who">백양고 3학년<strong>문<span aria-hidden="true" class="tge__mk">○○</span><span class="tge-sr">(이름 일부 비공개)</span></strong></p>
 </li>
 <li class="tge__c tge__c--b">
 <div class="tge__row"><div><h3 class="tge__t"><span class="tge__k">고교 내신 영어 </span>전교 유일 100점</h3></div>
-<p class="tge__legend"><span>학교마다 단 한 명 </span><small>점 개수는 실제 인원과 무관</small></p></div>
+<p class="tge__legend"><span>학교마다 단 한 명 </span></p></div>
 <ul class="tge__duo" role="list">
-<li><svg aria-hidden="true" class="tge__dots" focusable="false" preserveAspectRatio="xMinYMid slice" viewBox="0 0 660 180"><defs><pattern height="15" id="tgeDotA" patternUnits="userSpaceOnUse" width="15"><circle class="tge__off" cx="7.5" cy="7.5" r="3.3"/></pattern></defs><rect fill="url(#tgeDotA)" height="180" width="660"/><rect class="tge__blank" height="45" width="45" x="75" y="60"/><circle class="tge__ring" cx="97.5" cy="82.5" r="17"/><circle class="tge__on" cx="97.5" cy="82.5" r="10"/></svg><p class="tge__who">서정고<strong>윤<span aria-hidden="true" class="tge__mk">○○</span><span class="tge-sr">(이름 일부 비공개)</span></strong></p></li>
-<li><svg aria-hidden="true" class="tge__dots" focusable="false" preserveAspectRatio="xMinYMid slice" viewBox="0 0 660 180"><defs><pattern height="15" id="tgeDotB" patternUnits="userSpaceOnUse" width="15"><circle class="tge__off" cx="7.5" cy="7.5" r="3.3"/></pattern></defs><rect fill="url(#tgeDotB)" height="180" width="660"/><rect class="tge__blank" height="45" width="45" x="30" y="90"/><circle class="tge__ring" cx="52.5" cy="112.5" r="17"/><circle class="tge__on" cx="52.5" cy="112.5" r="10"/></svg><p class="tge__who">백양고<strong>문<span aria-hidden="true" class="tge__mk">○○</span><span class="tge-sr">(이름 일부 비공개)</span></strong></p></li>
+<li class="tge__one"><p class="tge__who">서정고<strong>윤<span aria-hidden="true" class="tge__mk">○○</span><span class="tge-sr">(이름 일부 비공개)</span></strong></p></li>
+<li class="tge__one"><p class="tge__who">백양고<strong>문<span aria-hidden="true" class="tge__mk">○○</span><span class="tge-sr">(이름 일부 비공개)</span></strong></p></li>
 </ul>
 </li>
 <li class="tge__c tge__c--c">
 <div class="tge__row"><div><h3 class="tge__t"><span class="tge__k">2025학년도 6월 모의평가 영어 <span class="tge__nw">(2024년 6월 시행)</span> </span>전교 유일 1등급</h3>
 <p class="tge__who">무원고<strong>조<span aria-hidden="true" class="tge__mk">○○</span><span class="tge-sr">(이름 일부 비공개)</span></strong></p></div>
 <p class="tge__pct"><span class="tge__pl">전국 1등급 비율 </span><span class="tge__pv">1.47<small>%</small></span></p></div>
-<svg aria-hidden="true" class="tge__bars" focusable="false" preserveAspectRatio="none" viewBox="0 0 1000 64"><path class="tge__off" d="M2 0h6v64h-6zM12 0h6v64h-6zM22 0h6v64h-6zM32 0h6v64h-6zM42 0h6v64h-6zM52 0h6v64h-6zM62 0h6v64h-6zM72 0h6v64h-6zM82 0h6v64h-6zM92 0h6v64h-6zM102 0h6v64h-6zM112 0h6v64h-6zM122 0h6v64h-6zM132 0h6v64h-6zM142 0h6v64h-6zM152 0h6v64h-6zM162 0h6v64h-6zM172 0h6v64h-6zM182 0h6v64h-6zM192 0h6v64h-6zM202 0h6v64h-6zM212 0h6v64h-6zM222 0h6v64h-6zM232 0h6v64h-6zM242 0h6v64h-6zM252 0h6v64h-6zM262 0h6v64h-6zM272 0h6v64h-6zM282 0h6v64h-6zM292 0h6v64h-6zM302 0h6v64h-6zM312 0h6v64h-6zM322 0h6v64h-6zM332 0h6v64h-6zM342 0h6v64h-6zM352 0h6v64h-6zM362 0h6v64h-6zM372 0h6v64h-6zM382 0h6v64h-6zM392 0h6v64h-6zM402 0h6v64h-6zM412 0h6v64h-6zM422 0h6v64h-6zM432 0h6v64h-6zM442 0h6v64h-6zM452 0h6v64h-6zM462 0h6v64h-6zM472 0h6v64h-6zM482 0h6v64h-6zM492 0h6v64h-6zM502 0h6v64h-6zM512 0h6v64h-6zM522 0h6v64h-6zM532 0h6v64h-6zM542 0h6v64h-6zM552 0h6v64h-6zM562 0h6v64h-6zM572 0h6v64h-6zM582 0h6v64h-6zM592 0h6v64h-6zM602 0h6v64h-6zM612 0h6v64h-6zM622 0h6v64h-6zM632 0h6v64h-6zM642 0h6v64h-6zM652 0h6v64h-6zM662 0h6v64h-6zM672 0h6v64h-6zM682 0h6v64h-6zM692 0h6v64h-6zM702 0h6v64h-6zM712 0h6v64h-6zM722 0h6v64h-6zM732 0h6v64h-6zM742 0h6v64h-6zM752 0h6v64h-6zM762 0h6v64h-6zM772 0h6v64h-6zM782 0h6v64h-6zM792 0h6v64h-6zM802 0h6v64h-6zM812 0h6v64h-6zM822 0h6v64h-6zM832 0h6v64h-6zM842 0h6v64h-6zM852 0h6v64h-6zM862 0h6v64h-6zM872 0h6v64h-6zM882 0h6v64h-6zM892 0h6v64h-6zM902 0h6v64h-6zM912 0h6v64h-6zM922 0h6v64h-6zM932 0h6v64h-6zM942 0h6v64h-6zM952 0h6v64h-6zM962 0h6v64h-6zM972 0h6v64h-6zM982 0h6v64h-6zM992 0h6v64h-6z"/><rect class="tge__on" x="2" y="0" width="6.00" height="64"/><rect class="tge__on" x="12" y="0" width="2.82" height="64"/></svg>
+<span aria-hidden="true" class="tge__bars"></span>
 <p class="tge__scale"><span aria-hidden="true">1등급 1.47%</span><span>응시자 전체 · 한국교육과정평가원 발표</span></p>
 </li>
 <li class="tge__c tge__c--d" id="student-case-ranks">
 <p class="tge__k">재원 당시 교내 성적 기준</p>
-<h3 class="tge__t" id="tge-all">영어·전 과목 전교 1등</h3>
-<ul aria-labelledby="tge-all" class="tge__first" role="list">
+<div class="tge__gs">
+<div class="tge__g"><h3 class="tge__t" id="tge-all"><span class="tge__kw">영어·전 과목</span> 전교 1등</h3>
+<ul aria-labelledby="tge-all" class="tge__roll" role="list">
 <li><p class="tge__who"><span class="tge__sc">백양고</span> <strong>이<span aria-hidden="true" class="tge__mk">○○</span><span class="tge-sr">(이름 일부 비공개)</span></strong></p></li>
 <li><p class="tge__who"><span class="tge__sc">서정고</span> <strong>권<span aria-hidden="true" class="tge__mk">○○</span><span class="tge-sr">(이름 일부 비공개)</span></strong> <strong>윤<span aria-hidden="true" class="tge__mk">○○</span><span class="tge-sr">(이름 일부 비공개)</span></strong></p></li>
 <li><p class="tge__who"><span class="tge__sc">능곡고</span> <strong>장<span aria-hidden="true" class="tge__mk">○○</span><span class="tge-sr">(이름 일부 비공개)</span></strong></p></li>
 <li><p class="tge__who"><span class="tge__sc">행신고</span> <strong>강<span aria-hidden="true" class="tge__mk">○○</span><span class="tge-sr">(이름 일부 비공개)</span></strong></p></li>
-</ul>
-<h3 class="tge__t" id="tge-english">영어 전교 1등</h3>
-<ul aria-labelledby="tge-english" class="tge__first" role="list">
+</ul></div>
+<div class="tge__g tge__g--eng"><h3 class="tge__t" id="tge-english"><span class="tge__kw">영어</span> 전교 1등</h3>
+<ul aria-labelledby="tge-english" class="tge__roll" role="list">
 <li><p class="tge__who"><span class="tge__sc">능곡고</span> <strong>박<span aria-hidden="true" class="tge__mk">○○</span><span class="tge-sr">(이름 일부 비공개)</span></strong></p></li>
 <li><p class="tge__who"><span class="tge__sc">행신고</span> <strong>최<span aria-hidden="true" class="tge__mk">○○</span><span class="tge-sr">(이름 일부 비공개)</span></strong> <strong>장<span aria-hidden="true" class="tge__mk">○○</span><span class="tge-sr">(이름 일부 비공개)</span></strong></p></li>
-</ul>
+</ul></div>
+</div>
+<p class="tge__rem">전교 1등을 기록한 학년과 시험은 학생마다 다를 수 있습니다.</p>
 </li>
 </ul>
 <div class="tge__foot">
 <div class="tge__go"><a class="tge__btn tge__btn--1" href="leveltest.html">레벨테스트 신청하기 <span aria-hidden="true">→</span></a><a class="tge__btn tge__btn--2" href="#suneung-results">100·97·94점 결과 보기 <span aria-hidden="true">↓</span></a></div>
-<p class="tge__fine">수능 영어 점수는 공식 성적 통지 전에 집계한 가채점 기준입니다. 교내 석차·내신·모의평가 성적은 학생이 알려 온 내용을 포함한 본원 자체 집계이고, ‘전교 유일’ 여부는 학생 본인이 알려 온 내용입니다. 전교 1등을 기록한 학년과 시험은 학생마다 다를 수 있습니다. 본원은 영어 과목을 지도하며, 결과는 학생별로 다를 수 있습니다. 게재 내용의 수정·삭제를 원하시면 학원으로 연락 주십시오.</p>
+<p class="tge__fine"><span>수능 영어 점수는 공식 성적 통지 전에 집계한 가채점 기준입니다. 교내 석차·내신·모의평가 성적은 학생이 알려 온 내용을 포함한 본원 자체 집계이고, ‘전교 유일’ 여부는 학생 본인이 알려 온 내용입니다.</span> <span>본원은 영어 과목을 지도하며, 결과는 학생별로 다를 수 있습니다. 게재 내용의 수정·삭제를 원하시면 학원으로 연락 주십시오.</span></p>
 </div>
 </div>
 </section>
