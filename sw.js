@@ -1,6 +1,6 @@
 /* Service Worker - TopGrammar PWA */
-var CACHE_NAME = 'tg-v75-tg27-202612240200';
-var HOME_BUILD = '202612240200-tg27';
+var CACHE_NAME = 'tg-v75-tg27-202612240300';
+var HOME_BUILD = '202612240300-tg27';
 
 self.addEventListener('message', function (event) {
   if (event.data && event.data.type === 'TG_GET_BUILD' && event.ports[0]) {
@@ -73,15 +73,15 @@ var STATIC_ASSETS = [
   "/resources.html",
   "/schools.html",
   "/terms.html",
-  "/css/tg27-fonts.css?v=202612240200",
-  "/css/tg27.css?v=202612240200",
+  "/css/tg27-fonts.css?v=202612240300",
+  "/css/tg27.css?v=202612240300",
   "/full-preview.js?v=54",
   "/gallery-accessibility.js?v=55",
   "/gallery-page.js?v=0b56a012b9",
   "/js/core.js?v=12",
   "/js/local-seo.js?v=1",
   "/js/sw-register.js?v=7",
-  "/js/tg27.js?v=202612240200",
+  "/js/tg27.js?v=202612240300",
   "/site-analytics.js?v=54",
   "/visible-nav.js?v=55",
   "/fonts/tg27-t4a.woff2",
@@ -136,8 +136,8 @@ var STATIC_ASSETS = [
   "/images/logo-icon.svg",
   "/images/\uae40\uc815\uc774 \uc6d0\uc7a5\ub2d8 \uc0ac\uc9c4.jpeg",
   "/manifest.json",
-  "/results-popup.js?v=202612240200",
-  "/suneung-popup.js?v=202612240200"
+  "/results-popup.js?v=202612240300",
+  "/suneung-popup.js?v=202612240300"
 ];
 /* 폰트(Pretendard CDN)는 precache에서 제외 — addAll은 원자적이라 CDN 일시 불통 시
    SW 설치 전체가 실패함. 폰트는 아래 fetch 핸들러의 런타임 cache-first로 처리한다. */
