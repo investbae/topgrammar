@@ -329,3 +329,37 @@ dd>.tg27-nw{white-space:normal}
 .section:has(>.container>.cta-premium) .cta-premium{background:none}
 .tg-dir-lead,#director .stagger-2>.tg-dir-lead{background:var(--yel2)}
 .material-card--highlight,.t-hire{background:linear-gradient(150deg,#ffe78a,#fff3c4)!important;border-color:transparent!important}
+:root{--night:#0b1742;--night2:#101f57;--paper:#faf7f0;--pline:#ece5d6;--ice:#cfdcff;--hl:none;--r:24px;--rs:16px}
+@media(min-width:1024px){:root{--r:28px;--rs:18px}}
+body.tg27 .institute-ribbon{background:#081235}
+body.tg27 .institute-ribbon span,body.tg27 .institute-ribbon span:first-child{color:var(--ice);font-weight:500}
+body.tg27 .site-header{background:var(--night);border-bottom:1px solid rgba(255,255,255,.1)}
+body.tg27 .site-header__logo,body.tg27 .site-header__logo-title{color:#fff}body.tg27 .site-header__logo-sub{color:var(--ice)}
+body.tg27 .site-header__logo-mark{border-radius:11px;box-shadow:0 0 0 1px rgba(255,255,255,.28)}
+body.tg27 .site-nav__link,body.tg27 .site-nav__link:last-child{color:#d5def7}
+body.tg27 .site-nav__link:hover,body.tg27 .site-nav__link--active,body.tg27 .site-nav__link[aria-current=page]{color:#fff}
+body.tg27 .site-nav__link::after{background:var(--yel)}
+.tg27 .site-header a:focus-visible,.tg27 .site-footer a:focus-visible{outline-color:var(--yel)}
+@media(min-width:1024px){body.tg27 .site-nav__link:nth-last-child(1){border-radius:99px;background:var(--yel);color:var(--ink);font-weight:700}body.tg27 .site-nav__link:nth-last-child(1):hover{background:#ffe778;color:var(--ink)}}
+.tg-btn,.story-shortcut,.tge__btn,.tgsn__cta,.tgr-btn,.tgm-go,.tgk-long__go,.tg-more-btn,.tg-hero__panel-cta,.ls-band__links a,.btn,.hero__btn,.cta-btn-white,.ls-btn,.tgl-btn,.call,.payform__go,.tgl-links a,.ls-card__cta a{border-radius:99px}
+.tg27 .tg-sticky .tg-sticky__btn,.tg27 .tg-sticky .tg-sticky__btn:last-child{border-radius:16px}
+body.tg27 .site-footer{background:var(--night);border-top:0;color:#fff}
+body.tg27 .site-footer__grid>div:nth-child(1)>div,body.tg27 .site-footer__title,body.tg27 .site-footer .tgf-hub b,body.tg27 .site-footer__bottom a{color:#fff!important}
+body.tg27 .site-footer p,body.tg27 .site-footer span,body.tg27 .site-footer__brand-desc,body.tg27 .site-footer a.site-footer__link,body.tg27 .site-footer .tgf-hub small,body.tg27 .site-footer .tgf-note,body.tg27 .site-footer__info,body.tg27 .site-footer__bottom{color:#bccaf0}
+body.tg27 .site-footer a:hover{color:var(--yel)}
+body.tg27 .site-footer .tgf-hub .tgf-ic{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16);color:var(--yel)}
+body.tg27 .site-footer__bottom{border-top-color:rgba(255,255,255,.14)}body.tg27 .site-footer__info span+span::before{color:#7f92cc}
+.hero,.ls-hero,.tgl-hero{padding:44px 0 48px;background:radial-gradient(80% 90% at 100% 0,rgba(52,104,255,.6),transparent 70%),linear-gradient(var(--night),#0d1c52);color:#fff}
+.hero h1,.hero__title,.ls-hero h1,.tgl-hero h1{font-size:40px;line-height:1.2;letter-spacing:-.045em;color:#fff}
+.hero__title em,.ls-hero h1 em{color:var(--yel)}
+.hero p,.hero__desc,.ls-hero__lead,.tgl-hero p{color:#c8d3f2}.hero p>b,.hero p>strong,.ls-hero__lead>b,.ls-hero__lead>strong,.tgl-hero p>b,.tgl-hero p>strong{color:#fff}
+.hero .hero__btn--primary,.hero .btn--primary,.ls-hero .ls-btn--primary{background:var(--yel);border-color:var(--yel);color:var(--ink)}.hero .hero__btn--primary:hover,.hero .btn--primary:hover{background:#ffe778;border-color:#ffe778;color:var(--ink)}
+.hero .hero__btn:not(.hero__btn--primary){background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.36);color:#fff}.hero .hero__btn:not(.hero__btn--primary):hover{background:#fff;color:var(--ink)}
+.ls-hero :is(.ls-keyfacts,.ls-legend,.ls-notes,.tg27-go){color:var(--ink)}
+.hero a:focus-visible,.ls-hero a:focus-visible,.tgl-hero a:focus-visible{outline-color:var(--yel)}
+.hero .section-label,.hero .section-header__label,.ls-hero .ls-eyebrow,.tgl-hero .tgl-eyebrow{color:var(--yel)}
+.section h2,.section-header__title,.ls-sec h2,.ls-area__head h2,.ls-cta h2,.tgl-h2,.tgl-final h2,.ls-panel h2{font-size:31px;line-height:1.28;letter-spacing:-.04em}
+.section--alt .card,.section--primary .card,.value-card,.stage-card,.material-card,.tg-sch__card,.ls-card,.wrap .card{box-shadow:none;border:1px solid var(--line)}
+@media(min-width:1024px){.hero,.ls-hero,.tgl-hero{padding:96px 0 100px}.hero h1,.hero__title,.ls-hero h1,.tgl-hero h1{font-size:72px;line-height:1.12}.section{padding:120px 0}.section h2,.section-header__title,.ls-sec h2,.ls-area__head h2,.ls-cta h2{font-size:50px;line-height:1.2}}
+.quick a,.tg-pg__jump a{border-radius:99px!important}.legal-doc h2{text-wrap:wrap}
+.tabs{border-radius:99px}.tab-btn{border-radius:99px}
