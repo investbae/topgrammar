@@ -1286,7 +1286,9 @@ main .ls-basis>b,main .ls-basis b{font-size:15.5px}
 }
 @media(min-width:1024px){
 :is(.p-hwajeong,.p-haengsin) .ls-hero>.ls-wrap::after{margin-bottom:28px;min-height:380px}
-.p-guide .ls-hero>.ls-wrap::after{align-self:start;min-height:0;margin-bottom:0;aspect-ratio:1/1}
+.p-guide .ls-hero>.ls-wrap{grid-template-rows:repeat(4,auto) 1fr}
+.p-guide .ls-hero>.ls-wrap::after{grid-row:1/span 5;align-self:start;min-height:0;height:clamp(340px,36vw,520px);margin-bottom:0;aspect-ratio:auto}
+.p-guide .ls-hero>.ls-wrap>*{align-self:start}
 }
 @media(min-width:1024px){
 .tg27-go .tg27-sch dt{margin:0}
