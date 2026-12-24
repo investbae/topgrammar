@@ -202,7 +202,7 @@
     close: close, closeAll: closeAll, next: next
   };
 })();
-/* 탑그래머 2027학년도 수능 영어(가채점) 팝업 v1 — apply.py 가 학생 값·기간·CSS 를 채워 suneung-popup.js 로 낸다.
+/* 탑그래머 2027학년도 수능 영어 팝업 v1 — apply.py 가 학생 값·기간·CSS 를 채워 suneung-popup.js 로 낸다.
    기간: 2026-11-20 00:00 KST ~ 별도 지시까지(2026-11-30 박사님) · 한 방문(세션)에 한 번 · «7일간 보지 않기»=7일째 자정까지 · 결과 팝업(results-popup.js)과 키를 나눈다
    2026-11-20 박사님 «팝업창은 2개 모두 띄어주세요» → 결과 팝업과 함께 뜬다(2026-11-30부터 휴대폰에서도 함께). 잠금·키보드·초점은 공용 관리자(popup_mgr.js · window.__tgPopMgr)가 맡는다.
    구글 검색에서 휴대폰으로 들어온 첫 화면·검색 로봇은 본문을 가리지 않는 작은 띠(결과 팝업과 같은 정책) */
@@ -268,7 +268,7 @@
     bar.setAttribute('role', 'region');
     bar.setAttribute('aria-label', '2027학년도 수능 영어 결과 안내');
     bar.innerHTML = '<span class="tgsm__seal" aria-hidden="true">' + S[0].score + '</span>' +
-      '<span class="tgsm__txt"><small>2027학년도 수능 영어</small><b>' + scoreLine + ' <i>가채점</i></b></span>' +
+      '<span class="tgsm__txt"><small>2027학년도 수능 영어</small><b>' + scoreLine + '</b></span>' +
       '<button type="button" class="tgsm__go">자세히</button>' +
       '<button type="button" class="tgsm__x" aria-label="안내 닫기">×</button>';
     var sticky = document.querySelector('.tg-sticky');
@@ -303,7 +303,7 @@
           '<button type="button" class="tgs__x" data-close aria-label="닫기">×</button>' +
           '<span class="tgs__frame" aria-hidden="true"></span>' +
           '<p class="tgs__kicker" aria-hidden="true">Congratulations</p>' +
-          '<p class="tgs__eyebrow">2027학년도 수능 영어 <i>가채점</i></p>' +
+          '<p class="tgs__eyebrow">2027학년도 수능 영어</p>' +
           '<h2 class="tgs__title" id="tgs-title">수능 영어 <em>만점</em>이 <br>나왔습니다</h2>' +
           '<ol class="tgs__podium" aria-label="학생별 영어 점수">' + podium() + '</ol>' +
         '</div>' +
@@ -313,7 +313,7 @@
         '</div>' +
         '<div class="tgs__body">' +
           '<a class="tgs__cta" href="leveltest.html"><span>레벨테스트 신청하기</span> <i aria-hidden="true">→</i></a>' +
-          '<p class="tgs__fine" id="tgs-fine">공식 성적 통지 전에 집계한 가채점 점수입니다.' + (NAMED ? ' 게재 내용의 수정·삭제를 원하시면 학원으로 연락 주십시오.' : '') + '</p>' +
+          '<p class="tgs__fine" id="tgs-fine">' + (NAMED ? '게재 내용의 수정·삭제를 원하시면 학원으로 연락 주십시오.' : '') + '</p>' +
         '</div>' +
         '<div class="tgs__foot">' +
           '<button type="button" data-week>7일간 보지 않기</button>' +
