@@ -1251,3 +1251,53 @@ main .ls-basis>b,main .ls-basis b{font-size:15.5px}
 .instructor-card>.grid,.instructor-card>.grid>div:last-child{display:block}
 .instructor-card>.grid>div:last-child>.title-badge{padding-bottom:0}
 .instructor-card>.grid>div:last-child>h3{margin-top:6px}
+:root{--mk-line-b:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 12' preserveAspectRatio='none'%3E%3Cpath d='M3 7.5C46 3.5 96 9.5 142 6 178 3.4 214 5 237 6.6' fill='none' stroke='%231d4fe0' stroke-width='2.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")}
+.hero,.ls-hero{overflow-x:clip}
+:is(.p-about,.p-curriculum,.p-campus,.p-gallery,.p-careers,.p-resources,.p-leveltest) .hero>.container::after,:is(.p-guide,.p-hwajeong,.p-haengsin) .ls-hero>.ls-wrap::after{width:calc(100% + 2*var(--gut));margin:28px calc(-1*var(--gut)) -34px}
+.g-b .grid:has(>.stage-card),.g-b .grid:has(>.flow-card),.g-b .grid:has(>.value-card){--ink:#0e1b3d;--ink2:#3b4868;--ink3:#566283;--rule:rgba(14,27,61,.17);--blue:#1d4fe0;--blue-d:#163fb8;--red-t:#c2301c;--paper:#fff;--mk-line:var(--mk-line-b);margin-left:-8px;margin-right:-8px;padding:0 16px;background-color:#fff;color:var(--ink)}
+.p-curriculum .grid:has(>.flow-card)>.flow-card:first-child{border-top:0}
+.tg27-go .tg27-sch dd{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 16px}
+.tg27-go .tg27-sch a{flex:0 0 auto;min-width:calc((100% - 18.4px)/4);min-height:46px;padding:0 2px;border:1px solid var(--ink3);background-color:#fff;text-decoration:none;letter-spacing:-.04em;transition:background .15s,color .15s,border-color .15s}
+.tg27-go .tg27-sch a:hover{background-color:var(--ink);border-color:var(--ink);color:#fff}
+@media(max-width:699px){
+.p-about #director .grid{grid-template-columns:minmax(0,1fr)}
+.p-about #director .grid>div:first-child{grid-row:auto}
+.p-about #director .photo-frame img{aspect-ratio:1/1;object-position:50% 6%}
+.p-about #director .grid>div:last-child>.title-badge,.p-about #director .grid>div:last-child>h2{grid-column:1}
+.p-about #director .grid>div:last-child>.title-badge{margin-top:18px}
+.p-about #director .grid>div:last-child>h2{font-size:32px}
+}
+@media(min-width:700px){
+.tg27-go .tg27-sch a{min-width:calc((100% - 36.4px)/7)}
+.g-b .grid:has(>.stage-card),.g-b .grid:has(>.flow-card),.g-b .grid:has(>.value-card){margin-left:0;margin-right:0;padding-left:28px;padding-right:28px}
+}
+@media(min-width:1024px){
+:is(.p-about,.p-curriculum,.p-campus,.p-gallery,.p-careers,.p-resources,.p-leveltest) .hero>.container::after,:is(.p-guide,.p-hwajeong,.p-haengsin) .ls-hero>.ls-wrap::after{align-self:stretch;width:calc(100% + max(var(--gut),(100vw - var(--w))/2));min-height:400px;margin:-60px 0 -64px;aspect-ratio:auto;background-size:cover}
+.p-curriculum .hero>.container::after{background-size:cover;background-position:50% 88%}
+.g-b .grid:has(>.stage-card){padding:0 40px}
+.g-b .grid:has(>.flow-card),.g-b .grid:has(>.value-card){padding:14px 40px 10px}
+.p-curriculum .grid:has(>.flow-card)>.flow-card{border-top:0}
+}
+.g-b .grid:has(>.stage-card)>:first-child,.g-b .grid:has(>.flow-card)>:first-child,.g-b .grid:has(>.value-card)>:first-child{border-top-color:transparent}
+.g-b .grid:has(>.stage-card)>:first-child::before,.g-b .grid:has(>.value-card)>:first-child::before{border-color:transparent}
+@media(min-width:1024px){
+.g-b .grid:has(>.stage-card)>*,.g-b .grid--4:has(>.value-card)>*,.g-b .grid:has(>.value-card)>:nth-child(-n+3){border-top-color:transparent}
+.p-curriculum .hero>.container::after{background-size:135% auto;background-position:35% 100%}
+}
+@media(min-width:1024px){
+:is(.p-hwajeong,.p-haengsin) .ls-hero>.ls-wrap::after{margin-bottom:28px;min-height:380px}
+.p-guide .ls-hero>.ls-wrap::after{align-self:start;min-height:0;margin-bottom:0;aspect-ratio:1/1}
+}
+@media(min-width:1024px){
+.tg27-go .tg27-sch dt{margin:0}
+.tg27-go .tg27-sch dd{margin:0;padding:8px 0}
+}
+@media(min-width:700px) and (max-width:1023px){
+.p-hwajeong .ls-photos img{aspect-ratio:4/3}
+#photos-hwajeong+.tg-pg__grid>.tg-pg__item:nth-last-child(-n+7){flex-basis:calc((100% - 16.5px)/3)}
+#photos-hwajeong+.tg-pg__grid>.tg-pg__item:nth-last-child(-n+4){flex-basis:calc((100% - 24.5px)/4)}
+}
+.legal-doc td:first-child,.legal-doc th:first-child{overflow-wrap:break-word;word-break:keep-all}
+:is(.p-campus,.p-resources) .hero>.container::after{margin-bottom:0}
+@media(min-width:1024px) and (max-width:1279px){.p-curriculum .hero>.container::after{background-size:auto 165%}}
+@media(min-width:700px) and (max-width:767px){.ls-keyfacts dd .tg27-nw{font-size:18px}}
