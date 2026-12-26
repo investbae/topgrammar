@@ -310,7 +310,7 @@ var MOON_SVG = '<svg class="ico" aria-hidden="true" focusable="false"><use href=
     haengsin: { name: '행신본원', phone: '031-938-8889', addr: '중앙로 559, 201호 (그랑프리빌딩)' },
     hwajeong: { name: '화정캠퍼스', phone: '031-994-3090', addr: '중앙로 628, 307호 (예일프라자)' }
   };
-  function getCampus() { return localStorage.getItem('tg_campus') || ''; }
+  function getCampus() { try { return localStorage.getItem('tg_campus') || ''; } catch (e) { return ''; } }
   function setCampus(c) {
     localStorage.setItem('tg_campus', c);
     document.body.dataset.campus = c;
