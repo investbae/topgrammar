@@ -65,7 +65,7 @@
   const MS = [['화정중', 'hwajeong-ms'], ['지도중', 'jido-ms'], ['백양중', 'baekyang-ms'], ['무원중', 'muwon-ms']];
   const sch = l => l.map(([n, i]) => `<a href="schools.html#${i}">${n}</a>`).join('');
   const findHtml = `<ul class="tg27-tiles">${TILES.map(([k, t, h]) => `<li><a href="${h}">${ic(k)}<span>${t}</span></a></li>`).join('')}</ul><dl class="tg27-sch"><dt>고등학교</dt><dd>${sch(HS)}</dd><dt>중학교</dt><dd>${sch(MS)}</dd></dl>
-  <ul class="tg27-menu"><li><a href="index.html">첫 화면</a></li><li><a href="about.html">학원소개</a></li><li><a href="about.html#director">원장 소개</a></li><li><a href="curriculum.html">커리큘럼</a></li><li><a href="curriculum.html#faq">자주 묻는 질문</a></li><li><a href="guide.html">영어 공부 길잡이</a></li><li><a href="haengsin.html">행신동 캠퍼스</a></li><li><a href="hwajeong.html">화정동 캠퍼스</a></li><li><a href="resources.html">공지사항</a></li><li><a href="payment.html">상담신청</a></li></ul>`;
+  <ul class="tg27-menu"><li><a href="index.html">첫 화면</a></li><li><a href="about.html">학원소개</a></li><li><a href="about.html#director">원장 소개</a></li><li><a href="curriculum.html">커리큘럼</a></li><li><a href="curriculum.html#faq">자주 묻는 질문</a></li><li><a href="guide.html">영어 공부 길잡이</a></li><li><a href="suneung-2027.html">수능 영어 분석</a></li><li><a href="haengsin.html">행신동 캠퍼스</a></li><li><a href="hwajeong.html">화정동 캠퍼스</a></li><li><a href="resources.html">공지사항</a></li><li><a href="payment.html">상담신청</a></li></ul>`;
 
   /* 하단 막대: 가운데에 «찾기», 전화는 캠퍼스를 고르게 */
   let bar = d.querySelector('.tg-sticky');

@@ -9,20 +9,15 @@
   /* 움직임: 기기 설정을 따르고, 줄인 화면에서는 «움직임 켜기»로 스스로 켤 수 있다 */
   const mq = matchMedia('(prefers-reduced-motion: reduce)'), key = 'tg-motion'; let saved = null; try { saved = localStorage.getItem(key); } catch (e) {}
   const ok = () => !mq.matches || r.classList.contains('fx');
-  const SEL = '.v-n100,.tge__bars,.tgf-seals,.c8-st,.curriculum-stepper__step'; let io = null;
+  const SEL = '.global-hero-media,.tg-pcard,.tge__c--a,.tge__bars,.tgf-seals,.tg-mira,.c8-st,.curriculum-stepper__step,.tg-director__ph,.tg-director__b,.tg-camp,.tg-final,.sn-home'; let io = null;
+  const seen = e => e.classList.add('v-in');   /* 선과 사진만 움직인다. 숫자와 글은 처음부터 끝까지 제 값이다 */
   const watch = () => {
     if (!ok() || io || !('IntersectionObserver' in window)) return;
     const L = [...d.querySelectorAll(SEL)]; if (!L.length) return;
     L.forEach(e => { if (e.getBoundingClientRect().top < innerHeight * .9) e.classList.add('v-in'); });
-    io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('v-in'); io.unobserve(x.target); } }), { rootMargin: '0px 0px -14% 0px', threshold: .06 });
+    io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { seen(x.target); io.unobserve(x.target); } }), { rootMargin: '0px 0px -14% 0px', threshold: .06 });
     L.forEach(e => { if (!e.classList.contains('v-in')) io.observe(e); }); r.classList.add('v-io');
   };
-  const sky = d.querySelector('.v-pg');
-  if (sky && matchMedia('(hover: hover) and (pointer: fine) and (min-width: 1024px)').matches) {
-    let x = 0, y = 0, cx = 0, cy = 0, f = 0;
-    const step = () => { cx += (x - cx) * .08; cy += (y - cy) * .08; sky.style.setProperty('--mx', cx.toFixed(3)); sky.style.setProperty('--my', cy.toFixed(3)); f = Math.abs(x - cx) + Math.abs(y - cy) > .004 ? requestAnimationFrame(step) : 0; };
-    hero.addEventListener('pointermove', e => { if (!ok()) return; x = e.clientX / innerWidth * 2 - 1; y = e.clientY / innerHeight * 2 - 1; if (!f) f = requestAnimationFrame(step); }, { passive: true });
-  }
   if (mq.matches && saved === '1') r.classList.add('fx');
   const bar = d.querySelector('.institute-ribbon');
   if (mq.matches && hero && bar) {
