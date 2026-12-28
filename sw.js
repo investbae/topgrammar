@@ -1,6 +1,6 @@
 /* Service Worker - TopGrammar PWA */
-var CACHE_NAME = 'tg-v76-admissions-20261228-1';
-var HOME_BUILD = '20261228-admissions-1';
+var CACHE_NAME = 'tg-v77-navigation-20261228-1';
+var HOME_BUILD = '20261228-navigation-1';
 
 self.addEventListener('message', function (event) {
   if (event.data && event.data.type === 'TG_GET_BUILD' && event.ports[0]) {
@@ -57,6 +57,8 @@ function refreshOldHomepages() {
 }
 
 var STATIC_ASSETS = [
+  "/css/public-navigation.css?v=20261228-1",
+  "/js/public-navigation.js?v=20261228-1",
   "/css/admissions-2027.css?v=20261228-1",
   "/js/admissions-2027.js?v=20261228-1",
   "/",
