@@ -180,6 +180,8 @@
   function run() {
       if (document.querySelector('dialog[open]')) { run.w = 1; setTimeout(run, 500); return; }
       if (run.w) { run.w = 0; setTimeout(run, 2000); return; }
+    // After the admissions announcement, keep earlier news available as compact bars.
+    if (window.__tgAdmissionsShown) { var news = Q.splice(0).filter(function (p) { return p.ok() && (!p.fresh || p.fresh()); }); if (news.length) openMinis(news); return; }
     Q.sort(function (a, b) { return a.order - b.order; });
     Q = Q.filter(function (p) { return p.ok() && (!p.fresh || p.fresh()); });
     if (!Q.length) return;
