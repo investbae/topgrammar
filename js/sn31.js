@@ -26,19 +26,21 @@
   const d = document, fd = d.querySelector('.fd');
   if (fd) {
     const D = JSON.parse(d.getElementById('fd-data').textContent), $ = s => fd.querySelector(s), keys = [...fd.querySelectorAll('.k')], mine = {};
+    const seen = new Set();   /* 한 번이라도 누른 해: 모두 지우면 «틀린 문항이 없습니다»를 보인다 */
     let demo = true, y = +(fd.querySelector('[name=fd-y]:checked') || {}).value || D.demo[0];
     const set = () => demo ? new Set(D.demo[1]) : (mine[y] = mine[y] || new Set());
     const draw = () => {
-      const W = set(), r = calc(D, y, W); fd.classList.toggle('is-demo', demo);
+      const W = set(), r = calc(D, y, W), none = !demo && !W.size && !seen.has(y);   /* 아직 누르지 않은 해: 점수를 비우고 누르라고 알린다 */
+      fd.classList.toggle('is-demo', demo); $('.fd-week').hidden = none;
       for (const k of keys) { const n = +k.dataset.n; k.setAttribute('aria-pressed', W.has(n)); k.classList.toggle('is3', P(D, y, n) === 3); k.lastElementChild.textContent = P(D, y, n) === 3 ? '3' + D.t.score : ''; }
-      $('.fd-live').innerHTML = live(D, r, demo); $('.fd-res').innerHTML = result(D, r, demo); $('.fd-day').innerHTML = week(D, y, r); $('.fd-pap').innerHTML = paper(D, y, r);
-      $('.fd-msg').textContent = demo ? D.t.demo : D.t.mine; $('.fd-msgx').hidden = !demo; $('.fd-yr').textContent = `${y}학년도`; fd.querySelectorAll('.fd-tag').forEach(e => { e.hidden = !demo; });
+      $('.fd-live').innerHTML = none ? `<span>${D.t.wrong} 0</span>` : live(D, r, demo); $('.fd-res').innerHTML = none ? `<p class="fd-none">${D.t.lead}</p>` : result(D, r, demo); $('.fd-day').innerHTML = week(D, y, r); $('.fd-pap').innerHTML = paper(D, y, r);
+      $('.fd-msg').textContent = demo ? D.t.demo : none ? D.t.go : D.t.mine; $('.fd-msgx').hidden = !demo; $('.fd-yr').textContent = `${y}학년도`; fd.querySelectorAll('.fd-tag').forEach(e => { e.hidden = !demo; });
       $('[data-do=ex]').hidden = demo; $('[data-do=clear]').disabled = !demo && !W.size;
     };
     fd.addEventListener('click', e => {
       const k = e.target.closest('.k'), b = e.target.closest('[data-do]');
-      if (k) { if (demo) { demo = false; mine[y] = mine[y] || new Set(); } const W = set(), n = +k.dataset.n; W.has(n) ? W.delete(n) : W.add(n); draw(); }
-      else if (b) { const t = b.dataset.do; if (t === 'print') { d.documentElement.classList.add('fd-print'); print(); } else { demo = t === 'ex'; if (t === 'clear') mine[y] = new Set(); draw(); if (b.hidden || b.disabled) keys[0].focus({ preventScroll: true }); } }
+      if (k) { if (demo) { demo = false; mine[y] = mine[y] || new Set(); } const W = set(), n = +k.dataset.n; W.has(n) ? W.delete(n) : W.add(n); seen.add(y); draw(); }
+      else if (b) { const t = b.dataset.do; if (t === 'print') { d.documentElement.classList.add('fd-print'); print(); } else { demo = t === 'ex'; if (t === 'clear') { mine[y] = new Set(); seen.delete(y); } draw(); if (b.hidden || b.disabled) keys[0].focus({ preventScroll: true }); } }
     });
     fd.addEventListener('change', e => { if (e.target.name === 'fd-y') { y = +e.target.value; draw(); } });
     addEventListener('afterprint', () => d.documentElement.classList.remove('fd-print'));

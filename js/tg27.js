@@ -64,7 +64,7 @@
   const HS = [['백양고', 'baekyang-hs'], ['서정고', 'seojeong-hs'], ['화정고', 'hwajeong-hs'], ['행신고', 'haengsin-hs'], ['무원고', 'muwon-hs'], ['능곡고', 'neunggok-hs'], ['고양외고', 'goyang-fls']];
   const MS = [['화정중', 'hwajeong-ms'], ['지도중', 'jido-ms'], ['백양중', 'baekyang-ms'], ['무원중', 'muwon-ms']];
   const sch = l => l.map(([n, i]) => `<a href="schools.html#${i}">${n}</a>`).join('');
-  const findHtml = `<ul class="tg27-tiles">${TILES.map(([k, t, h]) => `<li><a href="${h}">${ic(k)}<span>${t}</span></a></li>`).join('')}</ul><dl class="tg27-sch"><dt>고등학교</dt><dd>${sch(HS)}</dd><dt>중학교</dt><dd>${sch(MS)}</dd></dl>
+  const findHtml = `<a class="tg27-sn" href="suneung.html"><b>수능</b><span>수능 영어 3개년 분석</span></a><ul class="tg27-tiles">${TILES.map(([k, t, h]) => `<li><a href="${h}">${ic(k)}<span>${t}</span></a></li>`).join('')}</ul><dl class="tg27-sch"><dt>고등학교</dt><dd>${sch(HS)}</dd><dt>중학교</dt><dd>${sch(MS)}</dd></dl>
   <ul class="tg27-menu"><li><a href="index.html">첫 화면</a></li><li><a href="suneung.html">수능 영어 3개년 분석</a></li><li><a href="about.html">학원소개</a></li><li><a href="about.html#director">원장 소개</a></li><li><a href="curriculum.html">커리큘럼</a></li><li><a href="curriculum.html#faq">자주 묻는 질문</a></li><li><a href="guide.html">영어 공부 길잡이</a></li><li><a href="haengsin.html">행신동 캠퍼스</a></li><li><a href="hwajeong.html">화정동 캠퍼스</a></li><li><a href="resources.html">공지사항</a></li><li><a href="payment.html">상담신청</a></li></ul>`;
 
   /* 하단 막대: 가운데에 «찾기», 전화는 캠퍼스를 고르게 */
@@ -129,4 +129,21 @@
     };
     addEventListener('scroll', () => { if (!busy) { busy = true; requestAnimationFrame(f); } }, { passive: true }); addEventListener('resize', f); f();
   }
+})();
+
+/* 모든 쪽 머리의 「수능」: 마우스는 올리면 펼치고 누르면 그 쪽으로 간다. 손가락과 키보드는 눌러서 펼친다. 스크립트가 없으면 그 쪽으로 가는 링크다 (2026-12-27) */
+(() => {
+  const m = document.querySelector('.sn-m'); if (!m) return;
+  const b = m.querySelector('.sn-m__b'), p = m.querySelector('.sn-m__p'); let t = 0, kind = '';
+  const set = o => { clearTimeout(t); m.classList.toggle('is-on', o); b.setAttribute('aria-expanded', o); };
+  b.setAttribute('aria-controls', p.id); set(false);
+  if (location.pathname.split('/').pop() === 'suneung.html') b.setAttribute('aria-current', 'page');
+  m.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { clearTimeout(t); t = setTimeout(set, 80, true); } });
+  m.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { clearTimeout(t); t = setTimeout(() => { if (!p.contains(document.activeElement)) set(false); }, 280); } });
+  b.addEventListener('pointerdown', e => { kind = e.pointerType; }); b.addEventListener('keydown', () => { kind = ''; });
+  b.addEventListener('click', e => { const k = kind; kind = ''; if (k === 'mouse' || e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); set(!m.classList.contains('is-on')); });
+  p.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+  document.addEventListener('pointerdown', e => { if (!m.contains(e.target)) set(false); });
+  document.addEventListener('keydown', e => { if (e.key !== 'Escape' || !m.classList.contains('is-on')) return; const f = m.contains(document.activeElement); set(false); if (f) b.focus(); });
+  m.addEventListener('focusout', e => { if (e.relatedTarget && !m.contains(e.relatedTarget)) set(false); });
 })();
