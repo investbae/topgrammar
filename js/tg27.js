@@ -31,8 +31,8 @@
   if (nav) {
     const on = () => { if (nav.inert) nav.inert = false; };   /* 옛 접이식 메뉴 코드가 휴대폰에서 메뉴를 잠그는 쪽(404)이 있다 */
     on(); addEventListener('load', on); new MutationObserver(on).observe(nav, { attributes: true, attributeFilter: ['inert'] });
-    const now = [...nav.querySelectorAll('a')].find(a => a.getAttribute('href') === here);
-    if (now) { now.setAttribute('aria-current', 'page'); if (nav.scrollWidth > nav.clientWidth) snap(nav, [...nav.querySelectorAll('a')], [...nav.querySelectorAll('a')].indexOf(now) - 1, 'auto'); }
+    const now = [...nav.querySelectorAll('.site-nav__link')].find(a => a.getAttribute('href') === here);
+    if (now) { now.setAttribute('aria-current', 'page'); if (nav.scrollWidth > nav.clientWidth) snap(nav, [...nav.querySelectorAll('.site-nav__link')], [...nav.querySelectorAll('.site-nav__link')].indexOf(now) - 1, 'auto'); }
   }
   /* 옆으로 밀리는 줄: 가려진 쪽 끝만 흐리게 해 더 있음을 알린다 */
   [nav, ...d.querySelectorAll('.academy-nav__row, .tg27-jump ul, .ls-chips__row, .tg27-rv ul')].filter(Boolean).forEach(r => {
@@ -55,17 +55,18 @@
   }
   const callHtml = '<div class="tg27-call">' + CALLS.map(([n, t, a]) => `<a href="tel:${t}"><b>${n}</b><small>${a}</small><i>${t}</i></a>`).join('') + '</div>';
   const P = {
+    paper: '<path class="f" d="M8 7h8v3H8z"/><path d="M5 3h14v18H5z"/><path d="M8.500 15l2.300 2.300L15.500 12.600"/>',
     school: '<path class="f" d="M3 10l9-5 9 5-9 5z"/><path d="M3 10l9-5 9 5-9 5z"/><path d="M7 12.4V17c3 2 7 2 10 0v-4.6"/>', clock: '<circle class="f" cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5.200l3.400 2"/>',
     won: '<rect class="f" x="3" y="10" width="18" height="4"/><path d="M4 6l3.600 12L12 7l4.400 11L20 6M3 11.500h18"/>', star: '<path class="f" d="M12 4l2.400 5 5.400.700-4 3.800 1 5.400L12 16.300 7.200 18.900l1-5.400-4-3.800L9.600 9z"/><path d="M12 4l2.400 5 5.400.700-4 3.800 1 5.400L12 16.300 7.200 18.900l1-5.400-4-3.800L9.600 9z"/>',
     chat: '<path class="f" d="M7 8h10v5H7z"/><path d="M4 5h16v11H10l-4 3.500V16H4z"/>', pin: '<circle class="f" cx="12" cy="9.500" r="4"/><path d="M12 21s7-6.200 7-11.500a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.300"/>' };
   const ic = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${P[k]}</svg>`;
   const H = here === '' || here === 'index.html' ? '' : 'index.html';
-  const TILES = [['chat', '학생 후기', H + '#student-stories'], ['school', '우리 학교 내신', 'schools.html'], ['clock', '수업 시간표', 'curriculum.html#schedule'], ['won', '수강료', 'curriculum.html#pricing'], ['star', '성적 결과', H + '#proof'], ['pin', '오시는 길', 'campus.html']];
+  const TILES = [['chat', '학생 후기', H + '#student-stories'], ['school', '우리 학교 내신', 'schools.html'], ['paper', '수능 영어 3개년 분석', 'suneung.html'], ['clock', '수업 시간표', 'curriculum.html#schedule'], ['won', '수강료', 'curriculum.html#pricing'], ['star', '성적 결과', H + '#proof'], ['pin', '오시는 길', 'campus.html']];
   const HS = [['백양고', 'baekyang-hs'], ['서정고', 'seojeong-hs'], ['화정고', 'hwajeong-hs'], ['행신고', 'haengsin-hs'], ['무원고', 'muwon-hs'], ['능곡고', 'neunggok-hs'], ['고양외고', 'goyang-fls']];
   const MS = [['화정중', 'hwajeong-ms'], ['지도중', 'jido-ms'], ['백양중', 'baekyang-ms'], ['무원중', 'muwon-ms']];
   const sch = l => l.map(([n, i]) => `<a href="schools.html#${i}">${n}</a>`).join('');
-  const findHtml = `<a class="tg27-sn" href="suneung.html"><b>수능</b><span>수능 영어 3개년 분석</span></a><ul class="tg27-tiles">${TILES.map(([k, t, h]) => `<li><a href="${h}">${ic(k)}<span>${t}</span></a></li>`).join('')}</ul><dl class="tg27-sch"><dt>고등학교</dt><dd>${sch(HS)}</dd><dt>중학교</dt><dd>${sch(MS)}</dd></dl>
-  <ul class="tg27-menu"><li><a href="index.html">첫 화면</a></li><li><a href="suneung.html">수능 영어 3개년 분석</a></li><li><a href="about.html">학원소개</a></li><li><a href="about.html#director">원장 소개</a></li><li><a href="curriculum.html">커리큘럼</a></li><li><a href="curriculum.html#faq">자주 묻는 질문</a></li><li><a href="guide.html">영어 공부 길잡이</a></li><li><a href="haengsin.html">행신동 캠퍼스</a></li><li><a href="hwajeong.html">화정동 캠퍼스</a></li><li><a href="resources.html">공지사항</a></li><li><a href="payment.html">상담신청</a></li></ul>`;
+  const findHtml = `<ul class="tg27-tiles">${TILES.map(([k, t, h]) => `<li${k === 'paper' ? ' class="t-sn"' : ''}><a href="${h}">${ic(k)}<span>${t}</span></a></li>`).join('')}</ul><dl class="tg27-sch"><dt>고등학교</dt><dd>${sch(HS)}</dd><dt>중학교</dt><dd>${sch(MS)}</dd></dl>
+  <ul class="tg27-menu"><li><a href="index.html">첫 화면</a></li><li><a href="about.html">학원소개</a></li><li><a href="about.html#director">원장 소개</a></li><li><a href="curriculum.html">커리큘럼</a></li><li><a href="curriculum.html#faq">자주 묻는 질문</a></li><li><a href="suneung.html">수능 영어 3개년 분석</a></li><li><a href="guide.html">영어 공부 길잡이</a></li><li><a href="haengsin.html">행신동 캠퍼스</a></li><li><a href="hwajeong.html">화정동 캠퍼스</a></li><li><a href="resources.html">공지사항</a></li><li><a href="payment.html">상담신청</a></li></ul>`;
 
   /* 하단 막대: 가운데에 «찾기», 전화는 캠퍼스를 고르게 */
   let bar = d.querySelector('.tg-sticky');
@@ -131,11 +132,11 @@
   }
 })();
 
-/* 모든 쪽 머리의 「수능」: 마우스는 올리면 펼치고 누르면 그 쪽으로 간다. 손가락과 키보드는 눌러서 펼친다. 스크립트가 없으면 그 쪽으로 가는 링크다 (2026-12-27) */
+/* 메뉴 줄의 「수능」(내신 바로 뒤): 마우스는 올리면 펼치고 누르면 그 쪽으로 간다. 손가락과 키보드는 눌러서 펼친다. 스크립트가 없으면 그 쪽으로 가는 링크다 (2026-12-27) */
 (() => {
   const m = document.querySelector('.sn-m'); if (!m) return;
-  const b = m.querySelector('.sn-m__b'), p = m.querySelector('.sn-m__p'); let t = 0, kind = '';
-  const set = o => { clearTimeout(t); m.classList.toggle('is-on', o); b.setAttribute('aria-expanded', o); };
+  const b = m.querySelector('.sn-m__b'), p = m.querySelector('.sn-m__p'); const n = m.closest('.site-nav'); let t = 0, kind = '';
+  const set = o => { clearTimeout(t); m.classList.toggle('is-on', o); n?.classList.toggle('sn-on', o); b.setAttribute('aria-expanded', o); };
   b.setAttribute('aria-controls', p.id); set(false);
   if (location.pathname.split('/').pop() === 'suneung.html') b.setAttribute('aria-current', 'page');
   m.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { clearTimeout(t); t = setTimeout(set, 80, true); } });
