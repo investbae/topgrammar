@@ -6,26 +6,26 @@ html body .site-header__logo-mark{background:#fff;padding:3px;border-radius:4px}
 html body .site-nav{background:#15305e;color:#fff;gap:2px;scrollbar-width:thin;scrollbar-color:#a7bedf #15305e;-webkit-mask-image:none!important;mask-image:none!important}
 html body .site-nav__link{color:#fff;border-radius:2px;transition:background-color .16s,color .16s;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
 html body .site-nav>.site-nav__link,html body .site-nav>.sn-m{border-right:1px solid #ffffff30}
-html body .site-nav__link::after{background:#f6c96a;height:3px;bottom:3px}
+html body .site-nav__link::after{background:#fff;height:3px;bottom:3px}
 html body .site-nav__link:hover,html body .site-nav__link:focus-visible,html body .sn-m.is-on .sn-m__b{background:#2b5189;color:#fff}
-html body .site-nav__link[aria-current],html body .site-nav__link.site-nav__link--active{background:#fff;color:#15305e;box-shadow:inset 0 -4px 0 #e5ae40;font-weight:800}
+html body .site-nav__link[aria-current],html body .site-nav__link.site-nav__link--active{background:#fff;color:#15305e;box-shadow:inset 0 -4px 0 #a03a22;font-weight:800}
 html body .site-nav__link[aria-current]::after{display:none}
 html body .site-nav__link[href="leveltest.html"]{background:#284f87;border:1px solid #aec6e9;color:#fff;margin-block:4px}
 html body .site-nav__link[href="leveltest.html"][aria-current]{background:#fff;color:#15305e}
-html body .site-nav :focus-visible{outline:3px solid #f6c96a;outline-offset:-3px}
+html body .site-nav :focus-visible{outline:3px solid #fff;outline-offset:-4px}
 html body .site-header__hamburger span{background:#fff}
-html body .sn-m__p{background:#fff;color:#111c30;border-top:4px solid #e5ae40}
+html body .sn-m__p{background:#fff;color:#111c30;border-top:4px solid #a03a22}
 html body .sn-m__p a{color:#15305e}
 html body .sn-m__p a:hover,html body .sn-m__p a:focus-visible{background:#edf3fc;color:#10294e}
 html body .academy-nav,html body .tg27-jump{background:#eaf0f9;border-top:1px solid #bdcce1;border-bottom:2px solid #9eb4d1}
 html body .academy-nav__row>a,html body .tg27-jump a{border-right:1px solid #c5d2e4}
-html body .academy-nav__row>a[aria-current],html body .tg27-jump a[aria-current]{background:#15305e;color:#fff;box-shadow:inset 0 -4px 0 #e5ae40}
+html body .academy-nav__row>a[aria-current],html body .tg27-jump a[aria-current]{background:#15305e;color:#fff;box-shadow:inset 0 -4px 0 #c04a2f}
 html body .academy-nav__row>a[aria-current] span{color:#fff}
 html body.tg-home #student-stories,html body.tg-home #proof,html body.tg-home #learning-process,html body.tg-home #teachers,html body.tg-home #campus{border-top:4px solid #204483}
 html body.tg-home #student-stories{background:#f4f7fc}
 html body.tg-home #learning-process,html body.tg-home #campus{background:#f3f6fb}
 html body.tg-home #suneung-results,html body.tg-home #final-results,html body.tg-home #exam-results,html body.tg-home #suneung-analysis,html body.tg-home #miracle-story,html body.tg-home #long-term{border-top:2px solid #bbcce2}
-@media(max-width:1023px){html body .site-nav{border-top:1px solid #ffffff40;background:#0f2a52;padding-block:4px;gap:4px;scroll-padding-inline:20px}html body .site-nav>.site-nav__link:first-child{padding-left:12px}html body .site-nav__link{padding-inline:12px;min-height:44px}html body .site-nav__link[href="leveltest.html"]{margin-block:0}html body .site-header__inner{padding-bottom:0}html body .sn-m__p{max-height:calc(100dvh - var(--hd) - 80px)}}
+@media(max-width:1023px){html body .site-nav{border-top:1px solid #ffffff40;background:#0f2a52;padding-block:1px;gap:4px;scroll-padding-inline:20px}html body .site-nav>.site-nav__link:first-child{padding-left:12px}html body .site-nav__link{padding-inline:12px;min-height:44px}html body .site-nav__link[href="leveltest.html"]{margin-block:0}html body .site-header__inner{padding-bottom:0}html body .sn-m__p{max-height:calc(100dvh - var(--hd) - 80px)}}
 @media(prefers-reduced-motion:reduce){html body .site-nav__link{transition:none}}
 @media print{html body .site-header{background:#fff;color:#111c30;box-shadow:none}html body .site-header__logo-title,html body .site-header__logo-sub{color:#111c30}}
 

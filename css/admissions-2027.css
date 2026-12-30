@@ -1,9 +1,91 @@
-/* 2027 admissions: shared styles for the in-page source and its dialog copy. */
-.admissions{background:#f4f7fc;border-block:1px solid #d9e2f1;padding:clamp(40px,6vw,80px) var(--gut,24px)}
-.admissions__inner{max-width:1320px;margin:auto}.admissions__eyebrow{font-size:12px;letter-spacing:.15em;font-weight:800;color:#526783;margin-bottom:12px}.admissions__content h2{font-family:var(--D,inherit);font-size:clamp(30px,4vw,48px);line-height:1.25;letter-spacing:-.04em;color:#142e58}.admissions__content h2 br{display:none}.admissions__content h2 em{color:#204483}.admissions__intro{margin-top:14px;font-size:17px;color:#43536b}.admissions__list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:28px 0 22px;padding:0;list-style:none}.admissions__list li{position:relative;background:#fff;border:1px solid #d4deed;border-top:3px solid #204483;padding:22px 20px 50px;min-width:0}.admissions__student{font-size:14px;color:#52617a;margin-bottom:14px}.admissions__student strong{color:#142e58;margin-left:6px}.admissions__list h3{font-size:clamp(20px,1.8vw,25px);line-height:1.4;letter-spacing:-.03em;color:#142e58}.admissions__major{font-size:17px;color:#364862;margin-top:4px}.admissions__badge{position:absolute;bottom:16px;left:20px;font-size:12px;font-weight:800;letter-spacing:.12em;color:#a03a22}.admissions__note{font-size:15px;color:#43536b;line-height:1.7}.admissions__update{font-size:15px;font-weight:700;color:#204483;margin-top:5px}.admissions__reopen{display:inline-flex;min-height:44px;gap:12px;align-items:center;margin-top:20px;font-size:14px;text-decoration:underline;text-underline-offset:4px}.admissions__reopen[hidden]{display:none}
-.admissions-dialog{color:#111c30;background:#f4f7fc;width:min(760px,calc(100% - 32px));max-width:none;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);margin:auto;padding:32px;border:1px solid #c3d2e8;box-shadow:0 24px 90px #0e214355;overflow:auto;overscroll-behavior:contain;font-family:var(--T,inherit);line-height:1.6}.admissions-dialog::backdrop{background:#0e2143b3;backdrop-filter:blur(3px)}.admissions-dialog__close{position:absolute;right:8px;top:8px;width:44px;height:44px;font-size:30px;line-height:1;color:#142e58}.admissions-dialog .admissions__eyebrow{padding-right:30px}.admissions-dialog .admissions__content h2{font-size:36px}.admissions-dialog .admissions__list{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0 18px}.admissions-dialog .admissions__list li{padding:16px 18px 38px}.admissions-dialog .admissions__student{margin-bottom:8px}.admissions-dialog .admissions__list h3{font-size:24px}.admissions-dialog .admissions__badge{bottom:10px;left:18px}.admissions-dialog__footer{margin-top:22px;border-top:1px solid #c9d5e5;padding-top:18px}.admissions-dialog__go{display:flex;justify-content:space-between;align-items:center;background:#204483;color:#fff;min-height:48px;padding:10px 16px;font-weight:700}.admissions-dialog__footer>div{display:flex;justify-content:space-between;gap:16px;margin-top:8px}.admissions-dialog__footer button{min-height:44px;font-size:14px}.admissions-dialog :focus-visible{outline:3px solid #a03a22;outline-offset:3px}
-@media(max-width:900px){.admissions__list{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:540px){.admissions-dialog{padding:24px 18px 14px;width:calc(100% - 20px);max-height:calc(100dvh - 20px)}.admissions-dialog .admissions__eyebrow{font-size:10px;letter-spacing:.08em}.admissions-dialog .admissions__content h2{font-size:29px}.admissions-dialog .admissions__content h2 br{display:block}.admissions-dialog .admissions__intro{font-size:14px;margin-top:10px}.admissions-dialog .admissions__list{gap:8px;margin:16px 0}.admissions-dialog .admissions__list li{padding:12px 10px 34px}.admissions-dialog .admissions__student{font-size:12px;margin-bottom:6px}.admissions-dialog .admissions__student strong{margin-left:2px}.admissions-dialog .admissions__list h3{font-size:19px;line-height:1.35}.admissions-dialog .admissions__major{font-size:14px}.admissions-dialog .admissions__badge{left:10px;font-size:11px}.admissions-dialog .admissions__note,.admissions-dialog .admissions__update{font-size:13px}.admissions-dialog__footer{margin-top:16px;padding-top:14px}.admissions-dialog__go{font-size:14px}.admissions__list li{padding:16px 14px 42px}.admissions__list h3{font-size:21px}.admissions__badge{left:14px}.admissions__student{font-size:13px}}@media(prefers-reduced-motion:reduce){.admissions,.admissions-dialog{scroll-behavior:auto}}
-
+/* 2027 admissions: 본문 구획과 팝업이 같은 글을 쓴다. 2026-12-30 카드 네 장 → 학교 이름이 큰 줄 네 개(명조·가는 선). */
+.admissions{background:#fff;color:#111c30;padding:50px var(--gut,24px) 54px}
+.admissions__inner{max-width:1320px;margin:auto}
+.admissions__eyebrow{font-size:13px;line-height:1.5;letter-spacing:.1em;font-weight:700;color:#4d5766}
+.admissions__content h2{font-family:var(--D,inherit);font-weight:700;font-size:clamp(33px,3.2vw,48px);line-height:1.22;letter-spacing:-.055em;color:#111c30;margin-top:8px}
+.admissions__content h2 em{font-style:normal;color:inherit}
+.admissions__intro{margin-top:14px;font-size:17px;line-height:1.65;color:#4d5766}
+.admissions__list{position:relative;list-style:none;margin:0;padding:0;border-top:2px solid #111c30}
+.admissions__list::before{content:"";position:absolute;left:0;top:-2px;width:34px;height:4px;background:#a03a22}
+.admissions__list li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:baseline;gap:0 14px;padding:12px 0 14px;border-bottom:1px solid #dcdee2}
+.admissions__list h3{order:1;font-family:var(--D,inherit);font-weight:700;font-size:clamp(24px,1.95vw,29px);line-height:1.36;letter-spacing:-.05em;color:#111c30;white-space:nowrap}
+.admissions__major{order:2;font-size:17px;line-height:1.5;color:#111c30;white-space:nowrap}
+.admissions__student{order:3;font-size:15.5px;line-height:1.5;color:#4d5766;white-space:nowrap}
+.admissions__student strong{color:#111c30;font-size:16.5px;margin-left:3px}
+.admissions__note{margin-top:20px;font-size:16px;line-height:1.7;text-wrap:balance;color:#4d5766}
+.admissions__update{font-size:16px;font-weight:700;line-height:1.7;color:#111c30}
+.admissions__reopen{display:inline-flex;min-height:44px;gap:10px;align-items:center;margin-top:8px;font-size:15px;color:#111c30;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.admissions__reopen[hidden]{display:none}
 .admissions__word{display:inline-block;white-space:nowrap}
+@media(min-width:1024px){
+.admissions__inner{position:relative}
+.admissions__inner>.admissions__content{display:grid;grid-template-columns:calc(50% + var(--gut,60px)) minmax(0,1fr);grid-template-rows:auto auto auto auto auto 1fr;padding-right:0}
+.admissions__inner>.admissions__content>*{grid-column:1;padding-right:36px}
+.admissions__inner>.admissions__content>.admissions__list{grid-area:1/2/7/3;padding-right:0}
+.admissions__inner h2 br{display:none}
+.admissions__inner>.admissions__content>.admissions__update{padding-bottom:42px}
+.admissions__inner>.admissions__reopen{position:absolute;left:0;bottom:-10px}
+}
+@media(min-width:1024px) and (max-width:1279px){.admissions__inner>.admissions__content{grid-template-columns:minmax(0,40fr) minmax(0,60fr)}.admissions__inner h2 br{display:inline}}
+@media(max-width:1023px){.admissions__list{margin-top:22px}.admissions h2 br{display:none}}
+@media(max-width:560px){
+.admissions{padding:32px 20px 20px}
+.admissions .admissions__eyebrow{display:none}
+.admissions__content h2{font-size:min(8vw,35px);margin-top:0}
+.admissions__intro{font-size:16px;margin-top:8px}
+.admissions__list{margin-top:14px}
+.admissions__list li{display:flex;flex-wrap:wrap;gap:0 8px;padding:7px 0 9px}
+.admissions__list h3{font-size:min(6.4vw,27px)}
+.admissions__major{order:4;flex:1 0 100%;font-size:16px;white-space:normal}
+.admissions__major[aria-hidden]{display:none}
+.admissions__student{margin-left:auto;text-align:right;font-size:min(3.85vw,15.5px)}
+.admissions__student strong{font-size:16px}
+.admissions__note{margin-top:11px;font-size:15.5px;text-wrap:balance}.admissions__update{font-size:15.5px}
+.admissions__reopen{margin-top:0}
+}
+
+/* 팝업: 남색 머리 + 흰 명단 */
+.admissions-dialog{--p:40px;color:#111c30;background:#fff;width:min(660px,calc(100% - 32px));max-width:none;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);margin:auto;padding:0;border:0;box-shadow:0 26px 80px rgba(8,18,40,.5);overflow:auto;overscroll-behavior:contain;font-family:var(--T,inherit);line-height:1.6}
+.admissions-dialog::backdrop{background:rgba(8,18,40,.72)}
+.admissions-dialog__close{position:absolute;z-index:1;right:10px;top:10px;width:48px;height:48px;font-size:30px;line-height:1;color:#fff}
+.admissions-dialog :is(.admissions__eyebrow,h2,.admissions__intro){margin:0;padding-inline:var(--p);background:#15305e;color:#fff}
+.admissions-dialog .admissions__eyebrow{padding-top:30px;color:#cdd6e4}
+.admissions-dialog h2{padding-top:7px;font-size:40px;outline:none}
+.admissions-dialog :is(.admissions__eyebrow,h2){position:relative;box-shadow:0 2px 0 #15305e}
+.admissions-dialog h2 br{display:none}
+.admissions-dialog .admissions__intro{position:relative;padding-top:8px;padding-bottom:27px;color:#e3e8f0}
+.admissions-dialog .admissions__list{margin:0 var(--p);border-top:0}
+.admissions-dialog .admissions__list::before{content:none}
+.admissions-dialog .admissions__list li{padding:15px 0 16px}
+.admissions-dialog .admissions__list h3{font-size:28px}
+.admissions-dialog :is(.admissions__note,.admissions__update){margin-inline:var(--p);font-size:15.5px}
+.admissions-dialog .admissions__note{margin-top:17px}
+.admissions-dialog__footer{margin-top:18px}
+.admissions-dialog__go{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0 var(--p) 24px;min-height:62px;padding:10px 26px;background:#15305e;color:#fff;font-size:18px;font-weight:700;letter-spacing:-.02em}
+.admissions-dialog__go:hover{background:#204483}
+.admissions-dialog__footer>div{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #dcdee2}
+.admissions-dialog__footer button{min-height:56px;font-size:15.5px;font-weight:700;color:#111c30}
+.admissions-dialog__footer button+button{border-left:1px solid #dcdee2}
+.admissions-dialog__footer [data-hide]{color:#4d5766}
+.admissions-dialog__footer button:hover{background:#f6f6f4}
+.admissions-dialog :is(a,button):focus-visible{outline:3px solid #a03a22;outline-offset:-3px}
+.admissions-dialog button.admissions-dialog__close:focus-visible,.admissions-dialog a.admissions-dialog__go:focus-visible{outline-color:#fff;outline-offset:-5px}
+@media(max-width:560px){
+.admissions-dialog{--p:20px;width:calc(100% - 24px);max-height:calc(100dvh - 24px)}
+.admissions-dialog__close{top:5px;right:5px}
+.admissions-dialog .admissions__eyebrow{padding-top:20px;font-size:12px;padding-right:58px}
+.admissions-dialog h2{padding-top:4px;font-size:min(8.1vw,34px)}
+.admissions-dialog h2 br{display:inline}
+.admissions-dialog .admissions__intro{padding-top:6px;padding-bottom:18px;font-size:15.5px}
+.admissions-dialog .admissions__list li{padding:9px 0 10px}
+.admissions-dialog .admissions__list h3{font-size:min(6.4vw,26px)}
+.admissions-dialog .admissions__note{margin-top:12px}
+.admissions-dialog :is(.admissions__note,.admissions__update){font-size:15px;line-height:1.6}
+.admissions-dialog__footer{margin-top:14px}
+.admissions-dialog__go{min-height:54px;margin-bottom:16px;padding:8px 18px;font-size:17px}
+.admissions-dialog__footer button{min-height:50px;font-size:15px}
+}
+@media(max-height:620px){.admissions-dialog .admissions__list li{padding:7px 0 8px}.admissions-dialog .admissions__intro{padding-bottom:14px}.admissions-dialog__go{min-height:50px}}
+/* 새 문안과 합격 소식을 읽는 동안에는 아래 작은 띠를 감춘다 */
 .admissions-reading .tgsm,.admissions-reading .tgm{visibility:hidden!important;pointer-events:none!important}
-@media(max-width:540px){.admissions__list h3.admissions__long-school,.admissions-dialog .admissions__list h3.admissions__long-school{font-size:16px;letter-spacing:-.04em}}
+@media(prefers-reduced-motion:reduce){.admissions,.admissions-dialog{scroll-behavior:auto}}

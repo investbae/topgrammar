@@ -1,6 +1,6 @@
 /* Service Worker - TopGrammar PWA */
-var CACHE_NAME = 'tg-v77-navigation-20261228-1';
-var HOME_BUILD = '20261228-navigation-1';
+var CACHE_NAME = 'tg-v78-finals-202612301200';
+var HOME_BUILD = '20261230-finals-1';
 
 self.addEventListener('message', function (event) {
   if (event.data && event.data.type === 'TG_GET_BUILD' && event.ports[0]) {
@@ -57,10 +57,10 @@ function refreshOldHomepages() {
 }
 
 var STATIC_ASSETS = [
-  "/css/public-navigation.css?v=20261228-1",
+  "/css/public-navigation.css?v=202612301200",
   "/js/public-navigation.js?v=20261228-1",
-  "/css/admissions-2027.css?v=20261228-1",
-  "/js/admissions-2027.js?v=20261228-1",
+  "/css/admissions-2027.css?v=202612301200",
+  "/js/admissions-2027.js?v=202612301200",
   "/",
   "/index.html",
   "/404.html",
@@ -146,8 +146,8 @@ var STATIC_ASSETS = [
   "/images/logo-icon.svg",
   "/images/\uae40\uc815\uc774 \uc6d0\uc7a5\ub2d8 \uc0ac\uc9c4.jpeg",
   "/manifest.json",
-  "/results-popup.js?v=20261228-admissions1",
-  "/suneung-popup.js?v=20261228-admissions1"
+  "/results-popup.js?v=202612301200",
+  "/suneung-popup.js?v=202612301200"
 ];
 /* 폰트(Pretendard CDN)는 precache에서 제외 — addAll은 원자적이라 CDN 일시 불통 시
    SW 설치 전체가 실패함. 폰트는 아래 fetch 핸들러의 런타임 cache-first로 처리한다. */

@@ -15,6 +15,10 @@
     '.tgpair.is-on .tgpair__dim{opacity:1}' +
     '.tgpair>.is-paired{position:relative;inset:auto;z-index:1;display:flex;align-items:stretch;justify-content:stretch;padding:0;min-width:0}' +
     '.tgpair .tgs__dim,.tgpair .tgp__dim{display:none}' +
+    '.tgpair>.tgs.is-paired:not(#_):not(#_){z-index:2}.tgpair>.tgs.is-paired:not(#_):not(#_) .tgs__card{box-shadow:none}' +
+    '.tgp:not(#_):not(#_):not(#_) :is(.tgp__medal,.tgp__kicker){display:none}.tgs:not(#_):not(#_):not(#_) .tgs__eyebrow,.tgp:not(#_):not(#_):not(#_) .tgp__eyebrow{font-size:20px;letter-spacing:-.03em}' +
+    '@media (min-width:641px){.tgp:not(#_):not(#_):not(#_) .tgp__title em{font-size:1.86em;line-height:1.08;letter-spacing:-.065em;margin-right:.02em}}' +
+    '@media (max-width:640px){.tgs:not(#_):not(#_):not(#_) .tgs__eyebrow,.tgp:not(#_):not(#_):not(#_) .tgp__eyebrow{font-size:min(4.4vw,18px)}}' +
     '.tgpair>.tgs.is-paired{width:600px}.tgpair>.tgp.is-paired{width:520px}.tgpair .tgs__card,.tgpair .tgp__card{width:100%;display:flex;flex-direction:column}' +
     '.tgpair .tgs__card>*,.tgpair .tgp__card>*{flex-shrink:0}.tgpair .tgs__body,.tgpair .tgp__body{flex-grow:1}' +
     /* 폭 1239px 이하 — 휴대폰에서도 두 카드를 함께(2026-11-30). PC 에서 나란히 연 뒤 창을 줄여도 같은 모양 */
@@ -179,9 +183,9 @@
   }
   function run() {
       if (document.querySelector('dialog[open]')) { run.w = 1; setTimeout(run, 500); return; }
-      if (run.w) { run.w = 0; setTimeout(run, 2000); return; }
-    // After the admissions announcement, keep earlier news available as compact bars.
-    if (window.__tgAdmissionsShown) { var news = Q.splice(0).filter(function (p) { return p.ok() && (!p.fresh || p.fresh()); }); if (news.length) openMinis(news); return; }
+      if (run.w) { run.w = 0; setTimeout(run, window.__tgAdmissionsShown ? 400 : 2000); return; }
+    // 합격 팝업을 닫으면 두 팝업을 이어서 띄운다(2026-11-30 지시 그대로). 본문의 합격 소식을 보러 간 사람에게만 작은 띠로 둔다.
+    if (window.__tgAdmissionsShown && location.hash === '#admissions-2027') { var news = Q.splice(0).filter(function (p) { return p.ok() && (!p.fresh || p.fresh()); }); if (news.length) openMinis(news); return; }
     Q.sort(function (a, b) { return a.order - b.order; });
     Q = Q.filter(function (p) { return p.ok() && (!p.fresh || p.fresh()); });
     if (!Q.length) return;
@@ -206,7 +210,8 @@
     close: close, closeAll: closeAll, next: next
   };
 })();
-/* 탑그래머 2학기 중간고사 결과 팝업 v3(형광 노랑 × 남색 · 월계관 메달 · PC 560px) — apply.py 가 수치·기간을 채워 results-popup.js 로 낸다(v2.4: 토론 3회 + Opus 판정 반영).
+/* 2026-12-30: 2학기 기말고사 결과로 바꿈(원장 글 «기말고사 결과 추가» · 중간고사는 본문에 간단히) — 아래는 중간고사 때의 설명이고 틀과 기간 규칙은 그대로 쓴다.
+   탑그래머 2학기 중간고사 결과 팝업 v3(형광 노랑 × 남색 · 월계관 메달 · PC 560px) — apply.py 가 수치·기간을 채워 results-popup.js 로 낸다(v2.4: 토론 3회 + Opus 판정 반영).
    기간: 2026-11-06 00:00 KST ~ 별도 지시까지(2026-11-30 박사님) · 한 방문(세션)에 한 번 · «7일간 보지 않기»=7일째 자정까지
    구글 검색에서 휴대폰으로 들어온 첫 화면은 본문을 가리지 않는 작은 띠(방해형 전면 광고 신호 회피)
    2026-11-20 박사님 «팝업창은 2개 모두 띄어주세요» → 수능 팝업과 함께 뜬다(2026-11-30부터 휴대폰에서도 함께 · 수능이 먼저). 잠금·키보드·초점은 공용 관리자(popup_mgr.js)가 맡는다. */
@@ -214,8 +219,8 @@
   'use strict';
   var START = new Date('2026-11-06T00:00:00+09:00').getTime();
   var UNTIL = Infinity;   // 자동 종료 없음 — 2026-11-30 박사님 «따로 이야기 하기 전까지 계속해서 뜨게». 끝낼 때만 날짜를 다시 넣는다
-  var KEY = 'tg_pop_2026_2mid';
-  var P100 = '20', OVER90 = '47', MOCK100 = '4', MOCKBY = '고1 2·고2 1·고3 1명';
+  var KEY = 'tg_pop_2026_2final';   // 중간고사 팝업을 닫아 둔 사람에게도 한 번 뜨게 새 열쇠
+  var P100 = '15', OVER90 = '45', GRADE1 = '4';
   var now = Date.now();
   if (now < START || now >= UNTIL) return;
   var HASH = /^#(proof|exam-results|suneung-results|final-results|student-stories|review-[a-z0-9]+|student-case-[a-z0-9]+)$/;
@@ -230,8 +235,8 @@
   var M = window.__tgPopMgr;
   if (!M) return;
 
-  var onHome = !!document.getElementById('exam-results');
-  var href = onHome ? '#exam-results' : 'index.html#exam-results';
+  var onHome = !!document.getElementById('final-results');
+  var href = onHome ? '#final-results' : 'index.html#final-results';
   var mq = function (q) { return !!(window.matchMedia && matchMedia(q).matches); };
   var reduce = mq('(prefers-reduced-motion: reduce)');
   var mobile = mq('(max-width: 640px)');
@@ -258,14 +263,14 @@
   }
 
   function goResults(e) {
-    if (!onHome) return;                         // 다른 쪽: 링크 그대로 index.html#exam-results 로 이동
+    if (!onHome) return;                         // 다른 쪽: 링크 그대로 index.html#final-results 로 이동
     e.preventDefault();
-    var sec = document.getElementById('exam-results');
+    var sec = document.getElementById('final-results');
     setTimeout(function () {
       sec.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
       if (!sec.hasAttribute('tabindex')) sec.setAttribute('tabindex', '-1');
       try { sec.focus({ preventScroll: true }); } catch (err) {}
-      if (history.replaceState) history.replaceState(null, '', '#exam-results');
+      if (history.replaceState) history.replaceState(null, '', '#final-results');
     }, reduce ? 0 : 140);
   }
 
@@ -275,9 +280,9 @@
     var bar = document.createElement('div');
     bar.className = 'tgm';
     bar.setAttribute('role', 'region');
-    bar.setAttribute('aria-label', '2026학년도 2학기 중간고사 결과 안내');
+    bar.setAttribute('aria-label', '2026학년도 2학기 기말고사 결과 안내');
     bar.innerHTML = '<span class="tgm__seal" aria-hidden="true">100</span>' +
-      '<span class="tgm__txt"><small>2학기 중간고사 결과</small><b>영어 100점 <em>' + P100 + '명</em></b></span>' +
+      '<span class="tgm__txt"><small>2026학년도 2학기 기말고사</small><b>영어 100점 <em>' + P100 + '명</em></b></span>' +
       '<a class="tgm__go" href="' + href + '">결과 보기</a>' +
       '<button type="button" class="tgm__x" aria-label="안내 닫기">×</button>';
     var sticky = document.querySelector('.tg-sticky');
@@ -307,17 +312,17 @@
           '<span class="tgp__frame" aria-hidden="true"></span>' +
           '<div class="tgp__medal" aria-hidden="true">' + medalSvg() + '</div>' +
           '<p class="tgp__kicker">Congratulations</p>' +
-          '<p class="tgp__eyebrow">2026학년도 2학기 중간고사 결과</p>' +
+          '<p class="tgp__eyebrow">2026학년도 2학기 기말고사 결과</p>' +
           '<h2 class="tgp__title" id="tgp-title">영어 100점 <br><em>' + P100 + '명</em>이 나왔습니다</h2>' +
         '</div>' +
         '<div class="tgp__stats">' +
-          '<div class="tgp__stat"><span>내신 영어 90점 이상</span><b>' + OVER90 + '<small>명</small></b><em>100점 ' + P100 + '명 포함</em></div>' +
-          '<div class="tgp__stat"><span>10월 모의고사 영어 100점</span><b>' + MOCK100 + '<small>명</small></b><em>' + MOCKBY + '</em></div>' +
+          '<div class="tgp__stat"><span>영어 90점 이상</span><b>' + OVER90 + '<small>명</small></b><em>100점 ' + P100 + '명 포함</em></div>' +
+          '<div class="tgp__stat"><span>영어 1등급</span><b>' + GRADE1 + '<small>명</small></b><em>이번 시험 기준</em></div>' +
         '</div>' +
         '<div class="tgp__body">' +
-          '<p class="tgp__lead" id="tgp-lead">학교별 명단과 원장이 꼽은 <br>레전드 TOP 5를 확인해 보세요.</p>' +
+          '<p class="tgp__lead" id="tgp-lead">중1부터 고2까지 13개 학교, <br>학생 49명의 성적을 실었습니다.</p>' +
           '<a class="tgp__cta" href="' + href + '" data-go><span>학교별 결과 보기</span> <i aria-hidden="true">→</i></a>' +
-          '<p class="tgp__fine">학생·학부모가 알려 온 성적을 본원이 자체 집계한 결과입니다.</p>' +
+          '<p class="tgp__fine">본원 수강생의 성적을 자체 집계한 결과입니다.</p>' +
         '</div>' +
         '<div class="tgp__foot">' +
           '<button type="button" data-week>7일간 보지 않기</button>' +
