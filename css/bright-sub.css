@@ -1,0 +1,559 @@
+/* 하위 쪽 전용. 종이 → 사람과 성적 → 공부 → 방문과 연락.
+   면, 제목 잉크, 굵은 선을 한 묶음으로 바꾼다. 링크는 파랑으로 통일. */
+@media screen {
+body {
+  --wash:var(--page-wash); --tone:var(--page-ink); --mark:var(--a-body);
+  --ink:var(--a-ink); --ink2:var(--a-body); --ln:#d2dce6; --ln2:var(--a-rule);
+  --ice:var(--a-paper); --ice2:#edf1f5;
+  --cob:var(--a-link); --cobd:var(--a-link); --nv:var(--a-blue); --ac:var(--a-rust);
+  --edge:#86a4c9;
+}
+body:is(.p-about,.p-careers,.p-schools) {
+  --mark:var(--a-clay)
+}
+body:is(.p-s3,.p-curriculum,.p-guide,.p-leveltest) {
+  --mark:var(--a-blue)
+}
+body:is(.p-campus,.p-gallery,.p-haengsin,.p-hwajeong,.p-payment,:has(.reg-form)) {
+  --mark:var(--a-teal); --ac:var(--a-teal)
+}
+body:has(.reg-form) {--page-wash:var(--a-sage);--page-ink:var(--a-teal)}
+body.tg27,body.tg27.win {
+  --c0:var(--wash); --cf:var(--ink); --cf2:var(--ink2); --ce:var(--tone);
+  --plate:var(--wash); --shn:var(--wash); --shb:var(--wash);
+  color:var(--ink);
+}
+body ::selection {background:#cbdfff;color:var(--ink)}
+body :focus-visible {outline:3px solid var(--a-link);outline-offset:3px}
+body :is(button,summary,a) {touch-action:manipulation}
+
+/* 공통 메뉴의 현재 칸이 없는 지점·등록 쪽과 레벨테스트만 보완한다. */
+html body:is(.p-haengsin,.p-hwajeong) .site-nav a[href="campus.html"]:not(:hover,:focus-visible),
+html body:has(.reg-form) .site-nav a[href="payment.html"]:not(:hover,:focus-visible) {
+  color:var(--tone);background:var(--wash);box-shadow:inset 0 -4px var(--tone);font-weight:800
+}
+html body.p-leveltest .site-nav .site-nav__link[href="leveltest.html"][aria-current]:not(:hover):not(:focus-visible) {
+  color:white;background:var(--a-blue);border-color:var(--a-blue);box-shadow:inset 0 -5px var(--a-neon)
+}
+body.tg27 :is(.hero,.v-cover,.tgl-hero) {background-color:var(--wash);color:var(--ink)}
+body.tg27 :is(.hero h1,.ls-hero h1,.v-cover h1,.tgl-hero h1,.v-cover .title) {color:var(--ink)}
+body.tg27 :is(.hero h1 em,.ls-hero h1 em,.v-cover .title,.hero .section-label,.ls-eyebrow,.res-badge) {color:var(--tone)}
+body.tg27 :is(.hero p,.ls-hero__lead,.v-cover p,.tgl-hero p) {color:var(--ink2)}
+body.tg27 :is(.hero,.ls-hero .ls-wrap)::after {filter:none;mix-blend-mode:normal}
+body .ls-chips {background:white;border-block:1px solid var(--a-rule);box-shadow:none}
+html body .tg27-jump ul {column-gap:0}
+html body .tg27-jump a {padding-inline:clamp(12px,1.4vw,22px)}
+body .ls-chip {min-height:44px;color:var(--a-link)}
+body.tg27 .ls-chip.is-active {color:var(--tone);background:var(--wash);box-shadow:inset 0 -3px var(--tone)}
+body.tg27 .ls-chip:is(:hover,:focus-visible) {background:var(--a-sky);color:var(--a-link);box-shadow:inset 0 -3px var(--a-blue)}
+body .ls-chips__row {column-gap:2px}
+body .ls-chip {padding-inline:14px}
+body .ls-chip:first-of-type:not(:first-child) {margin-left:12px}
+body :is(.ls-chip,.tg27-jump a):focus-visible {outline-offset:-3px}
+@media(max-width:1023px) {
+  body.tg27 {--hd:91px;--jump:46px}
+  body.tg27 :is(.tg27-jump,.ls-chips) {top:var(--hd)}
+}
+
+/* 큰 면과 본문. 기존 진한 구획의 흰 글자와 흰 선을 함께 교체한다. */
+body .g-b :is(.value-card__icon,.t-ic) svg {stroke:var(--tone)}
+body .g-b {background:var(--wash);color:var(--ink);--cf:var(--ink)}
+body .ls-sec.g-b {box-shadow:0 0 0 100vmax var(--wash)}
+body .g-b :is(p,li,dd,.t-sub,.tg-claim-note,.card__desc,.system-feature__desc,.material-card__desc,.flow-card__desc,.t-stepbox p),
+body :is(.cta-premium,.t-blue,.ls-cta,.tgl-final) p {color:var(--ink2)}
+body .g-b :is(.value-card,.system-feature,.material-card,.flow-card,.card,.t-stepbox) {border-top:1px solid var(--mark)}
+body .g-b :is(.badge,.x-row>span) {background:white;color:var(--tone)}
+body .g-b :is(.tg-classnote,.system-feature__num,.t-step,.tg-claim-note b),
+body.tg27 :is(.section-label,.section-header__label,.ls-sec__num,.ls-area h2,.tgl-eyebrow) {color:var(--tone)}
+body.tg27 .ls-sec__num::before {background:var(--mark)}
+body.tg27 :is(.ls-cta,.tgl-final,.section:has(.cta-premium),.section.cta-premium,.section.t-blue) {
+  border-top:4px solid var(--mark);color:var(--ink)
+}
+body :is(.ls-panel,.ls-academy,.g-b,.ls-guide-sn,.ls-sec) .ls-link,
+body .cta-premium p a,body :is(.tg-card-more,.tg-pg__more a,.t-s a,.t-xs a,.ls-note a,.tgl-note a,.tg-pn a,.tg-claim-note a) {color:var(--a-link)}
+body .tg-card-link:hover .tg-card-more,body .ls-link:hover {color:var(--a-link);text-decoration:underline;text-underline-offset:4px}
+body .tg-card-link:hover {background:#fff}
+body :is(.ls-link,.ls-card__cta a,.tgl-links a,.tgl-more a,.legal-toc a,.back-to-top,.pricing-card a[href^='tel:']),
+body :is(p,dd,.tgl-note li) a:not([class]),body :is(.t-key,.t-sub,.t-s,.t-xs,.ls-note,.tg-pg__more,.tg-claim-note,.faq-item__body) a:is(.t-key,.t-sub) {
+  display:inline-block;min-height:44px;padding-block:8px;padding-block:calc(22px - .5lh);vertical-align:middle
+}
+body :is(.ls-link,.ls-card__cta a,.tgl-links a,.tgl-more a,.legal-toc a,.back-to-top,.tg-pn a,.t-xs a,.t-s a) {text-underline-offset:4px}
+body .ls-checks label {min-height:44px;align-items:center}
+body .ls-checks input {accent-color:var(--a-blue)}
+body.tg27 :is(.hero .hero__btn,.g-b .btn,.g-b .ls-btn,.tgl-btn,.btn,.quick a,.s3-btn,.cta-btn-white,.call,.payform__go,.ls-btn) {
+  min-height:44px;border-radius:0;background:white;color:var(--a-link);border:1px solid var(--edge)
+}
+body.tg27 :is(.hero .hero__btn--primary,.t-blue .btn--lg:first-child,.g-b .btn--primary,.g-b .ls-btn--neon,.tgl-hero .tgl-btn--form,.tgl-final .tgl-btn--form,.btn--primary,.btn--accent,.btn.primary,.quick .fill,.cta-btn-white,.call,.payform__go,.s3-btn:not(.s3-btn--l)) {
+  background:var(--a-blue);color:#fff;border-color:var(--a-blue)
+}
+body.tg27 :is(.hero .hero__btn,.g-b .btn,.ls-btn,.tgl-btn,.btn,.quick a,.s3-btn,.cta-btn-white,.call,.payform__go):is(:hover,:focus-visible) {
+  background:var(--a-link);color:#fff;border-color:var(--a-link)
+}
+
+/* 사람과 성적. 원장 사진의 바깥에만 옅은 붉은 면을 둔다. */
+.p-about #director {background:#fff}
+.p-about #director .photo-frame {box-shadow:-12px 12px var(--wash)}
+.p-about :is(.photo-frame,.x-pic) img {filter:none;mix-blend-mode:normal}
+.p-about #director :is(.title-badge,p.t-key~p.t-key),.p-about .instructor-card .title-badge,
+.p-about :is(.timeline__year,.t-num,.stats-bar .grid>div:first-child .t-num,.tg-dir-lead__k,.tg-dir-lead__t) {color:var(--tone)}
+.p-about .t-mentor {background:var(--wash);color:var(--tone);border-top:4px solid var(--mark)}
+.p-about .t-mentor :is(div:nth-child(2),.t-s) {color:var(--ink2)}
+.p-about .t-mentor .x-row>span {color:var(--ink);background:#fff}
+.p-about .section:has(#special) {background:white;border-block:1px solid var(--ln2)}
+.p-about .section:has(#special) .tg-card-link {padding:20px;background:var(--wash)}
+.p-about .section:has(#special) .tg-card-link:hover {background:var(--a-sky)}
+.p-about .section:has(#special) .tg-card-link:hover svg {stroke:var(--a-link)}
+.p-about .t-av {background:var(--wash);color:var(--tone)}
+.p-careers #apply {background:var(--wash)}
+.p-careers #apply h2 {color:var(--tone)}
+.p-schools .ls-area__head {color:var(--tone)}
+.p-schools .ls-card {border-color:var(--a-clay)}
+.p-schools .ls-level {background:var(--wash);color:var(--tone)}
+.p-schools .ls-area .ls-level--hs {border-top:1px solid var(--mark)}
+.p-schools .ls-stats {background:var(--a-sky)}
+.p-schools .ls-stats dd {color:var(--a-link)}
+.p-schools .ls-practice {background:#fff5f1;border-left:1px solid var(--mark)}
+.p-schools .ls-practice h4 {color:var(--tone)}
+.p-schools .omr__k i,.p-schools .omr__c i.y {background:var(--a-blue);border-color:var(--a-blue)}
+.p-schools .omr__c i.r {background:var(--tone);border-color:var(--tone);border-radius:2px}
+.p-schools .omr__bar b.r {border-color:var(--mark);color:var(--tone)}
+.p-schools .ls-hl {background:none;color:var(--ink);font-weight:700;padding:0}
+
+/* 커리큘럼, 교재, 테스트, 공부 길잡이 */
+.p-curriculum .curriculum-stepper__step {background:var(--a-paper);border-top:1px solid var(--ln2)}
+.p-curriculum .curriculum-stepper__step:nth-of-type(2) {background:var(--wash)}
+.p-curriculum .curriculum-stepper__step:nth-of-type(3) {background:var(--a-blue);border-color:var(--a-blue)}
+.p-curriculum .curriculum-stepper__step:nth-of-type(3) .curriculum-stepper__num {color:white}
+.p-curriculum .pricing-card--featured {background:var(--wash);color:var(--ink);border-top:4px solid var(--mark)}
+.p-curriculum .pricing-card--featured :is(.pricing-card__price,.t-sub,.pricing-card__price span) {color:var(--tone)}
+.p-curriculum .pricing-card--featured .pricing-card__features li {border-color:var(--ln2)}
+.p-curriculum .pricing-card .btn.btn--full {background:var(--a-blue);border-color:var(--a-blue);color:white}
+.p-curriculum .pricing-card .btn.btn--full:hover {background:var(--a-link);color:white}
+.p-curriculum :is(.stage-card .badge,.tg-sch__period,.tg-sch__tag) {color:var(--tone);background:var(--wash)}
+.p-curriculum .flow-card__step-label {color:var(--tone)}
+.p-curriculum .tg-sch__card {border-color:var(--mark)}
+.p-curriculum :is(.stage-card__section-label,.tg-sch__lab,.system-feature__num) {color:var(--tone)}
+.p-curriculum .tg-sch__prog-time {color:var(--a-rust)}
+.p-leveltest .t-lv {border-color:#c5dbf5}
+.p-leveltest .t-lv:nth-child(2) {border-color:#82afe6}
+.p-leveltest .t-lv:nth-child(3) {border-color:var(--a-blue)}
+.p-leveltest .t-lv:nth-child(4) {border-color:var(--a-link)}
+.p-leveltest .t-stepbox .t-step {color:var(--a-blue)}
+.p-leveltest .t-stepbox h4 {color:var(--tone)}
+body.p-guide .ls-academy {background:var(--wash);border-top:1px solid var(--mark);color:var(--ink)}
+.p-guide .ls-steps li::before,.p-guide .ls-formats h3 {color:var(--tone)}
+.p-guide .ls-checks label:has(input:checked) {background:var(--wash)}
+body :is(.faq-item,.ls-faq__item,details) summary {min-height:44px;color:var(--a-link)}
+body :is(.faq-item,details) summary:hover {color:var(--a-blue)}
+
+/* 수능. 답안 칸과 두 범례는 홈과 같은 bright.css의 .sh 규칙을 따른다. */
+body.p-s3 {--ring:#8295ad;--shd:0 0 0 1px var(--ln2)}
+.p-s3 .s3-top {color:var(--ink)}
+.p-s3 .s3-top h1 em,.p-s3 .s3-top .ls-eyebrow {color:var(--tone)}
+.p-s3 :is(.s3-lead,.s3-meta) {color:var(--ink2)}
+.p-s3 .s3-sheet {border-top:4px solid var(--mark)}
+.p-s3 .df {background:var(--a-apricot);color:var(--ink)}
+.p-s3 .df>h3,.p-s3 .df-c h4 {color:var(--a-rust)}
+.p-s3 .df-c {border-top-color:var(--a-clay)}
+.p-s3 :is(.df-c>p,.d-y,.d-c,.d-s b) {color:var(--ink2)}
+.p-s3 .d-g i,.p-s3 .d-s i.f {background:var(--a-clay)}
+.p-s3 .d-s i {background:#fff}
+.p-s3 .d-p .o {background:#fff;border-color:var(--ring);color:var(--ink)}
+.p-s3 .o.is3,.p-s3 .d-p .o.is3 {color:white;border-color:var(--a-blue);background:var(--a-blue)}
+.p-s3 .fd-out {background:var(--wash);color:var(--ink)}
+.p-s3 .fd-out :is(h4,.fd-top li) {border-color:var(--ln2)}
+.p-s3 .fd-top a,.p-s3 .fd-top a::before {color:var(--a-link)}
+.p-s3 .fd-top span,.p-s3 .fd-b li {color:var(--ink2)}
+.p-s3 .fd-b i {background:linear-gradient(90deg,var(--a-clay) calc(var(--l)/var(--a)*100%),#fff 0)}
+.p-s3 .fd-b .is-l,.p-s3 .fd-b .is-l b {color:var(--a-rust)}
+.p-s3 .fd-ex {background:var(--a-clay)}
+.p-s3 :is(.fd-in,.fd-week) .fd-ex {color:var(--a-rust);background:white;box-shadow:inset 0 0 0 1px var(--a-clay)}
+.p-s3 :is(.fd-btn button,.fd-week__h button,.wo-b,.ty-i a,.s3-pp a) {color:var(--a-link);min-height:44px}
+.p-s3 :is(.fd-btn button,.fd-week__h button,.wo-b,.ty-i a,.s3-pp a):hover,.p-s3 .wo-b[aria-pressed=true] {background:var(--a-blue);color:white}
+.p-s3 .fd-btn button:disabled {color:var(--ink2);background:#edf1f5}
+.p-s3 .fd:not(.is-demo) .k[aria-pressed=true],
+.p-s3 .fd:not(.is-demo) .k[aria-pressed=true] small {background:var(--a-apricot)}
+.p-s3 .fd:not(.is-demo) .k[aria-pressed=true] small {box-shadow:0 0 0 2px var(--a-apricot)}
+.p-s3 .k[aria-pressed=true] b {position:relative;background:inherit;box-shadow:0 0 0 2px var(--a-apricot)}
+.p-s3 .is-demo .k[aria-pressed=true] b {box-shadow:0 0 0 2px #eef0f3}
+.p-s3 .ty-h h3,.p-s3 .sn-yr .is-now :is(dt,dd) {color:var(--tone)}
+.p-s3 .yr {background:#f1f6fd}
+.p-s3 .ty-l i.f,.p-s3 .g9 .is-s i,.p-s3 .g9-l i:first-child {background:var(--a-blue)}
+.p-s3 .g9-b i,.p-s3 .g9-l i {background:#b3c3d6}
+.p-s3 .sn-yr .is-now {background:var(--wash)}
+.p-s3 .af-t thead th,.p-s3 .wo thead th {background:var(--wash);color:var(--tone)}
+
+/* 캠퍼스와 상담. 위치와 비용은 청록, 연결은 파랑. */
+body :is(.campus-info-card,.ls-times,.ls-place,.p-payment .card) {border-top-color:var(--mark)}
+body :is(.campus-info-card .title-badge,.campus-info-card h3,.ls-times li,.ls-fees td:last-child,.ls-place dt,.tg-pg__h,.camp) {color:var(--tone)}
+body .ls-keyfacts dt {color:var(--tone);font-weight:700}
+body :is(.ls-fees,.tgl-tt) thead th {background:var(--wash);color:var(--tone)}
+body .ls-times {background:var(--wash)}
+body .ls-times li {padding-inline:12px}
+body .ls-note {border-left:1px solid var(--mark)}
+body .tab-btn {color:var(--a-link)}
+body .tab-btn.is-active {background:var(--a-blue);color:white}
+body .tg-pg__jump a {background:white;border:1px solid var(--edge)}
+body .tg-pg__jump a:hover {background:var(--a-blue)}
+body .lightbox {background:var(--a-paper)}
+body .lightbox :is(.lightbox__nav,.lightbox__close) {color:white;background:var(--a-blue);border-radius:0;min-height:44px}
+body .lightbox :is(.lightbox__counter,.tg-pg-lb__cap) {background:white;color:var(--ink)}
+.p-payment .x-sheet {border-top:4px solid var(--mark);background:white}
+.p-payment .payform {background:var(--a-paper)}
+.p-payment .camp {font-weight:700}
+@media(min-width:701px) {
+  .p-payment .cards {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .p-payment .cards .card {min-width:0}
+  .p-payment .cards .addr {overflow-wrap:anywhere}
+}
+
+body :is(.ls-cta,.cta-premium,.g-b) p a[href^="tel:"] {color:var(--a-link);display:inline-flex;align-items:center;min-height:44px}
+
+/* 공지, 안내, 법적 고지 */
+.p-resources .notice__tag--result {color:var(--a-link);background:var(--a-sky)}
+.p-resources .notice__row--link:hover .notice__new {color:#fff}
+.p-resources .notice__row--link:hover .notice__tag {color:var(--a-link);background:white}
+.p-start .tgl-hero {background:var(--a-paper)}
+.p-start .tgl-fact dd,.p-start .tgl-tt td:last-child {color:var(--a-link)}
+.p-start .tgl-tt thead th {background:var(--a-sky)}
+body .legal-toc__list a {color:var(--a-link);width:100%}
+body .legal-toc__list a:hover {background:var(--a-sky)}
+body .legal-doc {color:var(--ink2)}
+body .legal-doc h2 {border-top-color:var(--ln2)}
+body.p-404 .error-page {background:var(--a-paper)}
+body.p-404 .error-card__code {color:var(--a-link)}
+
+/* 수강 등록은 기존 별도 양식이다. 인라인 색은 글자 채움과 배경 면으로 정리한다. */
+body:has(.reg-form) {background:#fff;color:var(--ink);--header-height:64px}
+body:has(.reg-form) :is(.skip-link,.theme-toggle) {min-height:44px;background:white;color:var(--a-link);border-radius:0}
+html.dark body:has(.reg-form) :is(.site-header,.site-nav) {background:var(--a-sky)}
+html.dark body:has(.reg-form) {background:#292d32}
+html.dark body .reg-form {background:#20252b;border-color:#669c94;color:#f4f6f8}
+html.dark body .reg-form>p {-webkit-text-fill-color:#edf2f9}
+
+html.dark body .reg-form .tg-pn {background:#20252b;color:#edf2f9}
+html.dark body .reg-form .tg-pn a {color:#b3d5ff}
+html.dark body .reg-form :is(.tg-guard,.tg-pn__child) {background:#173f39;color:#edf7f4}
+html.dark body .reg-form .tg-pn__child>b,html.dark body .reg-form .tg-pn__child li::marker {color:#cdf1e8}
+body:has(.reg-form) .site-header {position:sticky;top:0;backdrop-filter:none;height:auto}
+body:has(.reg-form) .site-header__inner {max-width:1440px;padding:0 clamp(18px,4vw,60px);min-height:62px}
+body:has(.reg-form) .site-nav {overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap}
+body:has(.reg-form) .site-nav__link {font-weight:700;white-space:nowrap;flex:none;font-size:var(--action-s);padding-inline:12px}
+body:has(.reg-form) .site-header__logo {flex:none}
+body:has(.reg-form) .site-header__logo-title {-webkit-text-fill-color:var(--ink)}
+body:has(.reg-form) .site-header__hamburger {display:none}
+body:has(.reg-form) .hero {background:white;color:var(--ink);border-top:4px solid var(--a-teal);padding-block:var(--half)}
+body:has(.reg-form) :is(.hero,.site-footer)::before,body:has(.reg-form) :is(.hero,.site-footer)::after {background:none}
+body:has(.reg-form) .hero::after {content:none}
+body:has(.reg-form) .hero h1 {-webkit-text-fill-color:var(--tone);font-family:"TG Serif","Batang","바탕",serif;font-weight:700;letter-spacing:-.045em;line-height:1.28}
+body:has(.reg-form) .hero .container {padding-inline:20px}
+body:has(.reg-form) .hero p {text-wrap:balance;word-break:keep-all}
+body:has(.reg-form) .site-footer .tgf-hub li a {width:100%;padding:10px;min-height:52px;border:1px solid var(--ln2);border-radius:0}
+body:has(.reg-form) .site-footer .tgf-hub a small {color:var(--ink2)}
+body:has(.reg-form) .site-footer .tgf-hub a:focus-visible {outline-color:var(--a-link)}
+body:has(.reg-form) .site-footer .tgf-hub .tgf-ic {border-radius:0;background:transparent}
+body:has(.reg-form) .reg-form>div>a svg {color:white}
+body:has(.reg-form) .reg-form p {word-break:keep-all;overflow-wrap:anywhere}
+body:has(.reg-form) .hero p {color:var(--ink2);opacity:1}
+body .reg-form {margin:0 auto;background:white;border-radius:0;box-shadow:none;border:1px solid var(--ln2);max-width:640px;box-sizing:border-box}
+body .reg-form>div>a {position:relative;isolation:isolate;-webkit-text-fill-color:white;min-height:44px}
+body .reg-form>div>a::before {content:"";position:absolute;inset:0;background:var(--a-blue);z-index:-1}
+body .reg-form>div>a:hover::before {background:var(--a-link)}
+body .reg-form :is(.tg-guard,.tg-pn__child) {border-radius:0;background:var(--wash);border-color:#adcbc4;color:var(--tone)}
+body .reg-form .tg-pn {background:#fff;color:var(--ink2);border-radius:0}
+body .reg-form .tg-pn a {color:var(--a-link)}
+body .reg-form .reg-note {color:var(--ink2)}
+body:has(.reg-form) .site-footer__title::after {content:none}
+body:has(.reg-form) .site-footer__grid>div:first-child>div {-webkit-text-fill-color:var(--ink)}
+body:has(.reg-form) .site-footer :is(.site-footer__brand-desc,.tgf-note,.site-footer__info,.site-footer__bottom,.site-footer__link) {color:var(--ink2);opacity:1}
+@media(max-width:1180px) {
+  body:has(.reg-form) .theme-toggle {inset:0 14px auto auto;box-shadow:none;background:var(--a-sky);z-index:1100}
+  body:has(.reg-form) .site-header__inner {flex-wrap:wrap;height:auto;padding:0}
+  body:has(.reg-form) .site-header__logo {margin-left:18px}
+  body:has(.reg-form) .site-nav {position:static;transform:none;display:flex;flex-direction:row;width:100%;height:auto;padding:0;overflow-y:hidden;justify-content:flex-start}
+  body:has(.reg-form) .site-nav .site-nav__link {width:auto;margin:0}
+  body .reg-form {padding:24px 16px}
+}
+
+/* 공통 활자 단계. 도표의 표식과 404의 숫자는 기존 크기를 유지한다. */
+body {
+  --space:88px;
+  --half:calc(var(--space) / 2);
+  --cell:#e1e8ef;
+  --ln:var(--a-rule);
+  --ln2:var(--a-rule);
+  --action:17px;
+  --action-s:15.5px;
+}
+@media(max-width:700px) {body {--space:60px}}
+
+body :is(main,.p-payment .wrap) {font-size:var(--b);line-height:1.85}
+body.tg27 :is(.section,.ls-sec,.tgl-sec,.tgl-card,.ls-area,.legal-doc,.v-cover,.ls-hero,.hero,.ls-cta,.tgl-final,.payform,.s3-top,.error-card) p {
+  font-size:var(--b);line-height:1.85
+}
+body.tg27 :is(.hero .hero__desc,.v-cover .lead,.ls-hero .ls-hero__lead,.tgl-hero .tgl-lead,.s3-top .s3-lead,.ls-sec .ls-sec__lead,.section-header .section-header__desc,.cta-premium .cta-premium__desc) {
+  font-size:var(--b-lead);line-height:1.65
+}
+body.tg27 :is(.section,.ls-sec,.ls-area,.legal-doc,.tgl-sec,.x-sheet,.ls-hero,.s3-hero) :is(
+ .t-s,.t-sub,.card__desc,.material-card__desc,.system-feature__desc,.flow-card__desc,.stage-card__section-body,.tg-sch__prog-d,.stage-card__section-label,.tg-sch__lab,.tg-sch__val,.tg-sch__campname,.tg-sch__prog-t,.tg-sch__prog-item small,.pricing-card__features li,.tg-classnote,.ls-facts li,.ls-practice,.ls-steps p,.ls-checks label,.ty-p,.ty dd,.ty dt,.s3-meta,.lst li,.rp-l p,.df-c p,.fd-note,.fd-week p,.sn-pl p,.yr-q,.yr-t,.yr-y,.faq-item__body,.faq-answer,.t-kv span,.timeline__content p,.tg-teach3 li,.ls-notes li,.tgl-note li,td,th
+),body.tg27 :is(.t-numl,.addr,.ls-principles,.ls-link,.ls-note,.ls-keys,.ls-keyfacts dt,.ls-keyfacts dd,.legal-toc__list a,.notice__date,.error-card__hint,.ls-panel p,.ls-cta p) {
+  font-size:var(--b-s);line-height:1.7
+}
+body.tg27 :is(.section,.ls-sec,.ls-area,.legal-doc,.tgl-sec,.x-sheet,.ls-hero,.hero,.s3-hero,.ls-cta,.tgl-hero) :is(
+ .t-xs,.tg-claim-note,.tg-sch__tag,.tg-sch__note,.tg-sch__period,.ls-hero__meta,.ls-eyebrow,.section-label,.section-header__label,.badge,.title-badge,.ls-level,.ls-stats dt,.ls-stats__cap,.tg-dir-lead__k,.tgl-note,.tgl-eyebrow,.ls-fine,.ls-checks__after,.ty small,.d-c,.sh-k li,.sh .c b,.sh .c i
+),body :is(.tg-pn .tg-pn__list,.reg-form .tg-pn,.reg-form .tg-guard,.reg-note,.payform .note) :is(dt,dd,li,p),
+body.tg27 :is(.wrap,.section,.ls-wrap) :is(.tg-pn__law,.tg-pn__child li,.tg-guard,.ls-fine,.notice__tag,.notice__new,.res-badge) {
+  font-size:var(--b-n);line-height:1.7
+}
+body.tg27 :is(.x-sheet,.section,.ls-wrap) .tg-pn__h,body.tg27 .notice__row .notice__title {font-size:var(--b)}
+body.tg27 :is(.ls-btn,.tgl-btn,.s3-btn,.quick a,.btn,.hero__btn,.tab-btn,.payform__go,.call,.cta-btn-white,.wo-b) {font-size:var(--action)}
+body.tg27 :is(.ls-chip,.s3-pp a,.tg-pg__jump a,.ls-link,.fd-btn button,.fd-week__h button,.ty-i a,.tg-card-more) {font-size:var(--action-s)}
+body.tg27 .btn.btn--sm {font-size:var(--action-s)!important}
+
+/*  제목과 장, 절, 칸, 항목  */
+body.tg27 :is(.hero,.ls-hero,.tgl-hero,.v-cover) h1 {
+  font-size:var(--t-page);line-height:1.2;letter-spacing:-.04em
+}
+body:is(.p-haengsin,.p-hwajeong) .ls-hero .ls-wrap h1 {
+  font-size:var(--t-rev);line-height:1.32;letter-spacing:-.035em
+}
+body.p-s3 .s3-top h1 {font-size:clamp(44px,33.6px + 2.667vw,72px);line-height:1.2;letter-spacing:-.04em}
+body.tg27 :is(.section h2,.ls-sec h2,.tgl-h2,.campus-info-card h3,.ty-h h3,.tg-pg__h,.error-card h1,.curriculum-stepper__label),
+body:has(.reg-form) .hero h1 {
+  font-size:var(--t-sec);line-height:1.35;letter-spacing:-.03em
+}
+body.tg27 :is(.section .cta-premium h2,.section.t-blue h2,.ls-area__head h2,.tgl-final h2,.ls-cta h2,.s3-h h2,.v-cover .title),
+body.p-about #director h2 {
+  font-size:var(--t-chap);line-height:1.28;letter-spacing:-.035em
+}
+body.tg27 :is(.section h3,.card h4,.ls-card__name h3,.tg27-go p,.ls-panel h2,.ls-sec h3,.ls-times li,.ls-stats dd,.card .camp,.x-sheet>div:first-child,.tgl-card h3,.tgl-fact dd,.campus-gallery__title,.t-stepbox h4,.t-row h4,.system-feature__title,.sh-h b,.tg-sch__title) {
+  font-size:var(--t-sub);line-height:1.4;letter-spacing:-.025em
+}
+body.tg27 :is(.section .card__body h4,.legal-doc h2,.ls-steps li h3,.ls-faq__item h3,.ls-sec .sn-pl h3,.ls-sec h4,.pricing-card__name,.tg-teach3 li,.ls-keyfacts dd .tg27-nw,.ls-keyfacts a b,.faq-item summary,.section .card__body h4.card__title,.tg-sch__prog-time,.ls-sec summary b,.t-mentor div:first-child) {
+  font-size:var(--t-item);line-height:1.45;letter-spacing:-.02em
+}
+body.tg27 :is(.tg-pg__h small,.timeline__content strong,.ls-fees caption,.fd-top a b) {font-size:var(--b-lead);letter-spacing:normal}
+body.tg27 :is(.t-num,.timeline__year,.ls-sec__num,.system-feature__num,.t-stepbox .t-step,.pricing-card__price,.fd-s__n,.fd-s__g,.fd-d__n,.t-row .t-ic) {
+  font-size:var(--n-2);line-height:1.05;letter-spacing:-.035em
+}
+body.p-about .section .stats-bar .t-num,body.p-guide .ls-sec .ls-sec__num,body.p-s3 .s3-h .ls-sec__num {font-size:var(--n-1)}
+body.tg27 :is(.t-row span.t-ic,.ls-sec p.fd-d__n,.pricing-card .pricing-card__price) {font-size:var(--n-3);line-height:1.05}
+body.p-s3 :is(.fd-s__n,.fd-s__g) b {font-size:inherit}
+body.p-s3 :is(.fd-s__n,.fd-s__g) small,body.p-curriculum .pricing-card__price span {font-size:.42em;letter-spacing:normal}
+body.p-campus .t-phone a,body.p-payment .cards .tel {
+  font-size:var(--n-3)!important;line-height:1.05!important;letter-spacing:-.035em;min-height:44px
+}
+
+/* 구획 사이 여백과 선 */
+body.tg27 :is(.section,.ls-sec,.ls-area,.tgl-sec,.error-page):not(.section:has(.legal-doc)),
+body.p-s3 .ls-sec.g-w+.ls-sec.g-w {padding-block:var(--space)}
+body.tg27 :is(.section:has(>.container>.cta-premium),.section.cta-premium,.section.t-blue,.ls-cta) {padding-block:var(--space)!important}
+body.tg27 .ls-sec.g-w+.ls-sec.g-w>h2 {padding-top:0;border:0}
+body.tg27 :is(.ls-area.g-w+.ls-area.g-w,.ls-sec.g-w+.ls-sec.g-w) {border-top:1px solid var(--a-rule)}
+body.tg27 :is(.ls-photos+.ls-sec,.section+.section,.tgl-sec+.tgl-sec) {margin-top:0}
+body.tg27 :is(.legal-doc h2:not(:first-child),.ls-checks,.campus-gallery,.ls-formats,.fd-week,.tgl-note+section) {margin-top:var(--half)}
+body.tg27 :is(.ls-fees,.tgl-tt,.legal-doc,.tg-pn,.ls-sec,.section,.tgl-sec) :is(th,td,tr,.tg-sch__row,.tg-pn__list>div) {border-color:var(--cell);border-width:1px}
+body.tg27 :is(.ls-area__head,.tg-pg__h,.legal-doc h2,.section-header,.ls-card,.notice__row,.t-stepbox,.campus-info-card,.tg-sch__card,.timeline__item) {border-color:var(--a-rule);border-width:1px}
+body.tg27 :is(.t-mentor,.ls-cta,.ls-academy,.s3-sheet,.tg27-go,.tgl-final,.section.t-blue) {border-top-width:4px}
+
+/* 연혁과 수능 표에서 숫자가 칸 폭을 넘지 않게 한다. */
+body.p-about .timeline__item .timeline__year {font-size:var(--n-3);white-space:nowrap}
+body.p-about .timeline__item {grid-template-columns:calc(var(--n-3) * 2.55) minmax(0,1fr)}
+body.p-about .timeline__content span,
+body.p-about #director .slide-up p:not(.t-key,.tg-claim-note),
+body.p-campus .section ul.t-s li,body.p-guide .ls-formats li,
+body.tg27 .ls-schools a span,body.tg27 .legal-doc li,
+body.p-s3 .ty-i a b {font-size:var(--b-s);line-height:1.7}
+body.p-about .section .card__body:has(.x-split)>p,
+body.p-s3 .ls-sec .g9 .is-s b,body.p-s3 .ls-sec .sn-yr dd,
+body.tg27 .ls-sec .ls-schools a b {font-size:var(--t-item);line-height:1.45}
+body.p-s3 .ls-sec .d-g b,body.p-s3 .ls-sec .sn-yr .is-now dd {font-size:var(--t-sub);line-height:1.4}
+body.p-s3 .ls-sec .af-f:nth-child(2) .af-t td:nth-child(3) {font-size:var(--b-lead)}
+body.p-s3 .ls-sec :is(.d-y,.fd-ex,.fd-d__n small,.fd-live small,.yr-y,.yr-y~span b.o),
+body.tg27 :is(.tgl-fact dt,.tg-sch__val small,.ls-made b,.tg27-sch dt,.tg-pn__child>b) {font-size:var(--b-n)}
+body.p-schools .tg27-sch dd a {font-size:var(--action-s)}
+body.p-curriculum .curriculum-stepper__arrow {font-size:var(--t-item)}
+body.p-s3 .ls-sec .wo thead th {border-top:1px solid var(--a-rule)}
+@media(max-width:700px) {
+  body.p-s3 .ls-sec .sn-yr .is-now dd {font-size:var(--t-item)}
+  body.p-s3 .ls-sec .sn-yr dd {font-size:var(--b)}
+  body.p-about .section .stats-bar .t-num {font-size:var(--n-2)}
+}
+
+/* 진입 목적별 머리 */
+body.p-payment .v-cover .title {color:var(--ink)}
+body.p-payment .cards .tel {color:var(--a-teal)}
+body.p-payment .cards .tel:is(:focus-visible,:hover) {color:var(--a-link)}
+body.p-payment .cards {margin-block:var(--space)}
+body.p-payment .payform {padding-block:var(--space)}
+
+/* 등록 제목의 인라인 1.875rem을 공통 절 제목 크기에 맞춘다. */
+body:has(.reg-form) .hero h1 {font-size:var(--t-sec)!important}
+body:has(.reg-form) main>.section {display:flow-root}
+body:has(.reg-form) .hero {min-height:0!important;padding-block:var(--half) 0!important}
+body:has(.reg-form) main>.section {padding-block:var(--half) var(--space)}
+body:has(.reg-form) .reg-form {margin-block:0}
+body:has(.reg-form) .reg-form>p {text-wrap:wrap}
+body:has(.reg-form) .reg-form :is(.tg-guard,.tg-pn__law) {font-size:var(--b-n);line-height:1.7}
+body:has(.reg-form) .reg-form :is(.tg-pn__h,.tg-pn__child,.reg-note) {font-size:var(--b-n);line-height:1.7}
+body.p-careers .hero {--c0:white;background-color:white;border-top:4px solid var(--a-clay)}
+body.p-careers .hero h1 em {color:var(--a-rust)}
+body.p-gallery .hero {--c0:var(--a-paper);background-color:var(--a-paper)}
+body.p-gallery .hero .section-label {color:var(--ink2)}
+body.p-gallery .tg-pg__h,body.p-gallery .tg-pg__h small {color:var(--a-teal)}
+@media(min-width:1024px) {
+  body.p-gallery.win .hero::before {background:none}
+  body.p-gallery.win .hero::after {width:60vw}
+  body.p-gallery .hero .hero__content {max-width:calc(40vw - var(--m) - 32px)}
+  body.p-gallery .hero .hero__desc {max-width:100%}
+}
+
+/* 한 줄만 짚는다. 청록 면과 긴 고지문에는 별색을 쓰지 않는다. */
+body.p-curriculum .hero h1 {
+  background:linear-gradient(var(--a-neon),var(--a-neon)) left 0 top calc(.5lh + .16em) / 2.46em .3em no-repeat;
+  padding-left:.05em;margin-left:-.05em
+}
+body.p-s3 .s3-top h1 em {
+  text-decoration:underline solid var(--a-neon) .3em;
+  text-decoration-skip-ink:none;text-underline-offset:-.22em;
+  padding-inline:.05em;margin-inline:-.05em
+}
+body.p-leveltest .grid .t-row:first-child>div>strong,
+body:is(.p-haengsin,.p-hwajeong) .ls-keyfacts>div:nth-child(2) dd,
+body.p-start .tgl-fact:nth-child(2) b {
+  width:fit-content;color:var(--ink);
+  background:linear-gradient(var(--a-neon-soft),var(--a-neon-soft)) 0 88% / 100% max(5px,.34em) no-repeat;
+  padding-inline:.05em;margin-inline:-.05em;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone
+}
+.p-schools .ls-facts li::before {width:6px;height:6px;background:var(--a-neon-red)}
+.p-resources .notice__new {color:var(--a-rust)}
+.p-s3 .sn-yr .is-now {border-top:4px solid var(--a-blue)}
+}
+
+/* 줄바꿈 다듬기 */
+@media screen {
+  body main :is(h3,h4) {text-wrap:balance!important}
+  body .reg-form .tg-pn :is(p,dt,dd,li,b,span) {word-break:keep-all;overflow-wrap:anywhere}
+  body:has(.reg-form) .site-footer :is(.site-footer__title,.site-footer__info span,.site-footer__info bdi) {font-size:var(--b-n)}
+  body:has(.reg-form) .site-footer .tgf-hub small {font-size:13.5px}
+  body .reg-form .tg-pn .tg-pn__h span {font-size:var(--b-n)}
+}
+@media screen and (min-width:701px) and (max-width:1023px) {
+  body main .ls-hero .ls-wrap>h1 {max-width:min(58%,760px)!important}
+}
+/* 수강 등록 쪽은 다른 글꼴 묶음을 부르지 않으므로 제목 글꼴만 여기서 알려 준다(같은 파일) */
+@font-face{font-family:"TG Serif";src:url(/fonts/tgs7b.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+AC00-D7A3}
+@font-face{font-family:"TG Serif";src:url(/fonts/tgs7a.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+20-7E,U+A9,U+AB,U+B0,U+B7,U+BB,U+D7,U+2013-2014,U+2018-2019,U+201C-201D,U+2026,U+2039-203B,U+2160-2161,U+2190-2193,U+2197,U+2212,U+2264-2265,U+2460-2463,U+2500,U+25CB,U+25CF,U+2661,U+3008-3009,U+300C-300D,U+AC00-AC01,U+AC04,U+AC08,U+AC10-AC12,U+AC14-AC16,U+AC19,U+AC1C-AC1D,U+AC24,U+AC31,U+AC70-AC71,U+AC74,U+AC77-AC78,U+AC80,U+AC83,U+AC8C,U+ACA0,U+ACA8-ACA9,U+ACAC,U+ACB0,U+ACB9,U+ACBC-ACBD,U+ACC4,U+ACE0-ACE1,U+ACE7-ACE8,U+ACF3,U+ACF5,U+ACFC,U+AD00,U+AD04,U+AD11,U+AD50,U+AD6C-AD6D,U+AD70,U+AD81,U+AD8C,U+ADC0,U+ADDC,U+ADE0,U+ADF8-ADF9,U+ADFC,U+AE00,U+AE08-AE09,U+AE0D,U+AE30,U+AE34,U+AE38,U+AE40-AE41,U+AE4C,U+AE4E,U+AE54,U+AE5C-AE5D,U+AE65,U+AE68,U+AEBC,U+AED0,U+AED8,U+AF34,U+AF3C-AF3D,U+AF49,U+AFB8,U+AFBC,U+AFC8-AFC9,U+AFD4,U+B00C,U+B010,U+B044,U+B048,U+B04A,U+B04C,U+B054,U+B05D,U+B098-B099,U+B09C,U+B0A0,U+B0A8-B0A9,U+B0AC,U+B0AE,U+B0B1,U+B0B4,U+B0B8,U+B0BC,U+B0C5,U+B0C8,U+B108,U+B110,U+B113,U+B118,U+B123-B124,U+B137,U+B140,U+B144,U+B150,U+B154-B155,U+B178,U+B17C,U+B180,U+B192-B193,U+B1A8,U+B204,U+B208,U+B20C,U+B214-B215,U+B220,U+B258,U+B274,U+B290,U+B294,U+B298,U+B2A5-B2A6,U+B2C8-B2C9,U+B2CC,U+B2D0,U+B2D8-B2D9,U+B2DD,U+B2E4,U+B2E8,U+B2EB-B2EC,U+B2F4-B2F5,U+B2F9,U+B2FF-B300,U+B354-B355,U+B358,U+B35C,U+B36E,U+B370,U+B3C4-B3C5,U+B3C8,U+B3CC,U+B3D5,U+B3D9,U+B410,U+B418,U+B41C,U+B420,U+B429,U+B450,U+B454,U+B458,U+B461,U+B4A4,U+B4DC-B4DD,U+B4E0,U+B4E3-B4E4,U+B4EC-B4ED,U+B4EF,U+B4F1,U+B514,U+B529,U+B530-B531,U+B54C,U+B5A0-B5A1,U+B5A4,U+B5A8,U+B5BB,U+B610-B611,U+B6F4,U+B728,U+B72C,U+B73B,U+B744,U+B760,U+B77C-B77D,U+B780,U+B78C,U+B790-B791,U+B798-B799,U+B79C,U+B7A8,U+B7AB,U+B7B5,U+B7C9,U+B7EC,U+B7F0,U+B7FC,U+B7FF-B800,U+B807-B808,U+B824-B825,U+B828,U+B82C,U+B835,U+B838-B839,U+B840,U+B85C-B85D,U+B860,U+B864,U+B86F,U+B8B0,U+B8CC,U+B8E8,U+B8EC,U+B8F9,U+B904,U+B918,U+B958,U+B960,U+B974,U+B978,U+B97C,U+B984-B985,U+B9AC-B9AD,U+B9B0,U+B9B4,U+B9BC-B9BD,U+B9BF,U+B9C1,U+B9C8-B9C9,U+B9CC,U+B9CE,U+B9D0,U+B9DB,U+B9DD-B9DE,U+B9E1,U+B9E4,U+B9E8,U+B9F5,U+BA38-BA39,U+BA3C,U+BA54,U+BA58,U+BA70,U+BA74,U+BA85,U+BA87,U+BAA8-BAA9,U+BAB0,U+BABB,U+BB34,U+BB36,U+BB38,U+BB3B-BB3C,U+BB54,U+BBA4,U+BBC0,U+BBF8,U+BBFC,U+BBFF-BC00,U+BC0F,U+BC11,U+BC14-BC16,U+BC18,U+BC1B-BC1D,U+BC24,U+BC29,U+BC30-BC31,U+BC84,U+BC88,U+BC94-BC95,U+BCA0,U+BCA8,U+BCBD,U+BCC0,U+BCC4,U+BCD1,U+BCF4-BCF6,U+BCF8,U+BCFC,U+BD05,U+BD07,U+BD10,U+BD24,U+BD48,U+BD80-BD81,U+BD84,U+BD88,U+BD99,U+BDF0,U+BE0C,U+BE14,U+BE44,U+BE48,U+BE4C,U+BE59,U+BE5B,U+BE60,U+BE68,U+BE7C,U+BE80,U+BED0,U+BF08,U+BF51,U+BFD0,U+C05C,U+C0AC-C0AD,U+C0B0,U+C0B4,U+C0BD,U+C0C1,U+C0C8-C0C9,U+C0DD,U+C11C-C11D,U+C120,U+C124,U+C12F,U+C131,U+C138,U+C13C,U+C149,U+C154,U+C158,U+C168,U+C18C-C18D,U+C190,U+C194,U+C1A1,U+C1C4,U+C218-C219,U+C21C,U+C220,U+C228,U+C22B,U+C26C,U+C270,U+C27D,U+C2A4,U+C2AC,U+C2B5,U+C2B7,U+C2B9,U+C2DC-C2DD,U+C2E0,U+C2E3-C2E4,U+C2EB-C2ED,U+C2F6,U+C30D,U+C313,U+C324,U+C368,U+C4F0,U+C4F4,U+C4F8,U+C500-C501,U+C528-C529,U+C544-C545,U+C548,U+C54A,U+C54C,U+C554,U+C557-C559,U+C55E,U+C560-C561,U+C575,U+C57C-C57D,U+C591,U+C5B4-C5B5,U+C5B8,U+C5BB-C5BC,U+C5C4-C5C8,U+C5D0,U+C5D4,U+C5EC-C5ED,U+C5F0,U+C5F4,U+C5FD,U+C600-C601,U+C606,U+C608,U+C61B,U+C624,U+C628,U+C62C,U+C62E,U+C633,U+C640,U+C644,U+C654,U+C65C,U+C678,U+C694,U+C6A9,U+C6B0,U+C6B4,U+C6B8,U+C6C0-C6C1,U+C6C3,U+C6CC,U+C6D0,U+C6D4,U+C6E0,U+C6F9,U+C704,U+C720-C721,U+C724,U+C728,U+C73C,U+C740,U+C744,U+C74C,U+C751,U+C758,U+C774-C775,U+C778,U+C77C-C77D,U+C784-C785,U+C787-C789,U+C790-C791,U+C798,U+C7A0-C7A1,U+C7A5,U+C7AC,U+C7B0,U+C7C1,U+C800-C801,U+C804,U+C808,U+C810-C811,U+C815,U+C81C,U+C838,U+C84C,U+C870-C871,U+C874,U+C878,U+C885,U+C88B-C88C,U+C8FC,U+C900,U+C904,U+C90D,U+C911,U+C918,U+C954,U+C989,U+C99D,U+C9C0-C9C1,U+C9C4,U+C9C8,U+C9D0-C9D1,U+C9DC-C9DD,U+C9E7,U+C9F8,U+CABC-CABD,U+CBE4,U+CC0D,U+CC10,U+CC28-CC29,U+CC2C,U+CC30,U+CC38,U+CC3D-CC3E,U+CC44-CC45,U+CC98-CC99,U+CC9C,U+CCA0,U+CCAB,U+CCAD,U+CCB4,U+CCD0,U+CCE4,U+CD08,U+CD1D,U+CD5C,U+CD94-CD95,U+CD98,U+CD9C,U+CDA4-CDA5,U+CDA9,U+CDB0,U+CDC4,U+CDE8,U+CE20-CE21,U+CE35,U+CE58-CE59,U+CE5C,U+CE60,U+CE68-CE69,U+CE6D,U+CE74,U+CE78,U+CEA0,U+CEE4,U+CEE8,U+CF00,U+CF1C,U+CF30,U+CF54-CF55,U+CF58,U+CF8C,U+CFE0,U+D058,U+D06C,U+D070,U+D074,U+D07C,U+D0A4,U+D0A8,U+D0AC,U+D0B5,U+D0C0-D0C1,U+D0C4,U+D0C8,U+D0D1,U+D0D5,U+D0DC-D0DD,U+D0ED,U+D130,U+D14C,U+D150,U+D15C,U+D1A0-D1A1,U+D1A8,U+D1B5,U+D1F4,U+D22C,U+D2B8-D2B9,U+D2BC,U+D2C0,U+D2F0-D2F1,U+D2F4,U+D300,U+D305,U+D30C,U+D30E,U+D310,U+D31D,U+D37C,U+D398,U+D3B8,U+D3BC,U+D3C9,U+D3D0,U+D3EC-D3ED,U+D3F0,U+D3FC,U+D45C,U+D478,U+D480,U+D488-D489,U+D504,U+D508,U+D50C,U+D53C,U+D544,U+D551,U+D558-D559,U+D55C,U+D560,U+D568-D569,U+D56D,U+D574-D575,U+D588-D589,U+D5A5,U+D5C8,U+D5D8,U+D600-D601,U+D604,U+D614-D615,U+D61C,U+D638-D639,U+D63C,U+D648,U+D64D,U+D654-D655,U+D658,U+D65C,U+D669,U+D68C-D68D,U+D6A8,U+D6C4,U+D6C8,U+D718,U+D734,U+D750-D751,U+D754,U+D76C,U+D788,U+D78C,U+D790,U+D798-D799}
+
+/* 뒤에 온 넓은 규칙에 져서 작아진 이름과 값을 활자 단계표의 제자리로 돌린다 */
+body.tg27 .section .campus-info-card h3 {font-size:var(--t-sec);line-height:1.35;letter-spacing:-.03em}
+body.p-s3 .ls-sec .ty .ty-h h3 {font-size:var(--t-sec);line-height:1.35;letter-spacing:-.03em}
+body.tg27.p-s3 .ls-sec .sn-pl article h3 {font-size:var(--t-sub);line-height:1.4;letter-spacing:-.025em}
+body.p-s3 .ls-sec .wo tbody th {font-size:var(--t-item);line-height:1.4}
+body.tg27 .ls-hero .ls-wrap .ls-keyfacts dd {font-size:var(--t-item);line-height:1.45;letter-spacing:-.02em}
+body.p-curriculum .section .tg-sch__card>.tg-sch__rows .tg-sch__val {font-size:var(--t-item);line-height:1.45;letter-spacing:-.02em}
+body.tg27.p-about .section .t-mentor>div:first-child {font-size:var(--t-sub);line-height:1.4;letter-spacing:-.025em}
+/* 수강료: 가장 많이 찾는 칸의 단추만 채우고, 나머지 셋은 테두리로 둔다 */
+.p-curriculum .pricing-card:not(.pricing-card--featured) .btn.btn--full {background:#fff;color:var(--a-link);border:1px solid var(--a-blue)}
+.p-curriculum .pricing-card:not(.pricing-card--featured) .btn.btn--full:is(:hover,:focus-visible) {background:var(--a-sky);color:var(--a-link)}
+@media screen and (min-width:1024px) {body.p-curriculum .pricing-card a[href^='tel:'] {min-height:28px;padding-block:1px}}
+/* 문장 속 링크는 글줄 안에 두어 줄 간격을 벌리지 않게 하고, 위아래 안여백으로 누르는 자리만 넓힌다 */
+body :is(.tg-pn dd,.tgl-note,.ls-campus-note p,.faq-item__body,.ls-note,p.t-s,p.t-xs:not(.pricing-card *),p.text-center) a:is(:not([class]),.t-key,.t-sub):not(.cta-premium .t-s *) {
+  display:inline;min-height:0;padding-block:7px
+}
+/* 수강 등록: 온라인 신청만 채우고 두 캠퍼스 전화는 테두리로 둔다 */
+body .reg-form>div>a[href^='tel:'] {-webkit-text-fill-color:var(--a-link)}
+body .reg-form>div>a[href^='tel:']::before {background:#fff;border:1px solid var(--a-blue)}
+body .reg-form>div>a[href^='tel:']:is(:hover,:focus-visible)::before {background:var(--a-sky)}
+body:has(.reg-form) .reg-form>div>a[href^='tel:'] svg {color:var(--a-link)}
+html.dark body .reg-form>div>a[href^='tel:'] {-webkit-text-fill-color:#b3d5ff}
+html.dark body .reg-form>div>a[href^='tel:']::before {background:#20252b;border-color:#6fa3e6}
+html.dark body:has(.reg-form) .reg-form>div>a[href^='tel:'] svg {color:#b3d5ff}
+/* 토론 3회차 ③ 상담 신청 머리: 제목을 다른 쪽과 같은 크기로 올리고, PC 에서는 설명을 오른쪽 단에 둔다 */
+body.tg27.p-payment .v-cover .title {font-size:var(--t-page);line-height:1.2;letter-spacing:-.04em;color:var(--a-teal)}
+body.p-payment .v-cover .lead {max-width:none;text-wrap:balance}
+@media screen and (min-width:1024px) {
+  body.p-payment .v-cover {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(32px,3.2vw,48px);align-items:center}
+  body.p-payment .v-cover .lead {margin-block:0}
+}
+/* 올렸을 때 글자가 묻히던 링크와, 키보드로 옮겨 갔을 때 묻히던 테두리 */
+body :is(.g-b,.ls-academy,.ls-panel) .ls-link:hover {color:var(--a-link)}
+body .tg27-jump a:focus-visible {outline-color:#fff}
+body:has(.reg-form) .site-footer a:focus-visible {outline-color:var(--a-link)}
+/* 수강 등록의 어두운 화면: 가운데만 어둡고 위아래가 밝게 남지 않게 머리와 바닥글도 맞춘다 */
+html.dark body:has(.reg-form) :is(.site-header,.site-nav) {background:#1d2733;border-color:#3b4957}
+html.dark body:has(.reg-form) .site-header :is(.site-header__logo-title,.site-header__logo-sub,.site-nav__link:not(.is-active,.active,[aria-current],.site-nav__link--cta,[href*='payment'])) {color:#edf2f9;-webkit-text-fill-color:#edf2f9;border-color:#3b4957}
+html.dark body:has(.reg-form) .hero {background:#292d32}
+html.dark body:has(.reg-form) .hero h1 {-webkit-text-fill-color:#a5e5d6}
+html.dark body:has(.reg-form) .hero p {color:#dbe3ec}
+html.dark body:has(.reg-form) .site-footer {background:#1f242a;color:#dbe3ec}
+html.dark body:has(.reg-form) .site-footer :is(.site-footer__title,.site-footer__grid>div:first-child>div,.site-footer__brand-desc,.tgf-note,.site-footer__info,.site-footer__info *,.site-footer__bottom,.site-footer__bottom *,.site-footer__link) {color:#dbe3ec;-webkit-text-fill-color:#dbe3ec}
+html.dark body:has(.reg-form) .site-footer .tgf-hub li a {background:#292f36;border-color:#50606f;color:#b3d5ff;-webkit-text-fill-color:#b3d5ff}
+html.dark body:has(.reg-form) .site-footer .tgf-hub li a * {color:inherit;-webkit-text-fill-color:inherit}
+html.dark body:has(.reg-form) .site-footer a:focus-visible {outline-color:#b3d5ff}
+/* 큰 글자의 줄이 뜻 가운데서 끊기던 곳: 학교별 내신의 태블릿 제목, 빠른 안내의 맺음 제목, 두 캠퍼스의 질문 */
+@media screen and (min-width:701px) and (max-width:1023px) {
+  html body.p-schools main .ls-hero .ls-wrap>h1 {max-width:none!important}
+  body.p-schools .ls-hero .ls-hero__lead {max-width:min(100%,640px)}
+}
+body.p-start .tgl-final h2 {max-width:none!important}
+@media screen and (min-width:1024px) and (max-width:1399px) {html body.tg27:is(.p-haengsin,.p-hwajeong) .ls-hero .ls-wrap>h1 {font-size:3.1vw!important}}
+@media screen and (min-width:410px) and (max-width:700px) {html body.tg27 .ls-keyfacts dd {font-size:19px!important}}
+@media screen and (min-width:701px) and (max-width:1023px) {body main .ls-faq__item h3 {text-wrap:pretty!important}}
+/* 수강 등록은 낱말 가운데서도 줄이 바뀌고 있었다 */
+body:has(.reg-form) :is(.site-footer,.reg-form) {word-break:keep-all;overflow-wrap:anywhere}
+html body:has(.reg-form) .scroll-top {background:var(--a-blue);color:#fff;border-radius:0}
+/* 테두리 있는 작은 단추(학교 이름·평가원 자료)는 문장 속 링크가 아니다: 글을 가운데에 둔다 */
+body.tg27 :is(.tg27-sch dd,.s3-pp) a:not([class]) {display:inline-flex;align-items:center;justify-content:center;padding-block:0}
+/* 신청 칸: 휴대폰에서 글이 흰 판의 가장자리와 윗선에 붙지 않게 하고, 제목과 설명 사이를 뗀다 */
+@media screen and (max-width:700px) {body.p-payment .payform .x-sheet {margin-inline:-12px;padding:20px 12px 24px}}
+body.p-payment .x-sheet>div:first-child,body.p-leveltest.tg27 #test-start .card>h3 {margin-bottom:8px}
+body.p-campus .x-stack+p {margin-top:12px}
+/* 레벨테스트 신청: 채운 단추는 온라인 신청 하나, 두 캠퍼스 전화는 같은 세기 */
+body.tg27 #test-start .x-row .btn--primary[href^='tel:'] {background:#fff;color:var(--a-link);border-color:var(--edge)}
+body.tg27 #test-start .x-row .btn--primary[href^='tel:']:hover {background:var(--a-sky);color:var(--a-link)}
+/* 제목 줄이 가운뎃점으로 시작하거나 «+)»만 떨어지지 않게 */
+body main .legal-doc h2 {text-wrap:pretty!important}
+body.p-about .resume-item .c8-pt {display:inline-block;white-space:nowrap}
+/* 빠른 안내 마지막 칸: 태블릿에서 단추가 바닥 선에 붙지 않게 위와 같은 여백을 둔다 */
+@media screen and (min-width:701px) and (max-width:1023px) {body.tg27 main .tgl-final.g-b.g-b.g-b {padding-bottom:48px}}
+/* 열 번의 수능: 글 자리는 그대로 두고 칠한 칸만 좌우로 넓힌다 */
+body.p-s3 .ls-sec .sn-yr .is-now {margin-inline:-6px;padding-inline:6px}
+@media screen and (min-width:1024px) {body.p-s3 .ls-sec .sn-yr .is-now {margin-inline:-10px;padding-inline:10px}}
+/* 표: 줄은 얇은 선으로만 나누고, 색이 있는 머리 칸은 첫 칸 글을 안으로 들인다 */
+body.tg27 main .ls-fees tr>:first-child {padding-inline-start:12px}
+@media screen and (max-width:700px) {body.tg27 main .ls-fees tr>:first-child {padding-inline-start:8px}}
+@media screen and (min-width:701px) {body.p-s3 main .ls-sec :is(.wo,.af-t) tr>:first-child {padding-inline-start:12px}}
+/* 마지막 상담 칸: 오른쪽 그림이 없으므로 글과 단추 너비를 풀어 세 단추를 한 줄에 둔다 */
+@media screen and (min-width:1024px) {body.tg27 main .ls-cta.ls-cta.ls-cta.ls-cta :is(.ls-cta__btns,p) {max-width:none!important}}
+/* 수강 등록 바닥글: 고객센터 칸을 다른 쪽과 같은 두 칸 배치로 */
+@media screen {body:has(.reg-form) .site-footer .tgf-hub {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+@media screen and (max-width:760px) {body:has(.reg-form) .site-footer .tgf-hub {grid-template-columns:1fr}}
+@media screen and (min-width:1024px) {body:has(.reg-form) .site-footer .site-footer__grid {grid-template-columns:1.25fr .7fr .7fr 2.2fr;gap:36px}}
+/* 쪽 안 차례 줄: 휴대폰에서 다음 칸이 끝에 걸쳐 보이게 간격을 좁힌다 */
+@media screen and (max-width:700px) {body .ls-chips .ls-chips__row {column-gap:2px}body .ls-chips .ls-chip {padding-inline:9px}body .ls-chips .ls-chip:first-of-type:not(:first-child) {margin-left:4px}}
+/* 14세 미만 안내: 살구색 면에 맞춘 갈색 대신 청록 */
+html:not(.dark) body .reg-form .tg-pn__child>b,html:not(.dark) body .reg-form .tg-pn__child li::marker {color:var(--a-teal)}
+/* 되풀이된 것: 번갈아 놓이는 둘째 막대 */
+body.p-s3 .p100 li:nth-child(even)::before {background:#86aee0}
+/* 고르지 않은 캠퍼스 탭도 누르는 것으로 보이게 */
+body .tabs .tab-btn:not(.is-active) {background:#fff;box-shadow:inset 0 0 0 1px var(--edge)}
+body .tabs .tab-btn:not(.is-active):hover {background:var(--a-sky)}
+/* 수강료: 금액과 단위 사이를 떼고 휴대폰에서 단위가 너무 작아지지 않게 */
+body.p-curriculum .pricing-card .pricing-card__price span {margin-top:6px;font-size:max(.42em,var(--b-n));line-height:1.4}
+/* 수강 등록 메뉴: 오른쪽에 더 있음을 흐린 끝으로 알리고, 지원하는 브라우저에서는 지금 자리에서 시작한다 */
+@media screen and (max-width:1023px) {body:has(.reg-form) .site-nav {padding-right:34px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),#0000);mask-image:linear-gradient(90deg,#000 calc(100% - 34px),#0000)}body:has(.reg-form) .site-nav a[href="payment.html"] {scroll-initial-target:nearest;scroll-margin-inline:60px}}
+@media screen and (max-width:1439px) {body.p-s3 .ls-chips .ls-chips__row {column-gap:2px}body.p-s3 .ls-chips .ls-chip {padding-inline:10px}}
+/* 1등급 비율 도표: 좁은 노트북 폭에서 «6월 모의평가»와 «9월 모의평가» 이름표가 한 낱말처럼 붙지 않게 묶음 안을 넓힌다 */
+@media screen and (min-width:1024px) and (max-width:1199px) {body.p-s3 .g9 .g9-p {column-gap:2%}}
+/* 줄이 «|», «→», 가운뎃점으로 시작하던 자리: 줄을 고르게 나눈다 */
+body.p-about :is(.t-key,.t-s),body .reg-form .tg-pn__law,body.p-guide main li {text-wrap:balance}
+
+body.p-about #teachers p.t-s.t-sub {margin-block:6px 8px}
+/* 숫자로 보는 탑그래머: 태블릿에서 두 줄이 될 때 아랫줄 첫 칸을 윗줄과 맞추고 줄 사이에 가는 선을 둔다 */
+@media screen and (min-width:701px) and (max-width:1023px) {body.p-about .section .stats-bar .grid:has(>:nth-child(4))>:nth-child(3) {border-left:0;padding-left:0}body.p-about .section .stats-bar .grid:has(>:nth-child(4))>:nth-child(n+3) {border-top:1px solid var(--a-rule)}}
+/* 수강 등록 바닥글: 769~1023 에서는 네 칸이 너무 좁다 — 768 이하와 같은 두 칸 배치에 고객센터를 한 줄로 */
+@media screen and (min-width:769px) and (max-width:1023px) {body:has(.reg-form) .site-footer .site-footer__grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}body:has(.reg-form) .site-footer .site-footer__grid>:is(:first-child,:last-child) {grid-column:1/-1}}
+@media screen and (max-width:700px) {body:has(.reg-form) .site-footer .tgf-note {text-wrap:balance}}
+body:has(.reg-form) .site-header::after {content:none}

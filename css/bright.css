@@ -1,0 +1,839 @@
+/* A · 활판 인쇄. 공통 변수와 원본 지면의 줄바꿈은 그대로 둔다. */
+:root {
+  --a-ink:#152132;
+  --a-body:#38495d;
+  --a-blue:#2365bc;
+  --a-link:#184f99;
+  --a-sky:#e2efff;
+  --a-clay:#c92832;
+  --a-rust:#a62226;
+  --a-apricot:#ffece4;
+  --a-paper:#fcfbf8;
+  --a-sage:#d8f4ec;
+  --a-teal:#00665a;
+  --a-neon:#60f5cd;
+  --a-neon-soft:#9cfbdd;
+  --a-neon-red:#ff4c38;
+  --a-rule:#bac9d8;
+  /* 활자 단계(토론 2회차에서 정함 · 390 → 1440) */
+  --t-page:clamp(38px,28.34px + 2.476vw,64px);
+  --t-chap:clamp(31px,23.20px + 2.000vw,52px);
+  --t-rev:clamp(27px,20.69px + 1.619vw,44px);
+  --t-sec:clamp(27px,22.91px + 1.048vw,38px);
+  --t-sub:clamp(23px,21.14px + 0.476vw,28px);
+  --t-item:clamp(20px,18.89px + 0.286vw,23px);
+  --n-1:clamp(76px,59.66px + 4.190vw,120px);
+  --n-2:clamp(44px,36.57px + 1.905vw,64px);
+  --n-3:clamp(30px,26.29px + 0.952vw,40px);
+  --b-lead:clamp(18px,17.26px + 0.190vw,20px);
+  --b:clamp(17px,16.63px + 0.095vw,18px);
+  --b-s:clamp(15.5px,15.31px + 0.048vw,16px);
+  --b-n:14.5px;
+}
+@media screen {
+html body .institute-ribbon {background:#fff;color:var(--a-body);border-color:#d1dfef}
+.institute-ribbon .v-fx {min-height:44px;border-radius:0}
+.v-fx i,.v-fx i::after {border-radius:2px}
+.v-fx i {background:#657487}
+.v-fx[aria-pressed=true] i {background:var(--a-blue)}
+html body .site-header,html.v-top body .site-header {
+  background:var(--a-sky);color:var(--a-ink);box-shadow:0 1px #acc5e2;
+}
+html body .site-header :is(.site-header__logo,.site-header__logo-title,.site-header__logo-sub) {color:var(--a-ink)}
+html body .site-header__logo-mark {padding:0;background:none;border-radius:0}
+html body .site-nav {background:var(--a-sky);color:var(--a-ink);scrollbar-color:#8daacb var(--a-sky);border-color:#bfd1e9}
+html body .site-nav>.site-nav__link,html body .site-nav>.sn-m {border-color:#c0d4eb}
+html body .site-nav .site-nav__link {color:var(--a-ink);border-radius:0}
+html body .site-nav__link::after {background:var(--a-blue)}
+html body .site-nav .site-nav__link:is([aria-current],.site-nav__link--active) {
+  background:#fff;color:var(--a-link);box-shadow:inset 0 -4px var(--a-clay)
+}
+html body .site-nav .site-nav__link[href="leveltest.html"] {background:var(--a-blue);border-color:var(--a-blue);color:white}
+html body .site-nav .site-nav__link:is(:hover,:focus-visible),html body .site-nav .sn-m.is-on .sn-m__b {background:var(--a-link);color:white}
+html body .site-nav .site-nav__link:hover::after {background:white}
+html body .site-header__hamburger span {background:var(--a-blue)}
+.site-header .site-header__logo,.site-header .sn-m__p a {min-height:44px}
+.site-header .sn-m__p a {display:flex;align-items:center}
+html body .site-nav .sn-m__p a:focus-visible {outline-color:var(--a-link)}
+
+/* 표지 */
+.tg-home .tg-hero {background:#fff;color:var(--a-ink);margin-top:-107px}
+.tg-hero .v-pg {background:var(--a-sky)}
+@media(min-width:1024px) {
+  .tg-hero>.v-pg {top:107px}
+  .tg-hero .v-pg img {max-height:none}
+}
+@media(min-width:1601px) {
+  .tg-hero>.v-pg {left:clamp(calc(100% - 1060px),50%,calc(100% - 890px))}
+}
+.tg-hero .v-pg picture {mask-image:none;width:100%}
+.tg-hero .v-h .tg27-l {color:var(--a-ink)}
+.tg-hero .v-h h1 {color:var(--a-blue)}
+.tg-hero .v-h h1 em {color:var(--a-ink)}
+.tg-hero .tg-hero__eyebrow {color:var(--a-rust)}
+.tg-hero .tg-hero__eyebrow .dot {width:6px;height:6px;background:var(--a-neon-red)}
+.tg-hero .tg-hero__slogan {color:var(--a-body)}
+.tg-hero .tg-hero__slogan em {color:var(--a-link)}
+.tg-hero .tg-hero__cta .story-shortcut,.tg-sticky .tg-sticky__btn--story {background:var(--a-blue);color:white}
+.tg-hero .tg-hero__cta .story-shortcut:hover {background:var(--a-link)}
+.tg-hero .tg-hero__cta .tg-btn,.tg-sticky.is-top .tg-sticky__btn--find {border-color:#829fc4;color:var(--a-link)}
+.tg-hero .tg-hero__cta .tg-btn:hover {background:var(--a-sky);border-color:var(--a-blue)}
+.tg-hero .v-flags {background:var(--a-apricot);color:var(--a-ink);box-shadow:inset 0 1px #efbeba}
+.v-flags--2 .tgr-flag+.tgr-flag {border-left:2px solid white;background:var(--a-sky)}
+.v-flags--2 .tgr-flag--fin::before {background:var(--a-clay)}
+.v-flags--2 .tgr-flag:hover {background:#ffdfd6}
+.v-flags .tgr-flag>b,.v-flags .tgr-flag>span[aria-hidden] {color:var(--a-rust)}
+.v-flags .tgr-flag>span:not([aria-hidden]),.v-flags .tgr-flag__more {color:var(--a-ink)}
+.v-flags .tgr-flag em {color:var(--a-rust)}
+.v-say .v-say__h,.v-say b {color:var(--a-ink)}
+.v-say .v-say__p {color:var(--a-body)}
+.v-say u {--stroke:max(.34em,5px);border:0;background:none;padding-bottom:0}
+@media(max-width:1023px) {
+  .tg-home .tg-hero {margin-top:-138px}
+  html body .site-header__inner {padding-top:0}
+  .tg-hero>.tg-hero__inner {padding-top:138px;padding-bottom:9px}
+  .tg-hero .tg-hero__eyebrow {margin-bottom:3px}
+}
+@media(min-width:701px) and (max-width:1023px) {
+  .tg-hero .v-pg {background:var(--a-sky)}
+  .tg-hero .v-pg picture {width:82.2%;margin:auto}
+  .tg-hero>.tg-hero__inner {padding-top:152px}
+}
+
+/* 공지. 뒤의 활자가 앞의 글과 겹쳐 보이지 않게 잉크를 흐린다. */
+.admissions-dialog::backdrop,
+html body :is(.tgpair__dim,.tgs__dim,.tgp__dim):not(#_):not(#_):not(#_) {
+  background:rgb(242 246 250 / 78%);backdrop-filter:blur(4px)
+}
+html body .admissions-dialog,
+html body :is(.tgs,.tgp):not(#_):not(#_):not(#_) :is(.tgs__card,.tgp__card) {
+  background:#fff;color:var(--a-ink);border-radius:0;
+  box-shadow:0 0 0 1px #324c6c40,0 18px 52px #1835562e
+}
+body .admissions-dialog :is(.admissions__eyebrow,h2,.admissions__intro) {
+  background:var(--a-apricot);color:var(--a-ink);box-shadow:none
+}
+body .admissions-dialog .admissions__eyebrow {border-top:5px solid var(--a-clay);color:var(--a-rust)}
+body .admissions-dialog .admissions-dialog__close {color:var(--a-ink)}
+body .admissions-dialog button.admissions-dialog__close:focus-visible {outline-color:var(--a-rust)}
+body .admissions-dialog .admissions__list h3 {color:var(--a-link)}
+body .admissions-dialog .admissions__update {color:var(--a-rust)}
+body .admissions-dialog__go {background:var(--a-blue)}
+body .admissions-dialog__go:hover {background:var(--a-link)}
+body .admissions-dialog__footer>div {background:var(--a-paper)}
+/* 원본 팝업 스크립트가 쓰는 ID 세 개와 같은 우선순위 */
+html body :is(.tgs,.tgp):not(#_):not(#_):not(#_) {
+  --wash:var(--a-sky);--tone:var(--a-link);--ink:var(--a-ink);
+  --neon:var(--a-clay);--silver:var(--a-body)
+}
+html body .tgp:not(#_):not(#_):not(#_) {--wash:var(--a-apricot);--tone:var(--a-rust)}
+html body :is(.tgs,.tgp):not(#_):not(#_):not(#_) :is(.tgs__hero,.tgp__hero) {
+  background:var(--wash);color:var(--a-ink);box-shadow:inset 0 5px var(--tone)
+}
+html body :is(.tgs,.tgp):not(#_):not(#_):not(#_) :is(.tgs__x,.tgp__x,.tgs__title,.tgp__title,.tgs__who b) {color:var(--a-ink)}
+html body :is(.tgs,.tgp):not(#_):not(#_):not(#_) :is(.tgs__x,.tgp__x) {
+  width:46px;height:46px;-webkit-text-fill-color:currentColor;
+  font-size:var(--t-sub);line-height:1;display:grid;place-items:center;padding:0;
+}
+html body :is(.tgs,.tgp):not(#_):not(#_):not(#_) :is(.tgs__x,.tgp__x)::before,
+html body :is(.tgs,.tgp):not(#_):not(#_):not(#_) :is(.tgs__x,.tgp__x)::after {content:none}
+html body :is(.tgs,.tgp):not(#_):not(#_):not(#_) :is(.tgs__eyebrow,.tgp__eyebrow,.tgs__kicker,.tgs__title em,.tgp__title em,.tgs__who small,.tgs__who .tgs__mk) {color:var(--tone)}
+html body .tgs:not(#_):not(#_):not(#_) .tgs__medal text {color:var(--a-link);fill:currentColor}
+html body .tgs:not(#_):not(#_):not(#_) .tgs__p--1 .tgs__medal text {color:var(--a-rust);fill:currentColor}
+html body .tgs:not(#_):not(#_):not(#_) .tgs__ring {stroke:var(--a-clay)}
+html body .tgs:not(#_):not(#_):not(#_) .tgs__band {background:white;color:var(--a-body);border-color:var(--a-rule)}
+html body .tgs:not(#_):not(#_):not(#_) .tgs__band :is(b,small) {color:var(--a-link)}
+html body .tgp:not(#_):not(#_):not(#_) .tgp__stats {padding-top:16px}
+html body .tgp:not(#_):not(#_):not(#_) .tgp__stats .tgp__stat {background:var(--a-paper);border-top:1px solid var(--a-rule)}
+html body .tgp:not(#_):not(#_):not(#_) .tgp__stats .tgp__stat b {color:var(--a-rust)}
+html body :is(.tgs,.tgp):not(#_):not(#_):not(#_) :is(.tgs__cta,.tgp__cta) {background:var(--a-blue);color:white}
+html body :is(.tgs,.tgp):not(#_):not(#_):not(#_) :is(.tgs__cta,.tgp__cta):hover {background:var(--a-link)}
+
+/* 모바일은 위 스위치의 터치 높이를 확보한 만큼 제목 행간과 여백을 조정 */
+@media(max-width:700px) {
+  .tg-home .tg-hero>.tg-hero__inner {padding-top:143px;padding-bottom:0}
+  .tg-hero .v-h h1 {font-size:min(12.65vw,58px);line-height:1.06}
+  .tg-hero .v-h h1 em {margin-top:6px}
+  .tg-hero .tg-hero__cta {margin-top:6px}
+}
+@media(min-width:1024px) and (max-width:1299px) {
+  .tg-hero .tg-hero__eyebrow {position:relative;top:8px}
+}
+
+/* 학교별 안내 */
+.p-schools .ls-hero {--cf:var(--a-ink);--cf2:var(--a-body);--ce:var(--a-rust)}
+.p-schools .ls-hero .ls-wrap::before {background:var(--a-paper);box-shadow:inset 0 -1px var(--a-rule)}
+.p-schools .ls-hero h1 em {color:var(--a-blue)}
+@media(max-width:1099px) {
+  .p-schools .ls-hero .ls-wrap::before {background:var(--a-apricot);grid-row:1/3}
+  .p-schools .ls-hero h1 {padding-bottom:24px}
+}
+.p-schools .tg27-go {background:var(--a-sky);border-color:var(--a-rule)}
+.p-schools .tg27-go .tg27-sch a {min-height:44px;color:var(--a-link);border-color:#87a9d4}
+.p-schools .tg27-go .tg27-sch a:is(:hover,:focus-visible) {background:var(--a-blue);color:#fff}
+.p-schools .ls-legend {padding-bottom:24px}
+.p-schools .ls-legend b {color:var(--a-rust)}
+.p-schools .ls-chips {background:var(--a-paper);border-top:1px solid var(--a-rule)}
+.p-schools .ls-chip {min-height:44px}
+.p-schools .ls-chip.is-active {color:var(--a-link);box-shadow:inset 0 -3px var(--a-clay)}
+#hwajeong-dong {--cob:var(--a-blue);--ice:var(--a-sky);--ice2:var(--a-sky)}
+#hwajeong-dong .ls-stats dd {color:var(--a-link)}
+#hwajeong-dong .ls-card__cta a {display:inline-block;min-height:44px;padding-block:8px;padding-block:calc(22px - .5lh)}
+#hwajeong-dong .ls-level {background:var(--a-apricot);color:var(--a-rust)}
+@media(min-width:1100px) {
+  .p-schools .ls-hero .ls-wrap::before {background:linear-gradient(90deg,var(--a-apricot) 50%,white 50%)}
+  .p-schools .ls-hero .ls-wrap {grid-template-columns:var(--m) minmax(0,1fr) minmax(0,1fr) var(--m)}
+  .p-schools .ls-hero .ls-eyebrow {padding-top:54px}
+  .p-schools .ls-hero h1 {grid-row:2/6;max-width:none;font-size:clamp(46px,4.3vw,65px);padding-block:16px 54px}
+  .p-schools .ls-hero .ls-hero__lead {grid-column:3;grid-row:1/3;max-width:none;margin:0;padding:54px 0 0 36px;border-left:1px solid var(--a-rule)}
+  .p-schools .ls-hero .ls-hero__lead+.ls-hero__lead {grid-row:3/6;padding-block:12px 54px}
+  .p-schools .ls-legend {grid-column:2/4}
+  .p-schools .ls-legend b {display:block;margin-bottom:4px}
+  .p-schools .tg27-go {display:grid;grid-template-columns:24% 1fr;align-items:start;padding-block:30px}
+  .p-schools .tg27-go>p {font:700 clamp(22px,2vw,30px)/44px var(--D);letter-spacing:-.04em}
+  .p-schools .tg27-sch a {padding-inline:clamp(10px,1.4vw,24px)}
+}
+
+html body .tgs:not(#_):not(#_):not(#_) .tgs__band p {color:var(--a-body)}
+html body .tgs:not(#_):not(#_):not(#_) .tgs__band p strong {color:var(--a-ink)}
+html body .tgp:not(#_):not(#_):not(#_) .tgp__stat small {color:inherit}
+html body .tgs:not(#_):not(#_):not(#_) .tgs__p--1 .tgs__who::before {background:none;border-top:1px solid #a7c5e5}
+html body :is(.tgs,.tgp):not(#_):not(#_):not(#_) :is(.tgs__foot,.tgp__foot) button {min-height:44px}
+
+/* 성적 기록. 사진은 원본 배경을 그대로 쓴다. */
+#miracle-numbers {
+  background:var(--a-paper);color:var(--a-ink);border-top:3px solid var(--a-clay)
+}
+#miracle-numbers :is(.tg-mira__eyebrow,.tg-mira__h b,.tg-mira__whyh b) {color:var(--a-rust)}
+#miracle-numbers :is(.tg-mira__sub,.tg-mira__ft,.tg-mira__decl-sub,.tg-mira__qual,.tg-claim-note,.tgm-tl__note,.tgm-tl__ord,.c8-h__b) {color:var(--a-body)}
+#miracle-numbers :is(.tg-mira__sub,.tg-mira__ft,.tg-claim-note) b {color:var(--a-ink)}
+#miracle-numbers .c8-hist {background:var(--a-sky);border-block:1px solid var(--a-rule)}
+#miracle-numbers .c8-hist li {border-color:var(--a-rule)}
+#miracle-numbers .c8-hist .is-new {background:var(--a-apricot);box-shadow:inset 0 1px var(--a-clay)}
+#miracle-numbers .c8-h__n b {color:var(--a-blue)}
+#miracle-numbers .is-new .c8-h__n b {color:var(--a-rust)}
+#miracle-numbers :is(.tg-mira__decl,.tg-mira__facts li) {border-color:var(--a-rule)}
+#miracle-numbers .tg-mira__decl b {color:var(--a-rust)}
+#miracle-numbers .tg-mira__btn {background:var(--a-blue);color:#fff;min-height:44px}
+#miracle-numbers .tg-mira__btn:hover {background:var(--a-link)}
+@media(min-width:701px) {
+  #miracle-numbers .c8-hist li:first-child {padding-inline-start:clamp(18px,2.6vw,38px)}
+}
+@media(max-width:700px) {
+  #miracle-numbers .c8-hist li {box-shadow:inset 0 -1px var(--a-rule)}
+  #miracle-numbers .c8-hist li>* {margin-inline:12px}
+}
+
+/* 원장. 사진 자체에 필터를 씌우지 않고 여백에 살구색을 받친다. */
+html body.tg-home #teachers {border-color:var(--a-clay);background:#fff}
+#teachers::before {background:var(--a-paper)}
+#teachers .tg-director__ph {background:#fff;box-shadow:-20px -20px var(--a-apricot)}
+#teachers :is(.c8-no,.c8-no span,.tg-tcard__role,.tg-director__lead-k) {color:var(--a-rust)}
+#teachers :is(.tg-director__b,.c8-team) {background:transparent}
+#teachers .tg-director__b::before {background:var(--a-clay)}
+#teachers .tg-chip {background:#fff;border-color:var(--a-rule);color:var(--a-body)}
+#teachers .tg-director__sub~p+p:not(.tg-claim-note) {color:var(--a-rust)}
+#teachers .c8-trust {border-color:var(--a-blue)}
+#teachers .tg-trust__v,#teachers .tg-trust__grid a:hover {color:var(--a-link)}
+#teachers .tg-btn,.tg-final .tg-btn--primary {background:var(--a-blue);color:#fff;border-color:var(--a-blue)}
+#teachers .tg-btn:hover,.tg-final .tg-btn--primary:hover {background:var(--a-link)}
+/* 상담과 바닥글 */
+.tg-home .tg-final {background:var(--a-paper);color:var(--a-ink);border-top:3px solid var(--a-blue)}
+.tg-final h2+p {text-wrap:balance;color:var(--a-body)}
+.tg-final .tg-btn--ghost {background:#fff;color:var(--a-link);border-color:#829fc4}
+.tg-final .tg-btn--ghost:hover {background:var(--a-link);color:#fff}
+.tg-final__in>.tg-final__phones {border-color:#9ab6d7}
+.tg-final__phones a {display:inline-flex;min-height:44px;align-items:center;color:var(--a-link)}
+.tg-final__phones a:hover {text-decoration:underline;text-underline-offset:6px}
+html body .site-footer {background:var(--a-paper);color:var(--a-body);border-top:1px solid var(--a-rule)}
+html body .site-footer__grid>div:first-child>div,html body .site-footer__title {color:var(--a-ink)}
+html body .site-footer__info {color:var(--a-body)}
+html body .site-footer__bottom {border-top-color:var(--a-rule)}
+html body .site-footer :is(.site-footer__link,.site-footer__bottom a) {display:inline-flex;min-height:44px;align-items:center;color:var(--a-body)}
+html body .site-footer a.site-footer__link {display:flex}
+html body .site-footer a:hover {color:var(--a-link)}
+html body .site-footer .tgf-hub a {border-color:var(--a-rule);background:#fff}
+html body .site-footer .tgf-hub a:hover {background:var(--a-sky)}
+html body .site-footer .tgf-hub :is(b,.tgf-ic) {color:var(--a-link)}
+html body .site-footer .tgf-hub li:nth-child(-n+2) a {background:var(--a-sage)}
+}
+
+
+@media screen {
+/* 공통 머리와 장 차례. 위치 표시는 href와 기존 aria-current를 함께 사용한다. */
+body {--page-wash:var(--a-paper);--page-ink:var(--a-ink)}
+body:is(.p-about,.p-careers,.p-schools,.tg-home) {--page-wash:var(--a-apricot);--page-ink:var(--a-rust)}
+body:is(.p-curriculum,.p-s3,.p-guide,.p-leveltest) {--page-wash:var(--a-sky);--page-ink:var(--a-link)}
+body:is(.p-campus,.p-haengsin,.p-hwajeong,.p-gallery,.p-payment),
+body:has(.site-nav__link[href="register.html"][aria-current]) {--page-wash:var(--a-sage);--page-ink:var(--a-teal)}
+html body .site-nav .site-nav__link:is([aria-current],.site-nav__link--active):not(:hover):not(:focus-visible),
+html body.p-careers .site-nav a[href="about.html"]:not(:hover):not(:focus-visible),
+html body.p-s3 .site-nav .sn-m:not(.is-on) .sn-m__b:not(:hover):not(:focus-visible) {
+  background:var(--page-wash);color:var(--page-ink);box-shadow:inset 0 -4px var(--page-ink);border-color:var(--page-wash)
+}
+html body:is(.p-curriculum,.p-s3,.p-guide,.p-leveltest) .site-header {box-shadow:0 5px white}
+html body .site-nav .sn-m__p {border-color:var(--a-blue);box-shadow:0 8px 20px #1628411a}
+html body .site-nav .sn-m__p a {color:var(--a-link)}
+html body .site-nav .sn-m__p a:is(:hover,:focus-visible) {background:var(--a-sky)}
+.sn-m__p .sn-m__h {background:var(--a-sky);padding:20px;color:var(--a-ink)}
+.sn-m__p .sn-m__h p {color:var(--a-link)}
+html body .academy-nav {background:#fff;border-block:1px solid #b6c9da}
+html body .academy-nav__row a {--wash:var(--a-apricot);--ink-nav:var(--a-rust);
+  background:var(--wash);color:var(--ink-nav);border-right:2px solid white;min-height:44px}
+html body .academy-nav__row a:is(:nth-child(3),:nth-child(4)) {--wash:var(--a-sky);--ink-nav:var(--a-link)}
+html body .academy-nav__row a:nth-child(6) {--wash:var(--a-sage);--ink-nav:var(--a-teal)}
+html body .academy-nav__row a span {color:inherit}
+html body .academy-nav__row>a[aria-current] {background:var(--ink-nav);box-shadow:none;color:white}
+html body .academy-nav__row>a:is(:hover,:focus-visible) {color:white;background:var(--a-blue)}
+html body .tg-sticky {background:#fff;box-shadow:0 -1px var(--a-rule)}
+html body .tg-sticky :is(a,button) {min-height:44px;border-radius:0}
+html body .tg-sticky .tg-sticky__btn--story {background:var(--a-blue);color:white}
+html body .tg-sticky :is(.tg-sticky__btn--test,.tg-sticky__btn--find) {background:#fff;color:var(--a-link)}
+html body .tg-sticky .tg-sticky__btn--call {color:var(--a-link)}
+html body .tg-sticky :is(a,button):is(:focus-visible,:hover) {background:var(--a-link);color:white}
+html body .tg27-jump {background:white;border-color:var(--a-rule)}
+html body .tg27-jump a {min-height:44px;color:var(--a-link);border-color:var(--a-rule)}
+html body .tg27-jump a[aria-current] {
+  background:var(--page-wash);color:var(--page-ink);box-shadow:inset 0 -3px var(--page-ink)
+}
+html body .tg27-jump a:is(:hover,:focus-visible) {background:var(--a-blue);color:white}
+body .tg27-sheet {box-shadow:0 0 30px #162c4c2e;border-top:4px solid var(--a-blue)}
+body .tg27-sheet::backdrop {background:#edf3fbd9;backdrop-filter:blur(4px)}
+.tg27-sheet .tg27-sheet__x {background:var(--a-sky);color:var(--a-link)}
+:is(.v-find,.tg27-sheet) :is(.tg27-sch a,.tg27-tiles a) {color:var(--a-link);min-height:44px}
+:is(.v-find,.tg27-sheet) .tg27-sch a:is(:hover,:focus-visible) {background:var(--a-blue);color:white}
+:is(.v-find,.tg27-sheet) .tg27-tiles a:is(:hover,:focus-visible) {background:var(--a-sky);color:var(--a-link)}
+html body :is(a,button,summary,input,textarea,select):focus-visible {outline:3px solid var(--a-link);outline-offset:2px;box-shadow:0 0 0 2px white}
+html body .v-fx:hover {color:var(--a-link)}
+html body .v-fx:focus-visible {outline-offset:-3px}
+html body :is(input,textarea,select):focus {border-color:var(--a-blue)}
+html body :is(input,textarea,select)[aria-invalid=true] {border-color:var(--a-clay)}
+html body :is(.field-error,.form-error) {color:var(--a-rust)}
+html body details>summary {color:var(--a-link);min-height:44px}
+html body details[open]>summary {background:var(--a-sky)}
+/* 표지, 공지와 찾기 */
+.tg-hero .tg-hero__cta .story-shortcut[href="#admissions-2027"] {background:var(--a-clay)}
+.tg-hero .tg-hero__cta .story-shortcut[href="#admissions-2027"]:hover {background:var(--a-rust)}
+.v-flags--2 .tgr-flag--sn :is(b,em,span[aria-hidden]) {color:var(--a-link)}
+.v-flags--2 .tgr-flag+.tgr-flag:hover {background:#cbdff9}
+html body .tgp:not(#_):not(#_):not(#_) .tgp__stats .tgp__stat {background:var(--a-apricot);border-color:#edb5ae}
+html body .tgp:not(#_):not(#_):not(#_) .tgp__stats .tgp__stat+.tgp__stat {background:var(--a-sky);border-color:#a0bfdf}
+html body .tgp:not(#_):not(#_):not(#_) .tgp__stats .tgp__stat+.tgp__stat b {color:var(--a-link)}
+html body .tgs:not(#_):not(#_):not(#_) .tgs__band {background:#f4f8ff}
+#admissions-2027 .admissions__eyebrow,#admissions-2027 h2 em,#admissions-2027 .admissions__update {color:var(--a-rust)}
+#admissions-2027 .admissions__reopen {color:var(--a-link)}
+#admissions-2027 .admissions__list {border-color:var(--a-clay)}
+#admissions-2027 .admissions__list::before {background:var(--a-clay)}
+#admissions-2027 .admissions__list h3 {color:var(--a-ink)}
+@media(min-width:1024px) {
+  #admissions-2027 {padding-block:40px 46px;background:linear-gradient(90deg,var(--a-apricot) 50%,#fff 50%)}
+}
+@media(min-width:1024px) and (max-width:1279px){
+  #admissions-2027 {background:linear-gradient(90deg,var(--a-apricot) 37%,#fff 37%)}
+}
+@media(max-width:1023px){
+  #admissions-2027 {background:var(--a-paper)}
+  #admissions-2027 .admissions__list {background:var(--a-apricot);box-shadow:0 0 0 100vw var(--a-apricot);clip-path:inset(0 -100vw)}
+}
+.v-find .tg-hero__chips {background:var(--a-sky);color:var(--a-body)}
+.v-find .tg-hero__chip b,.v-find .tg27-tiles a:first-child {color:var(--a-link)}
+.v-find .tg27-tiles {border-color:var(--a-blue)}
+/* 01 각 사례의 출발점과 결과를 같은 열에 맞춘다 */
+html body.tg-home #student-stories {background:#fff;border-color:var(--a-clay)}
+#student-stories .v-side {background:var(--a-paper);border-color:#f1d5cf}
+#student-stories .tg27-rv>p {color:var(--a-rust);border-color:var(--a-clay)}
+#student-stories .tg27-rv a {color:var(--a-body);min-height:44px;padding-inline:10px}
+#student-stories .tg27-rv a .tg30-t {color:var(--a-link)}
+#student-stories .tg27-rv a[aria-current] {background:var(--a-apricot);color:var(--a-rust);box-shadow:inset 4px 0 var(--a-clay)}
+#student-stories .tg27-rv a[aria-current] .tg30-t {color:var(--a-ink)}
+#student-stories .tg27-rv a:is(:hover,:focus-visible) {background:var(--a-sky);box-shadow:inset 4px 0 var(--a-blue)}
+#student-stories .tg-pcard {background:white;border-top:1px solid #e9bab4}
+#student-stories .tg-pcard::before {background:var(--a-clay);width:54px;height:4px}
+#student-stories .v-plate {background:#fff8f5;color:var(--a-ink);padding-block:32px}
+#student-stories .tg-pcard:is(:first-child,:nth-child(6),:last-child) .v-plate {background:var(--a-apricot);padding-block:44px}
+#student-stories .tg-pcard__badge {color:var(--a-rust);border-color:#dba29d}
+#student-stories .tg-pcard__name,#student-stories .tg-pcard__from {color:var(--a-body)}
+#student-stories .tg-pcard__arr {color:var(--a-rust)}
+#student-stories .tg-pcard__to {color:var(--a-ink)}
+#student-stories .tg-pcard__q {color:var(--a-body);padding-block:28px 48px}
+#student-stories .tg-pcard__lead {color:var(--a-ink);text-wrap:pretty}
+#student-stories .tg-pcard__rel {background:var(--a-paper);border-color:#ecd2cd;border-left:3px solid var(--a-clay)}
+#student-stories .tg-proof__foot {color:var(--a-body)}
+@media(min-width:1024px) {
+  #student-stories .tg27-rv {max-height:calc(100dvh - 136px);overflow-y:auto;scrollbar-width:thin}
+}
+@media(max-width:700px) {
+  #student-stories .v-side {background:var(--a-apricot);padding-block:24px}
+  #student-stories .tg-pcard .v-plate {padding-block:24px}
+  #student-stories .tg-pcard__q {padding-block:22px 36px}
+}
+
+
+/* 02 성적 기록. 수능 점수와 교내 성적을 같은 지면의 두 칸으로 분리 */
+:is(#student-stories,#proof,#teachers) .c8-no,
+:is(#student-stories,#proof,#teachers) .c8-no span {color:var(--a-rust)}
+:is(#student-stories,#proof,#teachers) .c8-no::before {background:var(--a-clay)}
+html body.tg-home #proof {border-color:var(--a-clay)}
+#proof .tge__in::before {background:var(--a-apricot)}
+#proof :is(.tge__end,.tge__yv,.tge__pv,.tge__kw) {color:var(--a-rust)}
+#proof .tge__year {border-color:#e4a7a0}
+#suneung-results {background:var(--a-sky);padding:clamp(18px,2.3vw,36px)}
+#suneung-results :is(.tge__100,.c8-pt,.tge__k) {color:var(--a-link)}
+#suneung-results .c8-yrs {color:var(--a-body);border-color:#a9c4da}
+#suneung-results .c8-two {border-color:#a9c4da}
+#suneung-results .tge__t::before {background:var(--a-blue)}
+#proof .tge__c--d {background:var(--a-paper);border-color:var(--a-rule)}
+html body.tg-home #final-results {border-color:var(--a-clay)}
+#final-results :is(.fx-h__n,.fx-g45 i.a::before,.fx-s.is100 b,.fx-g__h span,.fx-x,.fx-note) {color:var(--a-rust)}
+#final-results .fx-g45 i.a {background:var(--a-clay)}
+#final-results .fx-g45 i.a::before {color:#fff}
+#final-results .fx-s.is100 {background:white}
+#final-results .fx-g__h {border-color:var(--a-clay)}
+#final-results .fx-g__h span {color:var(--a-rust)}
+#final-results .tgf__new {background:white;color:var(--a-rust);padding:5px 9px;box-shadow:inset 0 1px var(--a-clay)}
+#exam-results {background:var(--a-paper)}
+#exam-results :is(.mx-h,.mx-k dd,.mx-l b) {color:var(--a-rust)}
+#exam-results .mx-b__h {border-color:var(--a-clay)}
+#miracle-numbers {background:linear-gradient(var(--a-apricot),var(--a-apricot)) top left/100% calc(var(--pw)*.625) no-repeat,var(--a-paper)}
+#miracle-numbers .tgk-hi .tg-mira__fk {color:var(--a-link)}
+#miracle-numbers .tg-mira__decl {background:var(--a-apricot);padding:clamp(20px,2vw,32px);border:0}
+#miracle-numbers .tg-mira__bridge {padding-top:24px;border-top:1px solid var(--a-rule)}
+@media(max-width:1000px) {
+  #miracle-numbers {background:var(--a-paper)}
+  #miracle-numbers .c8-hist li:nth-child(3) {padding-inline-start:18px}
+}
+@media(max-width:700px) {
+  #miracle-numbers .c8-hist li:nth-child(3) {padding-inline-start:0}
+  #miracle-numbers .tg-mira__inner {background:linear-gradient(var(--a-apricot),var(--a-apricot)) top left/100% calc(62.5vw + 100px) no-repeat}
+  #miracle-numbers::before {z-index:0}
+  #miracle-numbers .tg-mira__inner>.tg-mira__h {background:var(--a-apricot);padding-bottom:24px;box-shadow:0 0 0 100vw var(--a-apricot);clip-path:inset(-6px -100vw 0)}
+}
+/* 03 수능. 세 해 공통 문항은 흰 가운데를 둔 이중 테두리 */
+html body.tg-home #suneung-analysis,html body.tg-home #learning-process {border-top:4px solid var(--a-blue)}
+:is(#suneung-analysis,#learning-process) .c8-no,
+:is(#suneung-analysis,#learning-process) .c8-no span,.sn-home__t .sn-home__k {color:var(--a-link)}
+:is(#suneung-analysis,#learning-process) .c8-no::before {background:var(--a-blue)}
+.sn-home .sh {background:var(--a-sky);padding:clamp(14px,1.8vw,28px)}
+.sh .c i {background:white;border-color:#8498ae}
+.sh .c i.f,.sh .sh-k li::before {background:var(--a-blue);border-color:var(--a-blue)}
+.sh .all i.f,.sh .sh-k .all::before {border:1px solid var(--a-rust);background:var(--a-rust);box-shadow:inset 0 0 0 1.5px white}
+.sh .c.all b {color:var(--a-rust)}
+.sh .sh-b>p em,.sh .c b {color:var(--a-ink)}
+.sn-home .sn-l {border-color:var(--a-blue)}
+.sn-home .sn-l a {color:var(--a-link)}
+.sn-home .sn-l a:hover {background:var(--a-sky)}
+/* 04 학습 과정 */
+html body.tg-home #learning-process {background:var(--a-sky)}
+#learning-process .c8-sys__r {background:white}
+#learning-process .c8-decl {border-color:var(--a-blue)}
+#learning-process .tg-diag__card:is(:hover,:focus-visible) {background:var(--a-sky);box-shadow:none;color:var(--a-link);border-color:var(--a-rule)}
+#learning-process .tg-diag__card:is(:hover,:focus-visible) :is(.tg-diag__a,.tg-diag__q) {color:var(--a-ink)}
+#learning-process .tg-diag__card::after {color:var(--a-link)}
+#how-we-teach :is(.tg-eyebrow,.c8-st__n,.c8-care__k b,.tg-havruta>span,.tg-classnote__mark) {color:var(--a-link)}
+#how-we-teach .c8-st::before {background:var(--a-blue)}
+#how-we-teach .c8-st {background:var(--a-paper);padding-inline:clamp(16px,1.75vw,26px)}
+#how-we-teach .c8-st:nth-child(even) {background:var(--a-sky)}
+#how-we-teach .c8-care article {border-color:var(--a-blue)}
+#how-we-teach .tg-havruta {padding:22px;background:var(--a-apricot);border-top:2px solid var(--a-clay)}
+#how-we-teach .tg-havruta>span {color:var(--a-rust)}
+.tg-home .ls-band {background:var(--a-sky)}
+/* 05 원장, 수업과 후기. 인물과 실내 사진은 원본 색 */
+html body.tg-home #teachers {background:var(--a-apricot)}
+#teachers::before {background:none}
+#teachers .c8-trust {background:white;color:var(--a-ink)}
+#teachers .tg-trust__grid a {color:var(--a-link)}
+#teachers .tg-director__b,#teachers .c8-team {background:none}
+#teachers .tg-director__ph img {filter:none}
+#miracle-story {background:#fff}
+#miracle-story :is(.tg-eyebrow,.tg-story__bymove,.tg-story__case,.tg-story__quote strong) {color:var(--a-rust)}
+#miracle-story .tg-story__by {border-color:var(--a-clay)}
+#miracle-story .tg-story__quote {background:var(--a-apricot);border-color:var(--a-clay);padding:clamp(20px,2.4vw,36px)}
+.c8-aca.tg-band {background:var(--a-paper)}
+.tg-home :is(.c8-aca,.tg-band--paper) :is(.tg-eyebrow,.tg-row__tag,.tg-rev__q) {color:var(--a-rust)}
+.tg-home .tg-rev {border-top:2px solid var(--a-clay);background:var(--a-paper);padding:24px}
+.tg-home .tg-rev__av {background:var(--a-apricot);color:var(--a-rust)}
+#long-term {background:var(--a-apricot)}
+#long-term :is(.tgk-long__h b,.tgk-v) {color:var(--a-rust)}
+#long-term .tgk-long__list li {border-color:#cf8e8b}
+/* 06  위치와 연락은 같은 청록 면, 행동은 파랑 */
+html body.tg-home #campus {border-color:var(--a-teal);background:var(--a-sage)}
+#campus :is(.c8-no,.c8-no span) {color:var(--a-teal)}
+#campus .c8-no::before {background:var(--a-teal)}
+#campus .tg-camp {background:#fff;color:var(--a-link)}
+#campus .tg-camp__ov {padding:18px 20px 22px}
+#campus .tg-camp__ph {color:var(--a-link)}
+#campus .tg-camp:hover {box-shadow:inset 0 -3px var(--a-blue)}
+.tg-home .tg-final {background:white;border-top:0;overflow:clip}
+.tg-home .tg-final__phones {color:var(--a-teal);background:var(--a-sage);box-shadow:0 0 0 100vw var(--a-sage);clip-path:inset(0 -100vw -160px);border-color:transparent}
+html body .site-footer {border-top:5px solid var(--a-teal);background:var(--a-paper)}
+html body .site-footer .site-footer__title {color:var(--a-teal)}
+html body .site-footer .tgf-hub a:hover {background:var(--a-sky)}
+html body .site-footer .site-footer__bottom {border-color:#a0cfc4}
+html body .site-footer .site-footer__link:hover {color:var(--a-link)}
+/* 공통 링크 */
+.tg-home :is(.tge__btn--1,.tgr-btn--primary,.sn-home__a,#campus .tg-btn--primary) {background:var(--a-blue);color:white}
+.tg-home :is(.tge__btn--2,.tgr-btn--ghost,.tg-more-btn,.c8-gal__go .tg-btn,.ls-band__links a) {background:white;color:var(--a-link);border-color:#829fc4}
+.tg-home :is(.tge__btn,.tgr-btn,.sn-home__a,#campus .tg-btn,.tg-more-btn,.c8-gal__go .tg-btn,.ls-band__links a):hover {background:var(--a-link);color:white}
+.tg-home :is(.c8-more,.tgk-long__go,.tg-row__cta) {color:var(--a-link);min-height:44px}
+.tg-home :is(.c8-more,.tgk-long__go,.tg-row__cta):hover {background:var(--a-sky);color:var(--a-link)}
+}
+
+
+@media screen {
+  .tg-home .tg27-up a,.tg-home #how-we-teach .c8-more,
+  html body .tg27-sheet a {color:var(--a-link)}
+  .tg-home .tg27-up a {display:inline-flex;align-items:center;min-height:44px}
+  .tg-home .tg27-up a:hover {background:var(--a-sky)}
+  .tg-home .tg27-sheet .tg27-sch a:hover {color:#fff}
+  .tg-home #teachers .c8-trust {box-shadow:0 0 0 100vw #fff;clip-path:inset(0 -100vw)}
+  #student-stories .tg-pcard__to {text-wrap:pretty}
+  #student-stories .tg-pcard .tg-pcard__move {margin-top:14px}
+  .tg-home .tg-hero__chips .tg-hero__chip {color:var(--a-body)}
+  .tg-home .tg-hero__chips .tg-hero__chip b {color:var(--a-link)}
+  .tg-home .tg-hero__chip::before {background:var(--a-blue)}
+  html body .academy-nav {top:var(--hd,62px)}
+  html body .academy-nav__row>a[aria-current] {background:var(--a-clay)}
+  html body .academy-nav__row>a[aria-current]:is(:nth-child(3),:nth-child(4)) {background:var(--a-blue)}
+  html body .academy-nav__row>a[aria-current]:nth-child(6) {background:var(--a-teal)}
+  html body .academy-nav__row>a:focus-visible {outline:2px solid currentColor;outline-offset:-4px}
+  html body .academy-nav__row>a[aria-current]:hover {background:var(--a-link)}
+  @media(min-width:1024px) {
+    html body .academy-nav__row a {flex:1;justify-content:center}
+    #student-stories .tg27-rv {scrollbar-color:#b1bcca var(--a-paper)}
+  }
+  html body :is(.tgsm,.tgm):not(#_):not(#_):not(#_) {
+    --mini-bg:var(--a-sky);--mini-ink:var(--a-link);
+    background:var(--mini-bg);color:var(--a-ink);box-shadow:0 0 0 1px #8fa8be,0 4px 16px #15213224
+  }
+  html body .tgm:not(#_):not(#_):not(#_) {--mini-bg:var(--a-apricot);--mini-ink:var(--a-rust)}
+  html body :is(.tgsm,.tgm):not(#_):not(#_):not(#_) :is(b,small,.tgsm__seal,.tgm__seal,.tgm__txt b em,.tgsm__x,.tgm__x) {color:var(--mini-ink);text-shadow:none;opacity:1}
+  html body :is(.tgsm,.tgm):not(#_):not(#_):not(#_) :is(.tgsm__go,.tgm__go) {background:var(--a-blue);color:white;min-height:44px}
+  html body :is(.tgsm,.tgm):not(#_):not(#_):not(#_) :is(.tgsm__x,.tgm__x) {min-height:44px;background:none}
+  html body :is(.tgsm,.tgm):not(#_):not(#_):not(#_) b i {color:var(--mini-ink);background:white}
+}
+
+
+@media screen and (max-width:700px) {
+  html body :is(.tgs,.tgp).is-paired:not(#_):not(#_):not(#_) :is(.tgs__eyebrow,.tgp__eyebrow) {top:6px}
+}
+
+
+
+@media screen {
+  /* 형광 별색은 글줄 밑과 작은 위치 표시에만 쓴다. */
+  body.tg-home {--ac:var(--a-rust)}
+  .tg-home .v-say__l:not(:nth-child(2)) u,
+  html body .tgs:not(#_):not(#_):not(#_) .tgs__title em,
+  #proof .tge__year .tge__yv,
+  #final-results .fx-s.is100 b,
+  #miracle-numbers .tg-mira__decl>p:first-child b,
+  #student-stories #student-case-baekyang1 .tg-pcard__to .tg27-nw,
+  #student-stories #review-09 .tg-pcard__to {
+    background:linear-gradient(var(--marker,var(--a-neon)) 0 0) center 90%/100% var(--stroke,.30em) no-repeat;
+    padding-inline:.05em;margin-inline:-.05em;
+    -webkit-box-decoration-break:clone;box-decoration-break:clone;
+    color:var(--a-ink);text-decoration:none
+  }
+  #proof .tge__year .tge__yv,#student-stories #review-09 .tg-pcard__to {width:fit-content}
+  #final-results .fx-s.is100 b {--marker:var(--a-neon-soft);--stroke:max(.34em,5px)}
+  #student-stories .tg-pcard__badge {color:var(--a-rust)}
+  #student-stories .tg-pcard::before {background:var(--a-clay)}
+  #student-stories .tg-pcard:nth-child(even) .v-plate {background:#fffbfa;border-bottom:1px solid #f5e0dd}
+  #student-stories .tg-pcard:nth-child(6) .v-plate {background:var(--a-apricot);border:0}
+  #student-stories .tg-pcard__q {border-color:#efcec9}
+  #suneung-results {box-shadow:0 0 0 2px white}
+  #miracle-numbers .c8-hist .is-new {box-shadow:inset 0 4px var(--a-neon-red)}
+  html body.tg-home .tg-band--paper:has(.tg-revs) {
+    background:white;color:var(--a-ink);border-color:#efd1cc
+  }
+  .tg-home .tg-revs .tg-rev {
+    padding:clamp(18px,1.7vw,28px);background:#fff8f5;border-top:2px solid var(--a-clay)
+  }
+  .tg-home .tg-revs .tg-rev:nth-child(odd) {background:var(--a-apricot)}
+  .tg-home .tg-rev .tg-rev__n {color:var(--a-rust)}
+  .tg-home .tg-rev .tg-rev__m {color:var(--a-body)}
+
+}
+/* 활자와 지면 · 첫 쪽의 기본 단위 */
+@media screen {
+:root {
+  --action-s:15.5px;--action:17px;--action-l:22px;
+  --chapter-space:88px;--section-space:calc(var(--chapter-space) / 2);
+  --table-rule:#e1e8ef;
+}
+@media (max-width:1023px) {:root {--chapter-space:60px}}
+html body .site-nav>.site-nav__link,html body .site-nav>.sn-m {border-color:#d2e1ef}
+html body .site-nav .site-nav__link,html body .sn-m__p a,html body .tg-sticky .tg-sticky__btn {font-size:var(--action-s)}
+@media (min-width:1024px) and (max-width:1099px) {html body .site-nav .site-nav__link {font-size:var(--b-n)}}
+html body .site-footer :is(p,.site-footer__info,.site-footer__bottom) {font-size:var(--b-n);line-height:1.7}
+html body .site-footer a {font-size:var(--action-s)}
+/* 제목 */
+.tg-home #main {--unit:.42em;--big-score:min(16.4vw,236px);--big-count:min(14.45vw,208px)}
+.tg-home #main .v-h h1 {letter-spacing:-.045em}
+.tg-home #main .tg-mira__h {font-size:var(--t-page);line-height:1.2;letter-spacing:-.04em}
+.tg-home #main :is(.tg-h2,.tge__h,.sn-home__t h2,.tgk-long__h,.tg-final h2,.tg-havruta p:first-of-type,.tg-story__bymove,.c8-care__k) {
+  font-size:var(--t-chap);line-height:1.28;letter-spacing:-.035em
+}
+#main #student-stories .tg-pcard .tg-pcard__to {
+  font-size:var(--t-rev);line-height:1.32;letter-spacing:-.035em
+}
+.tg-home #main :is(.tg-col-h,.v-say__h,.admissions__content h2,.tg-mira__whyh,.tg-mira__decl>p:first-child,.c8-gal h3,.tg-director__b h3,.fx-h__t,.fx-h__l,.fx-h3,.mx-h,.tg-diag-head,.tgk-v,.tge__yv) {
+  font-size:var(--t-sec);line-height:1.35;letter-spacing:-.03em
+}
+.tg-home #main :is(.tg27-find__h,.admissions__list h3,.tge__t,.tg-camp__ov h3,.tg-camp__ph,.tg-row h3,.c8-st__h h3,.tg-story__decl,.tg-works__decl,.sh-h b,.tgm-tl__h,.fx-sum p,.v-h h1 em) {
+  font-size:var(--t-sub);line-height:1.4;letter-spacing:-.025em
+}
+.tg-home #main :is(.tg-diag__q,.c8-care h3,.fx-g__h,.tg-rev p,.tg-story__quote blockquote p,.tg-mira__why h3,.tg-pcard__lead) {
+  font-size:var(--t-item);line-height:1.45;letter-spacing:-.02em
+}
+.tg-home #main :is(.v-h h1 em,.admissions__list h3) {line-height:1.25}
+.tg-home #main :is(.c8-lead,.tge__lead,.tg-mira__sub,.tg-director__lead-t,.v-say__p,.tg-story__byname) {font-size:var(--b-lead);line-height:1.65}
+.tg-home #main :is(.tg-pcard__q,.tg-sub,.tg-mira__after,.tg-mira__decl-sub,.tg-mira__bridge,.tg-story__act p,.tg-story__turn,.tg-story__close p,.tg-director__b p,.c8-team,.tg-havruta p+p,.sn-home__t p:not([class]),.c8-st__d h4,.tg-final h2+p,.tgk-t,.ls-band__box p,.tg-works__declsub,.c8-care p,.tg-row p) {font-size:var(--b);line-height:1.85}
+.tg-home #main :is(.c8-no,.tg-eyebrow,.tg-hero__eyebrow,.admissions__intro,.admissions__major,.admissions__note,.admissions__update,.admissions__student,.tg-pcard__name,.tg-pcard__badge,.tg-pcard__from,.tg-pcard__arr,.tg-proof__lead,.tg27-rv>p,.tge__yk,.tge__k,.tge__who,.tge__legend,.tge__sc,.tge__pl,.tge__scale,.fx-row dt,.fx-nm,.fx-how,.mx-k dt,.mx-l__w,.mx-b__h,.mx-mock,.tg-mira__eyebrow,.tg-mira__ft,.sn-home__k,.tg-diag__a,.c8-st__h p,.c8-st__d p,.c8-wide p,.c8-tags,.c8-h__n>span,.tg-havruta>span,.tg-trust__l,.tg-tcard__role,.tg-director__sub,.tg-classnote__pill,.tg-row__tag,.tg-camp__ov p,.tgk-k,.tg-rev__n,.tg-more-cap,.tg27-ph) {font-size:var(--b-s);line-height:1.7}
+.tg-home #main :is(.admissions__eyebrow,.tg-proof__foot,.tg-pcard__rel,.tge__yn,.tge__rem,.tge__fine,.fx-fine,.fx-ask,.fx-cap,.fx-x,.fx-note,.tgf__new,.mx-fine,.tgm-tl__ord,.tgm-tl__note,.tg-claim-note,.tg-mira__qual,.c8-h__b,.tg-director__lead-k,.tg-trust__l small,.tg-story__case,.tg-story__note,.tg-story__bytag,.tg-row__float,.tg-rev__m) {font-size:var(--b-n);line-height:1.7}
+.tg-home #main :is(.v-sl,.fx-s b,.c8-h__t) {font-size:var(--b)}
+.tg-home #main :is(.tg30-nw,.tg27-nw,.tg30-u,.v-say__l,.admissions__word,.admissions__student strong,.tge__h span,.tge__mk,.fx-mk,.mx-l__w>span,.mx-mock span,.mx-mock b,.mx-mock i,.tg-h2 .c8-l,.tg-director__b p strong) {font-size:inherit}
+.tg-home #main .v-say__l .is-y {font-size:var(--b-s)}
+.tg-home #main :is(.tge__k,.tg-story__note,.fx-g__h span,.tge__nw) {font-size:var(--b-s)}
+.tg-home #main :is(.tg-btn,.tgr-btn,.tge__btn,.sn-home__a,.sn-l a,.ls-band__links a,.tg-mira__btn,.tg-more-btn) {font-size:var(--action)}
+.tg-home #main :is(.tg-hero__chip,.tg27-tiles a,.tg27-sch a,.tg27-sch dt,.tg27-rv a,.tg27-up a,.tg-chip,.tgk-long__go,.tg-row__cta,.c8-more,.admissions__reopen,.tg-hero__cta .tg-btn) {font-size:var(--action-s)}
+.tg-home #main .tg-hero__cta .story-shortcut {font-size:var(--action-l)}
+.tg-home #main .tg-hero__cta .story-shortcut[href="#admissions-2027"] {background:#fff3ee;color:var(--a-rust);border:2px solid var(--a-clay)}
+.tg-home #main .tg-hero__cta .story-shortcut[href="#admissions-2027"]:is(:hover,:focus-visible) {background:var(--a-apricot)}
+.tg-home #main .tgr-flag>b {font-size:var(--action-s)}
+.tg-home #main .tgr-flag>span {font-size:var(--action-l)}
+.tg-home #main .tgr-flag em {font-size:var(--n-3)}
+.tg-home #main .tgr-flag__more em {font-size:var(--t-sub)}
+/* 숫자의 자리 */
+.tg-home #main :where(.c8-no span,.c8-st__n,.c8-h__n b,.tge__pv,.tg-trust__v,.tg-mira__fk,.c8-pt,.mx-k dd b,.fx-sum b,.tg27-ph a) {line-height:1.05;letter-spacing:-.035em}
+.tg-home #main :is(.c8-no span,.c8-st__n,.c8-h__n b,.tge__pv) {font-size:var(--n-1)}
+.tg-home #main :is(.v-side .c8-no span,.tg-trust__v,.mx-k dd b,.c8-pt) {font-size:var(--n-2)}
+.tg-home #main :is(.tg27-ph a,.fx-sum b,.tg-mira__fk) {font-size:var(--n-3)}
+.tg-home #main .tge__who strong {font-size:var(--t-sub)}
+.tg-home #main .c8-two .tge__who strong {font-size:var(--b)}
+.tg-home #main :is(.tge__pv small,.c8-h__n b small,.tg-trust__v span,.c8-pt small,.tge__100 small) {font-size:var(--unit);line-height:1;margin-left:.09em;letter-spacing:-.035em}
+.tg-home #main .mx-k dd {font-size:calc(var(--n-2)*.42)}
+.tg-home #main .fx-h__n {font-size:calc(var(--big-count)*.42);line-height:1;white-space:nowrap}
+.tg-home #main .fx-h__n b {font-size:var(--big-count);line-height:1;letter-spacing:-.045em}
+.tg-home #main .fx-s b small {font-size:var(--b-n)}
+#main #suneung-results {background:var(--a-blue);box-shadow:0 0 0 3px white;border:0;color:white}
+#main #suneung-results * {color:white;opacity:1;border-color:rgb(255 255 255 / .35)}
+#main #suneung-results .tge__t {padding-top:0}
+#main #suneung-results .tge__t::before {content:none}
+#main #suneung-results .tge__100 {font-size:var(--big-score);line-height:1;letter-spacing:-.045em;display:flex;align-items:baseline;flex-wrap:nowrap;white-space:nowrap}
+#main #suneung-results .tge__n {scale:none}
+#main #suneung-results .c8-yrs {font-size:16px;line-height:1.7}
+#main .sh :is(.sh-y,.sh-k,.sh-b>p,.sh-h>span) {font-size:var(--b-n)}
+#main .sh .c b {font-size:13px}
+
+/* 장 차례 */
+#main .academy-nav__row {gap:0;scroll-padding-inline:0}
+#main .academy-nav__row>a {
+  --ch:var(--a-rust);background:white;color:var(--a-ink);box-shadow:inset 0 -3px var(--ch);
+  height:44px;justify-content:center;border-right:1px solid #d2deeb;font-size:var(--action-s);padding:0 6px;white-space:nowrap
+}
+#main .academy-nav__row>a:is(:nth-child(3),:nth-child(4)) {--ch:var(--a-link)}
+#main .academy-nav__row>a:nth-child(6) {--ch:var(--a-teal)}
+#main .academy-nav__row>a span {color:var(--ch);font-size:var(--action-s);opacity:1}
+#main .academy-nav__row>a:is([aria-current],:hover,:focus-visible) {background:var(--ch);color:white;box-shadow:none}
+#main .academy-nav__row>a:is([aria-current],:hover,:focus-visible) span {color:inherit}
+@media(min-width:350px) {
+ #main .academy-nav__row {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));mask-image:none}
+}
+@media(min-width:350px) and (max-width:1023px) {
+ #main .academy-nav__row {padding:0;grid-template-columns:1fr 1fr .76fr 1.12fr 1fr 1.18fr}
+ #main .academy-nav__row>a {flex-direction:column;align-items:center;gap:0;padding:0 0 2px;line-height:1.25;font-size:clamp(12.5px,3.6vw,15.5px);letter-spacing:-.045em}
+ #main .academy-nav__row>a span {font-size:inherit}
+}
+@media(max-width:349px) {#main .academy-nav__row>a {padding:0 12px}}
+/* 지면과 선 */
+#main :is(.fx__in,.mx__in,.sn-home__in,.tgk-long__in,.tg-final__in,#learning-process,#how-we-teach,#miracle-story,#campus,.tg-sec--wide) {padding-block:var(--chapter-space)}
+.tg-home #main #teachers {padding-block:var(--chapter-space) 0}
+#main :is(#final-results,#exam-results,#miracle-numbers,#miracle-story,.tg-final) {border-top:1px solid var(--a-rule)}
+#main #long-term {background:var(--a-paper);border-top:4px solid var(--a-clay)}
+#main :is(.fx-row,.tg27-rv li,.tg27-tiles li,.mx-l li,.tgk-long__list li) {border-color:var(--table-rule)}
+#main :is(.fx-g__h,.mx-b__h,.tg-rev,.tg-havruta,.c8-care article) {border-top-width:1px}
+#main :is(.tgm-tl,.tg-mira__whyh,.tg-mira__decl,.c8-gal,.c8-care,.tg-havruta) {margin-top:var(--section-space)}
+#main #miracle-numbers .c8-hist {background:white}
+#main #miracle-numbers .c8-hist li:not(.is-new) {background:white;box-shadow:inset 0 4px var(--a-blue)}
+#main #how-we-teach .tg-havruta {background:#fff1eb;color:var(--a-ink);border-color:var(--a-rule)}
+#main #how-we-teach .tg-havruta p {color:var(--a-ink)}
+#main :is(.tge__fine,.fx-fine,.mx-fine,.tg-story__note,.tg-proof__foot,.tg-claim-note) {max-width:61em}
+@media(min-width:1024px) {
+ #main #miracle-numbers .tg-claim-note {columns:2;column-gap:40px;max-width:none}
+ #main #gallery .c8-gal__r {gap:10px}
+ #main #gallery .c8-gal__r li {flex-basis:calc((100% - 41px)*.2424)}
+ #main #gallery .c8-gal__r li:is(:nth-child(3),:nth-child(5)) {flex-basis:calc((100% - 41px)*.1364)}
+ #main #gallery .c8-gal__r li:nth-child(n+6) {flex-basis:calc((100% - 41px)*.1525)}
+ #main #gallery .c8-gal__r li:is(:nth-child(7),:nth-child(10)) {flex-basis:calc((100% - 41px)*.2712)}
+}
+@media(max-width:1023px) {
+ #main #gallery .c8-gal__r {gap:8px}
+ #main #review-toc {margin-top:12px}
+ #main #review-toc ul {gap:8px;scroll-snap-type:x proximity;scroll-padding-left:var(--gut)}
+ #main #review-toc li {flex:0 0 calc(50% - 7px);min-width:0;scroll-snap-align:start}
+ #main #review-toc li a {height:100%;padding:9px 10px;background:white;border:1px solid var(--a-rule);box-shadow:none}
+ #main #review-toc li a[aria-current] {box-shadow:inset 0 3px var(--a-clay);background:var(--a-apricot)}
+ #main #review-toc a span {white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+ #main #student-stories .v-side {padding-bottom:16px}
+ #main #review-toc li a>span:first-child {font-size:var(--b-n)}
+ .tg-home #main {--big-score:min(28vw,222px);--big-count:min(21vw,168px)}
+}
+@media(max-width:700px) {
+ .tg-home #main {--big-score:min(40vw,188px);--big-count:min(37vw,156px)}
+ #main #review-toc li {flex-basis:calc(100% - 16px)}
+ #main #suneung-results {padding:18px 14px}
+ #main #suneung-results .tge__t {font-size:var(--t-item)}
+ #main #suneung-results {grid-template-areas:"t t" "n n" "h h" "w w" "y y";grid-template-columns:repeat(2,minmax(0,1fr))}
+ #main #suneung-results .tge__100 {grid-column:1/-1;justify-content:flex-start}
+ #main #suneung-results>.tge__who {margin:0 0 16px}
+ .tg-home #main .c8-no span {font-size:var(--n-2)}
+ .tg-home #main .v-h h1 em {font-size:var(--b-lead)}
+ .tg-home #main .tg-hero__cta .story-shortcut {font-size:var(--action);padding-inline:0}
+ .tg-home #main .tg-hero__cta .tg-btn {padding-inline:0;letter-spacing:-.06em}
+ .tg-home #main .tgr-flag>span {font-size:var(--b)}
+ .tg-home #main .tgr-flag__more {font-size:var(--b-s)}
+ .tg-home #main .tgr-flag__more em {font-size:var(--b-lead)}
+ #main .sh-g {--yl:41px;row-gap:20px}
+ #main .sh-h {grid-template-columns:1fr;gap:6px}
+ #main .sh-h>.sh-k {display:grid;grid-area:auto;order:1;gap:2px}
+ #main .sh .sh-k2 {display:none}
+ #main .sh .sh-b .c b {font-size:clamp(10px,3vw,13px);letter-spacing:-.07em}
+ #main #final-results .fx-g45 {display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:3px}
+ #main #final-results .fx-g45 i:nth-child(n) {grid-area:auto;height:clamp(16px,5vw,24px)}
+}
+}
+@media screen {
+  .tg-home.tg-home #main .tg-mira__whyh+.tg-mira__facts .tg-mira__fk {font-size:var(--t-sub);line-height:1.4}
+  .tg-home.tg-home #main .v-side #review-toc a>span:first-child {font-size:var(--b-n)}
+  .tg-home.tg-home #main .tg-hero .tg-hero__eyebrow {line-height:1.25}
+  .tg-home.tg-home #main .tg-hero .v-h h1 em {line-height:1.2}
+  .tg-home.tg-home #main .v-say .v-say__p {font-size:var(--b);line-height:1.65}
+  .tg-home.tg-home #main .v-say .v-say__h {line-height:1.25}
+  .tg-home.tg-home #main .v-find .tg27-find__h {line-height:1.25}
+  .tg-home.tg-home #main .tg-hero .tg-hero__cta a {padding-inline:3px}
+  .tg-home.tg-home #main .tg-hero .tg-hero__cta .story-shortcut {padding-inline:5px}
+  .tg-home.tg-home #main .admissions__major,.tg-home.tg-home #main .admissions__student {line-height:1.45}
+  .tg-home.tg-home #main .tg-hero .v-sl {line-height:1.55}
+  .tg-home.tg-home #main .tg-hero .v-flags .tgr-flag>span {line-height:1.1}
+}
+@media screen and (max-width:1366px) {
+  .tg-home.tg-home #main .tg-hero .v-h h1 em {font-size:var(--t-item)}
+  .tg-home.tg-home #main .tg-hero .v-say__h {font-size:var(--t-sub)}
+  .tg-home.tg-home #main .tg-hero .v-say__p {font-size:var(--b-s)}
+  .tg-home.tg-home #main .tg-hero .v-sl {font-size:var(--b-s)}
+  .tg-home.tg-home #main .tg-hero .v-flags .tgr-flag>span {font-size:var(--b-lead)}
+}
+@media screen and (max-width:1023px) {
+  .tg-home.tg-home #main .v-find .tg-hero__chip {font-size:var(--b-n);line-height:1.4}
+  .tg-home.tg-home #main #admissions-2027 .admissions__list h3 {font-size:var(--t-item)}
+  .tg-home.tg-home #main #admissions-2027 .admissions__content h2 {font-size:var(--t-sub)}
+  .tg-home.tg-home #main #admissions-2027 {padding-block:24px}
+  .tg-home.tg-home #main .v-say .v-say__p {line-height:1.55}
+  .tg-home.tg-home #main .tg-hero .v-flags .tgr-flag>span {font-size:var(--b)}
+}
+@media screen and (max-width:700px) {
+  .tg-home.tg-home #main .tg-hero .v-h h1 em {font-size:var(--b-lead)}
+  .tg-home.tg-home #main .tg-hero .v-say__h {font-size:var(--t-sub)}
+  .tg-home.tg-home #main .tg-hero .v-flags .tgr-flag>b {font-size:var(--b-n)}
+  .tg-home.tg-home #main .v-find .tg27-find__h {font-size:var(--t-item)}
+}
+@media screen and (max-width:369px) {
+  .tg-home.tg-home #main .tg-hero .tg-hero__eyebrow {font-size:var(--b-n)}
+  .tg-home.tg-home #main .tg-hero .tg-hero__cta .story-shortcut {font-size:var(--action-s);padding:0;letter-spacing:-.06em}
+  .tg-home.tg-home #main .tg-hero .v-say__h {font-size:var(--t-item)}
+  .tg-home.tg-home #main .tg-hero .v-say__p,.tg-home.tg-home #main .tg-hero .v-say .is-y {font-size:var(--b-n)}
+  .tg-home.tg-home #main .tg-hero .v-flags .tgr-flag>span {font-size:var(--b-s)}
+  .tg-home.tg-home #main .tg-hero .v-flags .tgr-flag em {font-size:var(--t-item)}
+  .tg-home.tg-home #main .tg-hero .v-flags .tgr-flag>b {letter-spacing:-.075em}
+}
+/* 3회차 앞 손질 */
+@media screen {
+  /* 기적: 연홍 띠의 높이가 고정이라, 글이 짧아져도 다음 제목이 띠에서 44px 떨어지게 */
+  @media (min-width:1001px) {
+    .tg-home #main #miracle-numbers .tg-mira__sub {min-height:calc(var(--pw)*.625 - var(--chapter-space) - 61px - 1.2*var(--t-page))}
+    .tg-home #main #miracle-numbers .tgm-tl__h {margin-top:var(--section-space)}
+  }
+  /* 성적 띠: 글을 띠의 한가운데로 */
+  @media (min-width:1024px) {.tg-home #main .tg-hero .v-flags .tgr-flag {padding-block:6.5px 9.5px}}
+  /* 교내 석차 칸: 글이 칸 끝에 붙어 보이지 않게 바탕을 걷고 윗선만 */
+  #main #proof .tge__c--d {background:none}
+  /* 1.47%: 숫자와 칸은 같은 것을 가리키므로 같은 진홍 */
+  #main #proof .tge__bars::after {background:var(--a-clay);mask:url(../images/v36/cells-d.svg) 0 0/100% 100% no-repeat}
+  #main #proof .tge__scale span:first-child::before {background:var(--a-clay)}
+}
+@media screen and (min-width:350px) and (max-width:700px) {
+  /* 휴대폰 첫 화면: 줄인 높이에서 생긴 여유를 제목과 단추 사이에 돌려준다 */
+  .tg-home.tg-home #main .tg-hero .v-h h1 em {margin-top:8px}
+  .tg-home.tg-home #main .tg-hero .tg-hero__cta {margin-top:11px}
+}
+@media screen and (min-width:370px) and (max-width:1023px) {
+  .tg-home.tg-home #main #admissions-2027 .admissions__content h2 {font-size:var(--t-sec)}
+}
+
+/* 줄바꿈 다듬기: 큰 숫자와 이름이 가운데서 끊기지 않게 칸 폭에 맞춘다 */
+@media screen and (max-width:339px) {
+  :root {--t-page:34px}
+  .tg-home.tg-home #main .sh .sh-h>b {font-size:var(--t-item)}
+}
+@media screen and (max-width:359px) {
+  .tg-home #main .tg-camp__ov :is(h3,.tg-camp__ph) {font-size:var(--t-item)}
+}
+@media screen and (min-width:701px) and (max-width:1023px) {
+  /* 그림을 화면 끝까지 채우고, 네 줄이 잘리지 않을 만큼 높인다 */
+  .tg-home.tg-home #main .tg-hero .v-pg {height:clamp(48.4vw,calc(52vw - (100vw - 820px)*.3),52vw)}
+  .tg-home.tg-home #main .tg-hero .v-pg picture {width:100%}
+  .tg-home.tg-home #main .tg-hero .v-pg :is(picture,img) {height:100%}
+  .tg-home.tg-home #main .tg-mira__decl>p:first-child {font-size:min(var(--t-sec),3.83vw)}
+}
+@media screen and (min-width:1024px) and (max-width:1279px) {
+  .tg-home.tg-home #main #proof #tge-h {font-size:min(var(--t-chap),3.84vw)}
+}
+@media screen {.tg-home #main #proof .tge__pv {white-space:nowrap}}
+@media screen and (min-width:940px) and (max-width:990px) {.tg-home #main .v-find .tg27-sch dd a {padding-inline:8px}}
+
+/* 뒤에 온 넓은 규칙에 져서 크기가 뒤바뀐 글을 활자 단계표의 제자리로 돌린다 */
+.tg-home.tg-home #main .c8-care .c8-care__k {font-size:var(--t-sec);line-height:1.3;letter-spacing:-.035em}
+.tg-home.tg-home #main .tg-story__close .tg-story__decl {font-size:var(--t-sub);line-height:1.4;letter-spacing:-.025em}
+.tg-home.tg-home #main .tg-story__quote blockquote p {font-size:var(--t-item);line-height:1.5;letter-spacing:-.02em}
+.tg-home.tg-home #main .tg-director__b .tg-director__sub~p+p:not(.tg-claim-note) {font-size:var(--t-item);line-height:1.5;letter-spacing:-.025em}
+.tg-home.tg-home #main .tg-director__b .tg-claim-note {font-size:var(--b-n);line-height:1.7}
+.tg-home.tg-home #main .fx-sum .fx-cap {font-size:var(--b-s);line-height:1.65;letter-spacing:normal}
+@media screen and (min-width:1200px) {.tg-home #main .v-find .tg27-sch dd a {padding-inline:12px}}
+
+/* 옆으로 미는 메뉴 줄: 더 있는 쪽 끝에만 옅은 그늘을 둔다(표지는 스크립트가 붙이고 끝에 닿으면 뗀다) */
+@media screen and (max-width:1023px) {
+  html body .site-nav {--more:#2365bc38}
+  html body .site-nav.has-r {box-shadow:inset -26px 0 18px -16px var(--more)}
+  html body .site-nav.has-l {box-shadow:inset 26px 0 18px -16px var(--more)}
+  html body .site-nav.has-l.has-r {box-shadow:inset 26px 0 18px -16px var(--more),inset -26px 0 18px -16px var(--more)}
+}
+/* 성적 띠: 글이 위로 치우치지 않게 */
+@media screen and (min-width:1400px) {.tg-home #main .tg-hero .v-flags .tgr-flag {min-height:82px}}
+@media screen and (min-width:701px) and (max-width:1023px) {.tg-home #main .tg-hero .v-flags .tgr-flag>* {translate:0 -1.5px}}
+
+/* 토론 3회차 ① 전국 비율은 근거이고 학생의 성취가 주인공이다: 제목을 한 단계 올리고 비율을 한 단계 내린다 */
+.tg-home.tg-home #main #proof :is(.tge__c--b,.tge__c--c) .tge__t {font-size:var(--t-sec);line-height:1.3;letter-spacing:-.03em}
+@media screen and (min-width:1024px) and (max-width:1439px) {.tg-home.tg-home #main #proof :is(.tge__c--b,.tge__c--c) .tge__t {font-size:2.6vw}}
+.tg-home.tg-home #main #proof .tge__pct .tge__pv {font-size:var(--n-2)}
+/* 토론 3회차 ② 첫 화면: 맨 위 띠를 줄이고, 글의 위아래 빈자리를 맞춘다(후기 단추는 내려가지 않는다) */
+@media screen and (min-width:1024px) {
+  html body .institute-ribbon .v-fx {min-height:30px}
+  .tg-home.tg-home .tg-hero {margin-top:-93px}
+  .tg-home.tg-home .tg-hero>.v-pg {top:93px}
+}
+@media screen and (min-width:1024px) and (max-width:1199px) {
+  .tg-home.tg-home .tg-hero {--ph:548px}
+  .tg-home.tg-home .tg-hero>.tg-hero__inner {padding-top:113px}
+}
+@media screen and (min-width:1200px) and (max-width:1399px) {
+  .tg-home.tg-home .tg-hero>.tg-hero__inner {padding-top:118px}
+}
+/* 글자를 키워 보는 휴대폰에서 만점 숫자가 화면을 밀지 않게 단위만 다음 줄로 보낸다 */
+@media screen and (max-width:700px) {#main #suneung-results .tge__100 {flex-wrap:wrap}}
+/* 기적: 사진 옆 설명이 석 줄이 되어 칸 바닥에 붙던 폭에서 너비를 푼다 */
+@media screen and (min-width:1001px) and (max-width:1279px) {.tg-home.tg-home #main #miracle-numbers .tg-mira__sub {max-width:calc(100vw - var(--pw) - var(--gut) - 24px)}}
+/* 첫 화면의 큰 단추: 폭이 좁은 태블릿·작은 노트북에서 좌우 여백을 확보한다 */
+@media screen and (min-width:701px) {.tg-home.tg-home #main .tg-hero .tg-hero__cta .story-shortcut {font-size:clamp(20px,1.53vw,var(--action-l));padding-inline:16px}}
+/* 글과 화살표가 붙던 단추 */
+.tg-home :is(.tge__btn,.tg-more-btn) {gap:.3em}
