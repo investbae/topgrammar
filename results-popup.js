@@ -220,7 +220,7 @@
   var START = new Date('2026-11-06T00:00:00+09:00').getTime();
   var UNTIL = Infinity;   // 자동 종료 없음 — 2026-11-30 박사님 «따로 이야기 하기 전까지 계속해서 뜨게». 끝낼 때만 날짜를 다시 넣는다
   var KEY = 'tg_pop_2026_2final';   // 중간고사 팝업을 닫아 둔 사람에게도 한 번 뜨게 새 열쇠
-  var P100 = '15', OVER90 = '45', GRADE1 = '4';
+  var P100 = '18', OVER90 = '48', GRADE1 = '13~15';
   var now = Date.now();
   if (now < START || now >= UNTIL) return;
   var HASH = /^#(proof|exam-results|suneung-results|final-results|student-stories|review-[a-z0-9]+|student-case-[a-z0-9]+)$/;
@@ -317,10 +317,10 @@
         '</div>' +
         '<div class="tgp__stats">' +
           '<div class="tgp__stat"><span>영어 90점 이상</span><b>' + OVER90 + '<small>명</small></b><em>100점 ' + P100 + '명 포함</em></div>' +
-          '<div class="tgp__stat"><span>영어 1등급</span><b>' + GRADE1 + '<small>명</small></b><em>이번 시험 기준</em></div>' +
+          '<div class="tgp__stat"><span>고등부 1등급</span><b>' + GRADE1 + '<small>명</small></b><em>이번 시험 기준</em></div>' +
         '</div>' +
         '<div class="tgp__body">' +
-          '<p class="tgp__lead" id="tgp-lead">중1부터 고2까지 13개 학교, <br>학생 49명의 성적을 실었습니다.</p>' +
+          '<p class="tgp__lead" id="tgp-lead">중1부터 고2까지 13개 학교, <br>학생 53명의 성적을 실었습니다.</p>' +
           '<a class="tgp__cta" href="' + href + '" data-go><span>학교별 결과 보기</span> <i aria-hidden="true">→</i></a>' +
           '<p class="tgp__fine">본원 수강생의 성적을 자체 집계한 결과입니다.</p>' +
         '</div>' +

@@ -1,6 +1,6 @@
 /* Service Worker - TopGrammar PWA */
-var CACHE_NAME = 'tg-v79-bright-202612311500';
-var HOME_BUILD = '20261231-bright-3';
+var CACHE_NAME = 'tg-v80-results-202701010005';
+var HOME_BUILD = '20270101-results-1';
 
 self.addEventListener('message', function (event) {
   if (event.data && event.data.type === 'TG_GET_BUILD' && event.ports[0]) {
@@ -57,11 +57,11 @@ function refreshOldHomepages() {
 }
 
 var STATIC_ASSETS = [
-  "/css/bright.css?v=202612311500",
+  "/css/bright.css?v=202701010005",
   "/css/bright-sub.css?v=202612311500",
   "/css/public-navigation.css?v=202612301200",
   "/js/public-navigation.js?v=20261228-1",
-  "/css/admissions-2027.css?v=202612301200",
+  "/css/admissions-2027.css?v=202701010005",
   "/js/admissions-2027.js?v=202612301200",
   "/",
   "/index.html",
@@ -148,7 +148,7 @@ var STATIC_ASSETS = [
   "/images/logo-icon.svg",
   "/images/\uae40\uc815\uc774 \uc6d0\uc7a5\ub2d8 \uc0ac\uc9c4.jpeg",
   "/manifest.json",
-  "/results-popup.js?v=202612301200",
+  "/results-popup.js?v=202701010005",
   "/suneung-popup.js?v=202612301200"
 ];
 /* 폰트(Pretendard CDN)는 precache에서 제외 — addAll은 원자적이라 CDN 일시 불통 시

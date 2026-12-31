@@ -699,8 +699,6 @@ html body .site-footer a {font-size:var(--action-s)}
  #main .sh-h>.sh-k {display:grid;grid-area:auto;order:1;gap:2px}
  #main .sh .sh-k2 {display:none}
  #main .sh .sh-b .c b {font-size:clamp(10px,3vw,13px);letter-spacing:-.07em}
- #main #final-results .fx-g45 {display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:3px}
- #main #final-results .fx-g45 i:nth-child(n) {grid-area:auto;height:clamp(16px,5vw,24px)}
 }
 }
 @media screen {
@@ -843,3 +841,17 @@ html body .site-footer a {font-size:var(--action-s)}
 @media screen and (max-width:699px) {#main .sh-g {--yl:minmax(41px,max-content)}#main .sh-y {padding-right:5px}}
 /* 바닥글 마지막 줄: 저작권 글과 링크의 높이를 맞춘다 */
 html body .site-footer .site-footer__bottom {align-items:center}
+/* 90점 이상 48명: 한 줄 열두 칸씩 네 줄, 여섯 칸마다 사이를 둔다(100점 18명 = 한 줄 반). 인원이 바뀌면 여기와 index.html 의 칸 수를 함께 고친다 */
+#main #final-results .fx-g45 {grid-template-columns:repeat(6,minmax(0,1fr)) var(--bk,7px) repeat(6,minmax(0,1fr))}
+#main #final-results .fx-g45 i:nth-child(n) {grid-area:auto;height:clamp(40px,3.55vw,51px)}
+#main #final-results .fx-g45 i:nth-child(12n+7) {grid-column:8}
+@media (max-width:700px) {
+ #main #final-results .fx-g45 {display:grid;grid-template-columns:repeat(6,minmax(0,1fr)) 3px repeat(6,minmax(0,1fr));gap:3px}
+ #main #final-results .fx-g45 i:nth-child(n) {height:clamp(16px,5vw,24px)}
+}
+/* 축하 글이 «여섯 학생의»로 길어져 1024~1279 폭에서 살구색 판 끝에 붙거나(1024) 글자를 키우면 넘치므로 판을 37%에서 39%로 넓힌다 */
+@media (min-width:1024px) and (max-width:1279px) {#admissions-2027 {background:linear-gradient(90deg,var(--a-apricot) 39%,#fff 39%)}}
+@media (min-width:1280px) {#admissions-2027 .admissions__content>:not(.admissions__list) {padding-right:calc(var(--gut,60px) + 20px)}}
+/* 새 안내 글의 마지막 줄에 «있습니다.»만 남지 않게 줄을 고르게 나눈다 */
+#main #final-results :is(.fx-cap,.fx-how2) {text-wrap:balance}
+#main #final-results .fx-how2 {display:block}
