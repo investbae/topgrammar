@@ -518,9 +518,10 @@ body main .legal-doc h2 {text-wrap:pretty!important}
 body.p-about .resume-item .c8-pt {display:inline-block;white-space:nowrap}
 /* 빠른 안내 마지막 칸: 태블릿에서 단추가 바닥 선에 붙지 않게 위와 같은 여백을 둔다 */
 @media screen and (min-width:701px) and (max-width:1023px) {body.tg27 main .tgl-final.g-b.g-b.g-b {padding-bottom:48px}}
-/* 열 번의 수능: 글 자리는 그대로 두고 칠한 칸만 좌우로 넓힌다 */
-body.p-s3 .ls-sec .sn-yr .is-now {margin-inline:-6px;padding-inline:6px}
-@media screen and (min-width:1024px) {body.p-s3 .ls-sec .sn-yr .is-now {margin-inline:-10px;padding-inline:10px}}
+/* 열 번의 수능: 칠한 칸은 왼쪽으로만 넓혀 오른쪽 끝선을 넘지 않게 하고, 글은 칸 안으로 들인다 */
+body.p-s3 .ls-sec .sn-yr .is-now {margin-inline:-6px 0;padding-inline:6px}
+@media screen and (min-width:1024px) {body.p-s3 .ls-sec .sn-yr .is-now {margin-inline:-10px 0;padding-inline:8px;column-gap:4px}}
+@media screen and (max-width:349px) {body.p-s3 .ls-sec .sn-yr .is-now {margin-inline:-12px 0;padding-inline:5px;column-gap:3px}}
 /* 표: 줄은 얇은 선으로만 나누고, 색이 있는 머리 칸은 첫 칸 글을 안으로 들인다 */
 body.tg27 main .ls-fees tr>:first-child {padding-inline-start:12px}
 @media screen and (max-width:700px) {body.tg27 main .ls-fees tr>:first-child {padding-inline-start:8px}}
@@ -557,3 +558,11 @@ body.p-about #teachers p.t-s.t-sub {margin-block:6px 8px}
 @media screen and (min-width:769px) and (max-width:1023px) {body:has(.reg-form) .site-footer .site-footer__grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}body:has(.reg-form) .site-footer .site-footer__grid>:is(:first-child,:last-child) {grid-column:1/-1}}
 @media screen and (max-width:700px) {body:has(.reg-form) .site-footer .tgf-note {text-wrap:balance}}
 body:has(.reg-form) .site-header::after {content:none}
+/* 개인정보처리방침·이용약관 목차: 세로가 짧은 태블릿·작은 노트북에서도 한 번에 다 보이게 한다 */
+@media screen and (min-width:1024px) and (max-width:1199px) {body.tg27 .legal-toc .legal-toc__list a {min-height:0;padding-block:8px;font-size:15px;line-height:1.5;letter-spacing:-.015em}}
+/* 수강료 칸의 전화: 두 번호가 위아래로 벌어지던 폭에서는 «전화 직통» 아래 한 줄로 모은다 */
+@media screen and (max-width:1023px) {body .pricing-card .t-xs>bdi:has(>a[href^='tel:'])::before {content:"\a";white-space:pre}}
+/* 원장 소개의 딱지: 이 쪽의 붉은 집안 바탕으로 */
+body.p-about .tg-dir-lead .tg-dir-lead__k {background:var(--a-apricot)}
+/* 상담신청 끝의 두 안내를 띄운다 */
+body.p-payment .tg-pn+.t-s {margin-top:12px}

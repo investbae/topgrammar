@@ -837,3 +837,9 @@ html body .site-footer a {font-size:var(--action-s)}
 @media screen and (min-width:701px) {.tg-home.tg-home #main .tg-hero .tg-hero__cta .story-shortcut {font-size:clamp(20px,1.53vw,var(--action-l));padding-inline:16px}}
 /* 글과 화살표가 붙던 단추 */
 .tg-home :is(.tge__btn,.tg-more-btn) {gap:.3em}
+/* 구획 차례 줄: 글자를 크게 키운 휴대폰에서 이름끼리 맞붙지 않게 좌우를 띄운다(넘치면 옆으로 민다) */
+@media screen and (min-width:350px) and (max-width:1023px) {#main .academy-nav__row>a {padding-inline:4px}}
+/* 3점 문항 도표: 글자를 키우면 연도 칸도 함께 넓어진다 */
+@media screen and (max-width:699px) {#main .sh-g {--yl:minmax(41px,max-content)}#main .sh-y {padding-right:5px}}
+/* 바닥글 마지막 줄: 저작권 글과 링크의 높이를 맞춘다 */
+html body .site-footer .site-footer__bottom {align-items:center}
