@@ -1,6 +1,6 @@
 /* Service Worker - TopGrammar PWA */
-var CACHE_NAME = 'tg-v80-results-202701010005';
-var HOME_BUILD = '20270101-results-1';
+var CACHE_NAME = 'tg-v81-results-202701010140';
+var HOME_BUILD = '20270101-results-2';
 
 self.addEventListener('message', function (event) {
   if (event.data && event.data.type === 'TG_GET_BUILD' && event.ports[0]) {
@@ -61,7 +61,7 @@ var STATIC_ASSETS = [
   "/css/bright-sub.css?v=202612311500",
   "/css/public-navigation.css?v=202612301200",
   "/js/public-navigation.js?v=20261228-1",
-  "/css/admissions-2027.css?v=202701010005",
+  "/css/admissions-2027.css?v=202701010140",
   "/js/admissions-2027.js?v=202612301200",
   "/",
   "/index.html",
