@@ -25,6 +25,8 @@ body.tg27,body.tg27.win {
 }
 body ::selection {background:#cbdfff;color:var(--ink)}
 body :focus-visible {outline:3px solid var(--a-link);outline-offset:3px}
+/* 팝업 카드는 누르는 것이 아니라 스크립트가 초점을 옮겨 두는 틀이므로 테두리를 두르지 않는다(안의 단추에는 그대로 있다) */
+body :is(.tgs__card,.tgp__card):focus-visible {outline:none}
 body :is(button,summary,a) {touch-action:manipulation}
 
 /* 공통 메뉴의 현재 칸이 없는 지점·등록 쪽과 레벨테스트만 보완한다. */
