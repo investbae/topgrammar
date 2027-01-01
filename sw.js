@@ -1,6 +1,6 @@
 /* Service Worker - TopGrammar PWA */
-var CACHE_NAME = 'tg-v84-site-202701011500';
-var HOME_BUILD = '20270101-site-3';
+var CACHE_NAME = 'tg-v85-site-202701011600';
+var HOME_BUILD = '20270101-site-4';
 
 self.addEventListener('message', function (event) {
   if (event.data && event.data.type === 'TG_GET_BUILD' && event.ports[0]) {
@@ -58,9 +58,9 @@ function refreshOldHomepages() {
 
 var STATIC_ASSETS = [
   "/css/bright.css?v=202701010005",
-  "/css/bright-sub.css?v=202701011500",
+  "/css/bright-sub.css?v=202701011600",
   "/css/public-navigation.css?v=202612301200",
-  "/js/public-navigation.js?v=202701011500",
+  "/js/public-navigation.js?v=202701011600",
   "/css/admissions-2027.css?v=202701010140",
   "/js/admissions-2027.js?v=202612301200",
   "/",
@@ -81,10 +81,10 @@ var STATIC_ASSETS = [
   "/suneung.html",
   "/suneung-2027.html",
   "/terms.html",
-  "/css/tg29-fonts.css?v=202701011500",
-  "/css/shell29.css?v=202701011500",
-  "/css/home29.css?v=202701011500",
-  "/css/sub29.css?v=202701011500",
+  "/css/tg29-fonts.css?v=202701011600",
+  "/css/shell29.css?v=202701011600",
+  "/css/home29.css?v=202701011600",
+  "/css/sub29.css?v=202701011600",
   "/css/sn31.css?v=202612281310",
   "/js/sn31.js?v=202612281310",
   "/js/go31.js?v=202612281310",

@@ -20,3 +20,4 @@
 @media (max-width:860px){.kw__top{grid-template-columns:minmax(0,1fr)}.kw-mix{justify-self:center}}
 @media (max-width:700px){.kw-li{grid-template-columns:minmax(0,1fr);border-radius:var(--r2)}.kw-li li{grid-template-columns:25px minmax(0,1fr);column-gap:9px;padding:18px 20px 18px}.kw-li .hi{width:25px;height:25px}.kw-k{font-size:21px}.kw-t{margin-top:6px;font-size:16px;line-height:1.65}
 .kw__top{gap:26px}.kw-li{margin-top:24px}.kw-c{gap:9px;padding:16px 8px 13px}.kw-c svg{width:82px}.kw-c b{font-size:16px}.kw-c--g{padding-right:18px}.kw-c--p{padding-left:18px}.kw-c--t{margin:0 -10px;padding:24px 10px 19px;border-radius:16px}.kw-c--t svg{width:98px}.kw-c--t b{font-size:19.5px}}
+.admissions-dialog h2:focus-visible{border-radius:0}
