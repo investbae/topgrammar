@@ -1,3 +1,9 @@
+Fonts "TG Sans", "TG Text", "TG Display" and "TG Serif" (files tgw1-a.woff2, tgw1-b.woff2) are subsets of Wanted Sans 1.003,
+a modified version distributed under the SIL Open Font License 1.1 below.
+
+Copyright 2024 The Wanted Sans Project Authors (https://github.com/wanteddev/wanted-sans)
+
+Earlier files kept in this folder (tg27-*, tg28-*, tgs7*):
 Fonts "TG Display" (subset of Paperlogy, https://freesentation.blog/paperlogyfont) and "TG Text" (subset of Pretendard 1.3.9) are modified versions distributed under the SIL Open Font License 1.1 below.
 
 Copyright (c) 2021, Kil Hyung-jin (https://github.com/orioncactus/pretendard),

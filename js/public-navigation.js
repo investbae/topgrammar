@@ -19,5 +19,5 @@
   addEventListener('scroll',function(){if(!busy){busy=true;requestAnimationFrame(track);}},{passive:true});addEventListener('hashchange',track);addEventListener('load',track);track();
  }
  var active=nav.querySelector('[aria-current]');
- if(active&&nav.scrollWidth>nav.clientWidth){var r=active.getBoundingClientRect(),n=nav.getBoundingClientRect();nav.scrollLeft+=r.left-n.left-16;}
+ if(active&&nav.scrollWidth>nav.clientWidth&&!document.querySelector('script[src*="js/tg27.js"]')){var r=active.getBoundingClientRect(),n=nav.getBoundingClientRect();nav.scrollLeft+=r.left-n.left-16;}
 })();

@@ -1,6 +1,6 @@
 /* Service Worker - TopGrammar PWA */
-var CACHE_NAME = 'tg-v81-results-202701010140';
-var HOME_BUILD = '20270101-results-2';
+var CACHE_NAME = 'tg-v82-site-202701010900';
+var HOME_BUILD = '20270101-site-1';
 
 self.addEventListener('message', function (event) {
   if (event.data && event.data.type === 'TG_GET_BUILD' && event.ports[0]) {
@@ -58,9 +58,9 @@ function refreshOldHomepages() {
 
 var STATIC_ASSETS = [
   "/css/bright.css?v=202701010005",
-  "/css/bright-sub.css?v=202612311500",
+  "/css/bright-sub.css?v=202701010900",
   "/css/public-navigation.css?v=202612301200",
-  "/js/public-navigation.js?v=20261228-1",
+  "/js/public-navigation.js?v=202701010900",
   "/css/admissions-2027.css?v=202701010140",
   "/js/admissions-2027.js?v=202612301200",
   "/",
@@ -81,7 +81,10 @@ var STATIC_ASSETS = [
   "/suneung.html",
   "/suneung-2027.html",
   "/terms.html",
-  "/css/tg27-fonts.css?v=202612281310",
+  "/css/tg29-fonts.css?v=202701010900",
+  "/css/shell29.css?v=202701010900",
+  "/css/home29.css?v=202701010900",
+  "/css/sub29.css?v=202701010900",
   "/css/sn31.css?v=202612281310",
   "/js/sn31.js?v=202612281310",
   "/js/go31.js?v=202612281310",
@@ -96,10 +99,15 @@ var STATIC_ASSETS = [
   "/js/tg27.js?v=202612281310",
   "/site-analytics.js?v=54",
   "/visible-nav.js?v=55",
-  "/fonts/tg27-t4a.woff2",
-  "/fonts/tg27-t7a.woff2",
-  "/fonts/tg27-t8a.woff2",
-  "/fonts/tg28-da.woff2",
+  "/fonts/tgw1-a.woff2",
+  "/fonts/tgw1-b.woff2",
+  "/images/home/room-960.webp",
+  "/images/home/room-1600.webp",
+  "/images/home/sign-960.webp",
+  "/images/home/sign-1600.webp",
+  "/images/home/book-960.webp",
+  "/images/home/wall-960.webp",
+  "/images/home/wall-1600.webp",
   "/images/campus/haengsin/KakaoTalk_20260307_104458231.jpg",
   "/images/campus/haengsin/KakaoTalk_20260307_104458231_01.jpg",
   "/images/campus/haengsin/KakaoTalk_20260307_104458231_02.jpg",
