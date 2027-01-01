@@ -62,7 +62,11 @@
   function hide() { if (dialog.open) dialog.close(); }
   close.addEventListener('click', hide);
   footer.querySelector('[data-close]').addEventListener('click', hide);
-  footer.querySelector('[data-hide]').addEventListener('click', function () { try { localStorage.setItem(key, today()); } catch (e) {} var s = window.__tgPopSet; if (s) s.list.forEach(function (p) { if (p.closed) p.closed('day'); }); hide(); });
+  footer.querySelector('[data-hide]').addEventListener('click', function () { try { localStorage.setItem(key, today()); } catch (e) {} var s = window.__tgPopSet; if (s) s.list.forEach(function (p) { if (p.closed) p.closed('day'); }); else restToday(); hide(); });
+  function restToday() {                             // # 주소로 들어와 묶음이 없을 때도 수능·기말 팝업을 오늘 자정까지 함께 쉰다(이름은 두 팝업 파일의 KEY)
+    var t = new Date(); t.setHours(24, 0, 0, 0); t = t.getTime();
+    ['tg_pop_2027_suneung', 'tg_pop_2026_2final'].forEach(function (k) { try { if (t > +(localStorage.getItem(k + '_rest') || 0)) localStorage.setItem(k + '_rest', String(t)); } catch (e) {} });
+  }
   footer.querySelector('a').addEventListener('click', function (e) { e.preventDefault(); goToBody = true; hide(); });
   dialog.addEventListener('cancel', function (e) { e.preventDefault(); hide(); });
   dialog.addEventListener('click', function (e) { if (e.target !== dialog) return; var r = dialog.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) hide(); });
