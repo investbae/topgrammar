@@ -1,6 +1,6 @@
 /* Service Worker - TopGrammar PWA */
-var CACHE_NAME = 'tg-v85-site-202701011600';
-var HOME_BUILD = '20270101-site-4';
+var CACHE_NAME = 'tg-v86-site-202701012200';
+var HOME_BUILD = '20270101-site-5';
 
 self.addEventListener('message', function (event) {
   if (event.data && event.data.type === 'TG_GET_BUILD' && event.ports[0]) {
@@ -58,11 +58,11 @@ function refreshOldHomepages() {
 
 var STATIC_ASSETS = [
   "/css/bright.css?v=202701010005",
-  "/css/bright-sub.css?v=202701011600",
+  "/css/bright-sub.css?v=202701012200",
   "/css/public-navigation.css?v=202612301200",
-  "/js/public-navigation.js?v=202701011600",
+  "/js/public-navigation.js?v=202701012200",
   "/css/admissions-2027.css?v=202701010140",
-  "/js/admissions-2027.js?v=202612301200",
+  "/js/admissions-2027.js?v=202701012200",
   "/",
   "/index.html",
   "/404.html",
@@ -81,10 +81,10 @@ var STATIC_ASSETS = [
   "/suneung.html",
   "/suneung-2027.html",
   "/terms.html",
-  "/css/tg29-fonts.css?v=202701011600",
-  "/css/shell29.css?v=202701011600",
-  "/css/home29.css?v=202701011600",
-  "/css/sub29.css?v=202701011600",
+  "/css/tg29-fonts.css?v=202701012200",
+  "/css/shell29.css?v=202701012200",
+  "/css/home29.css?v=202701012200",
+  "/css/sub29.css?v=202701012200",
   "/css/sn31.css?v=202612281310",
   "/js/sn31.js?v=202612281310",
   "/js/go31.js?v=202612281310",
@@ -156,8 +156,8 @@ var STATIC_ASSETS = [
   "/images/logo-icon.svg",
   "/images/\uae40\uc815\uc774 \uc6d0\uc7a5\ub2d8 \uc0ac\uc9c4.jpeg",
   "/manifest.json",
-  "/results-popup.js?v=202701010005",
-  "/suneung-popup.js?v=202612301200"
+  "/results-popup.js?v=202701012200",
+  "/suneung-popup.js?v=202701012200"
 ];
 /* 폰트(Pretendard CDN)는 precache에서 제외 — addAll은 원자적이라 CDN 일시 불통 시
    SW 설치 전체가 실패함. 폰트는 아래 fetch 핸들러의 런타임 cache-first로 처리한다. */

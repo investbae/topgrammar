@@ -2,6 +2,7 @@
    apply.py 가 같은 코드를 suneung-popup.js·results-popup.js 맨 앞에 넣고, 먼저 실행된 쪽이 정의한다.
    넓은 PC(폭 1240px·높이 600px 이상): 두 카드를 한 겹 위에 나란히 · 폭 1239px 이하(휴대폰·접는 폰·태블릿): 두 카드를 작게 줄여 한 겹에 함께(휴대폰 세로=위아래 · 가로·넓은 화면=옆으로 · 2026-11-30 박사님 «스마트폰용홈페이지도 팝업창 2개가 보이게»).
    작은 띠(구글 검색에서 온 휴대폰·검색 로봇)도 둘을 함께 띄운다. 차례로 뜨는 것은 낮은 PC 창(폭 1240px 이상·높이 600px 미만)뿐이고, 한쪽이 쉬는 중이면 남은 한 장만 종전 모양으로 뜬다.
+   첫 쪽에서는 합격 팝업까지 셋을 한 겹에 함께 띄운다(2027-01-01 · js/admissions-2027.js 의 window.__tgPopSet 가 카드를 짠다 · 창 높이·들어온 길과 무관).
    Esc·바깥 어두운 곳·아래로 끌기 = «팝업 그만»: 나란히면 둘 다 닫고, 차례면 남은 소식을 작은 띠로 돌린다(R1 GPT 4 · 어디서나 같은 뜻).
    어둡게 덮기·뒤 화면 잠금(inert·스크롤)·키보드(Tab 순환·Esc)·초점 복귀는 여기 한 곳에서만 한다. */
 (function () {
@@ -9,7 +10,7 @@
   if (window.__tgPopMgr) return;
   var mq = function (q) { return !!(window.matchMedia && matchMedia(q).matches); };
   var reduce = mq('(prefers-reduced-motion: reduce)');
-  var Q = [], open = [], layer = null, held = false, inerted = [], prevOv = '', prevPr = '', back = null, started = false;
+  var Q = [], open = [], layer = null, set = null, held = false, inerted = [], prevOv = '', prevPr = '', back = null, started = false;
   var CSS = '.tgpair{position:fixed;inset:0;z-index:10000;display:grid;grid-auto-flow:column;grid-auto-columns:auto;justify-content:center;align-content:center;align-items:stretch;gap:24px;padding:24px;overflow:auto;font-family:inherit}' +
     '.tgpair__dim{position:fixed;inset:0;background:rgba(18,34,74,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;transition:opacity .3s ease}' +
     '.tgpair.is-on .tgpair__dim{opacity:1}' +
@@ -37,7 +38,7 @@
   function together() { return mq('(min-width: 1240px) and (min-height: 600px)') || mq('(max-width: 1239px)'); }
   function focusEl(el) { try { el.focus({ preventScroll: true }); } catch (e) {} }
   var INERT = 'inert' in HTMLElement.prototype;      // 미지원(옛 iOS·안드로이드): aria-hidden 과 초점 되돌리기로 대신한다
-  function onFocus(e) { if (held && open.length && !open.some(function (o) { return o.card.contains(e.target); })) focusEl(open[0].card); }
+  function onFocus(e) { if (held && open.length && !(set && set.bar.contains(e.target)) && !open.some(function (o) { return o.card.contains(e.target); })) focusEl(open[0].card); }
   function hold() {                                  // 첫 카드가 열릴 때 한 번 — 차례로 다음 카드가 이어지는 동안은 풀지 않는다
     if (held) return;
     held = true; back = document.activeElement;
@@ -71,6 +72,7 @@
     if (e.key !== 'Tab' || !open.length) return;
     var f = [];
     open.forEach(function (o) { Array.prototype.push.apply(f, o.card.querySelectorAll('a[href],button')); });
+    if (set) Array.prototype.push.apply(f, set.bar.querySelectorAll('button'));
     if (!f.length) return;
     var first = f[0], last = f[f.length - 1], a = document.activeElement;
     var inside = f.indexOf(a) >= 0 || open.some(function (o) { return o.card === a; });
@@ -78,9 +80,11 @@
     else if (!e.shiftKey && (a === last || !inside)) { e.preventDefault(); first.focus(); }
   }
   function show(p, paired) {
-    var root = p.make(), card = root.querySelector(p.card);
+    var root = p.make(), three = paired && set;
+    if (three) set.skin(p, root);
+    var card = root.querySelector(three ? '.t3__card' : p.card);
     root.setAttribute('data-tgpop', p.id);
-    if (paired) { root.classList.add('is-paired'); card.setAttribute('role', 'group'); card.removeAttribute('aria-modal'); layer.appendChild(root); }
+    if (paired) { root.classList.add('is-paired'); card.setAttribute('role', 'group'); card.removeAttribute('aria-modal'); (three ? set.box : layer).appendChild(root); }
     else document.body.appendChild(root);
     var o = { p: p, root: root, card: card };
     open.push(o);
@@ -93,6 +97,7 @@
     var o = show(p, false);
     raf2(function () { if (open.indexOf(o) >= 0) focusEl(o.card); });
   }
+  function ids() { return open.map(function (o) { return o.p.id; }); }
   function openPair(list) {
     addCss();
     var L = layer = document.createElement('div');
@@ -100,10 +105,12 @@
     L.setAttribute('role', 'dialog'); L.setAttribute('aria-modal', 'true'); L.setAttribute('aria-label', '탑그래머 성적 소식');   // 하나를 닫아도 맞도록 개수를 넣지 않는다(R1 GPT 3)
     L.innerHTML = '<div class="tgpair__dim"></div>';
     L.firstChild.addEventListener('click', function () { closeAll('esc'); });
+    set = (window.__tgPopSet && list.some(function (p) { return p.id === 'admissions'; })) ? window.__tgPopSet : null;
+    if (set) set.dress(L, list);
     hold();
     document.body.appendChild(L);
     list.forEach(function (p) { show(p, true); });
-    fitPair();
+    if (set) set.mark(ids()); else fitPair();
     raf2(function () { if (layer === L) { L.classList.add('is-on'); if (open[0]) focusEl(open[0].card); } });
   }
   var tgW = null, ro = null, fitOn = false;
@@ -135,7 +142,7 @@
   function topIn(el, L) { var y = 0; while (el && el !== L) { y += el.offsetTop; el = el.offsetParent; } return y; }   // 움직임(transform)과 스크롤을 빼고 잰 자리
   function fitPair() {                               // 세로 휴대폰: 화면이 짧거나(540px 이하) 글자를 키워 둘째 제목이 첫 화면 밖이면 두 카드가 화면을 반씩 나눠 갖고 카드 안에서 스크롤(R2 GPT)
     var L = layer;
-    if (!L) return;
+    if (!L || set) return;
     if (!fitOn) {
       fitOn = true;
       window.addEventListener('resize', fitPair);
@@ -163,14 +170,14 @@
     o.card.style.transition = ''; o.card.style.transform = '';
     o.root.classList.remove('is-on');
     var r = o.root;
-    setTimeout(function () { if (r.parentNode) r.parentNode.removeChild(r); }, reduce ? 0 : 320);
+    setTimeout(function () { if (r.parentNode) r.parentNode.removeChild(r); if (set) set.mark(ids()); }, reduce ? 0 : 320);
     if (open.length) {                               // 나란히: 남은 카드에 초점(잠금은 유지)
       fitPair();
       var a = document.activeElement;
       if (!open.some(function (x) { return x.card.contains(a); })) focusEl(open[0].card);
       return;
     }
-    if (layer) { var L = layer; layer = null; L.classList.remove('is-on'); setTimeout(function () { if (L.parentNode) L.parentNode.removeChild(L); }, reduce ? 0 : 320); }
+    if (layer) { var L = layer; layer = null; set = null; L.classList.remove('is-on'); setTimeout(function () { if (L.parentNode) L.parentNode.removeChild(L); }, reduce ? 0 : 320); }
     if (mode === 'go') { Q.forEach(function (p) { if (p.seen) p.seen(); }); Q = []; unhold('go'); return; }
     var n = take();
     if (n && !n.mini && mode !== 'esc') { openOne(n); return; }   // 차례: 잠금을 쥔 채 다음 카드를 띄운다
@@ -182,6 +189,13 @@
     else if (open[0]) close(open[0].p.id, mode);
   }
   function run() {
+    var ad = Q.filter(function (p) { return p.id === 'admissions'; })[0];
+    if (ad) {                                        // 첫 쪽: 셋을 함께. 수능·기말이 없을 때만 합격 팝업 혼자
+      var all = Q.filter(function (p) { return p.ok(); }).sort(function (a, b) { return a.order - b.order; });
+      Q = [];
+      if (all.length > 1) openPair(all); else ad.solo();
+      return;
+    }
       if (document.querySelector('dialog[open]')) { run.w = 1; setTimeout(run, 500); return; }
       if (run.w) { run.w = 0; setTimeout(run, window.__tgAdmissionsShown ? 400 : 2000); return; }
     // 합격 팝업을 닫으면 두 팝업을 이어서 띄운다(2026-11-30 지시 그대로). 본문의 합격 소식을 보러 간 사람에게만 작은 띠로 둔다.
@@ -207,7 +221,7 @@
       focusEl(to);
     },
     openOne: function (p) { if ((p.live || p.ok)() && !open.some(function (o) { return o.p === p; })) openOne(p); },
-    close: close, closeAll: closeAll, next: next
+    close: close, closeAll: closeAll, next: next, now: run
   };
 })();
 /* 탑그래머 2027학년도 수능 영어 팝업 v1 — apply.py 가 학생 값·기간·CSS 를 채워 suneung-popup.js 로 낸다.
@@ -226,11 +240,16 @@
   if (HASH.test(location.hash)) return;
   function get(store, k) { try { return window[store].getItem(k); } catch (e) { return null; } }
   function set(store, k, v) { try { window[store].setItem(k, v); } catch (e) {} }
-  if (+(get('localStorage', KEY + '_hide') || 0) > now) return;
-  if (get('sessionStorage', KEY + '_seen')) return;
-  set('sessionStorage', KEY + '_t', '1');            // 저장이 안 되는 브라우저면 쪽마다 다시 뜨므로 자동 노출을 끈다
-  if (get('sessionStorage', KEY + '_t') !== '1') return;
-  try { sessionStorage.removeItem(KEY + '_t'); } catch (e) {}
+  var SET = !!(window.__tgPopSet && window.__tgPopSet.on);   // 첫 쪽에서 합격 팝업과 한 묶음으로 뜨는 때(2027-01-01) — 첫 쪽을 열 때마다 함께
+  // 쉬는 표지: 지금부터 누르는 것은 _rest 에 적고 어디서나 지킨다. 묶음이 생기기 전에 누른 것(_hide)은 다른 쪽에서만 지킨다.
+  function resting() { return Math.max(+(get('localStorage', KEY + '_rest') || 0), SET ? 0 : +(get('localStorage', KEY + '_hide') || 0)) > Date.now(); }
+  if (resting()) return;
+  if (!SET) {
+    if (get('sessionStorage', KEY + '_seen')) return;
+    set('sessionStorage', KEY + '_t', '1');            // 저장이 안 되는 브라우저면 쪽마다 다시 뜨므로 자동 노출을 끈다
+    if (get('sessionStorage', KEY + '_t') !== '1') return;
+    try { sessionStorage.removeItem(KEY + '_t'); } catch (e) {}
+  }
   var M = window.__tgPopMgr;
   if (!M) return;
   var mq = function (q) { return !!(window.matchMedia && matchMedia(q).matches); };
@@ -356,13 +375,14 @@
   }
   var P = {
     id: 'suneung', order: 1, mini: MINI, card: '.tgs__card',
-    fresh: function () { return !(+(get('localStorage', KEY + '_hide') || 0) > Date.now()) && !get('sessionStorage', KEY + '_seen'); },
+    fresh: function () { return !resting() && (SET || !get('sessionStorage', KEY + '_seen')); },
     ok: function () { return Date.now() < UNTIL && !HASH.test(location.hash); },   // 종료 직후 남은 띠의 «자세히»로 다시 열리지 않게(R3 GPT)
     make: function () { addCss(); var r = build(); if (!canKeep()) { var wk = r.querySelector('[data-week]'); if (wk) wk.parentNode.removeChild(wk); } return r; },
     opened: function (root, card, paired) { seen(); expire(function () { M.close('suneung', 'x'); }); if (mobile && !paired) swipe(card); },
     closed: function (mode) {                         // «7일간 보지 않기»는 이 팝업만 쉰다(2026-11-20 두 팝업 모두 띄우기로 교차 숨김 철회)
-      if (mode !== 'week') return;
-      var t = new Date(); t.setHours(24, 0, 0, 0); set('localStorage', KEY + '_hide', String(t.getTime() + 6 * 864e5));
+      if (mode !== 'week' && mode !== 'day') return;
+      var t = new Date(); t.setHours(24, 0, 0, 0); t = t.getTime() + (mode === 'week' ? 6 * 864e5 : 0);
+      if (t > +(get('localStorage', KEY + '_rest') || 0)) set('localStorage', KEY + '_rest', String(t));
     },
     live: function () { return Date.now() < UNTIL; },
     openMini: openMini, seen: seen

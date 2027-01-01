@@ -45,7 +45,7 @@
   footer.innerHTML = '<a href="#admissions-2027" class="admissions-dialog__go">본문에서 합격 소식 보기 <span aria-hidden="true">→</span></a><div><button type="button" data-hide>오늘 하루 보지 않기</button><button type="button" data-close>닫기</button></div>';
   dialog.appendChild(close); dialog.appendChild(copy); dialog.appendChild(footer);
   document.body.appendChild(dialog);
-  var key = 'tg-admissions-2027-hidden-day';
+  var key = 'tg-home-popups-hidden-day';
   function today() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
   var saved = null, origin = null, goToBody = false;
   function show(event) {
@@ -62,7 +62,7 @@
   function hide() { if (dialog.open) dialog.close(); }
   close.addEventListener('click', hide);
   footer.querySelector('[data-close]').addEventListener('click', hide);
-  footer.querySelector('[data-hide]').addEventListener('click', function () { try { localStorage.setItem(key, today()); } catch (e) {} hide(); });
+  footer.querySelector('[data-hide]').addEventListener('click', function () { try { localStorage.setItem(key, today()); } catch (e) {} var s = window.__tgPopSet; if (s) s.list.forEach(function (p) { if (p.closed) p.closed('day'); }); hide(); });
   footer.querySelector('a').addEventListener('click', function (e) { e.preventDefault(); goToBody = true; hide(); });
   dialog.addEventListener('cancel', function (e) { e.preventDefault(); hide(); });
   dialog.addEventListener('click', function (e) { if (e.target !== dialog) return; var r = dialog.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) hide(); });
@@ -82,5 +82,94 @@
   });
   reopen.hidden = false; reopen.addEventListener('click', show);
   var suppressed = false; try { suppressed = localStorage.getItem(key) === today(); } catch (e) {}
-  if (!suppressed && !window.location.hash) show();
+  if (suppressed || window.location.hash) return;
+
+  /* 첫 쪽을 열면 합격·수능·2학기 기말 팝업을 한 겹에 함께 띄운다(2027-01-01 운영자 요청).
+     셋은 한 묶음이라 «오늘 하루 보지 않기»와 «모두 닫기»는 아래에 하나씩만 둔다.
+     잠금·키보드·초점은 공용 관리자(window.__tgPopMgr)가 맡고, 여기서는 카드만 짠다.
+     수능·기말의 글과 숫자는 각 팝업 파일이 만든 것을 옮겨 담는다 — 두 곳에 적지 않는다. */
+  var NAME = { admissions: '합격 소식', suneung: '수능 소식', results: '기말고사 소식' };
+  function el(tag, cls, kids) { var e = document.createElement(tag); e.className = cls; (kids || []).forEach(function (k) { if (k) e.appendChild(k); }); return e; }
+  function as(node, cls) { if (node) node.className = cls; return node; }
+  function each(list, fn) { Array.prototype.forEach.call(list, fn); }
+  function lay(root, id, title, top, mid, end) {
+    var x = el('button', 't3__x'); x.type = 'button'; x.textContent = '×';
+    x.setAttribute('data-close', ''); x.setAttribute('aria-label', NAME[id] + ' 닫기');
+    var c = el('div', 't3__card', [x, el('div', 't3__top', top), el('div', 't3__mid', mid), el('div', 't3__end', end)]);
+    c.tabIndex = -1; c.setAttribute('aria-labelledby', title.id);
+    root.textContent = ''; root.className = 't3__cell t3--' + id; root.appendChild(c);
+  }
+  function makeAdmissions() {
+    var root = document.createElement('div'), c = source.cloneNode(true);
+    var q = function (s) { return c.querySelector('.admissions__' + s); };
+    var h = as(c.querySelector('h2'), 't3__title'), year = el('span', 't3__eyebrow');
+    year.textContent = h.firstChild.textContent.trim() + ' ';
+    h.id = 't3-admissions'; h.replaceChild(year, h.firstChild);
+    each(h.querySelectorAll('br'), function (b) { h.removeChild(b); });
+    var list = as(q('list'), 't3__list');
+    each(list.children, function (li) {
+      li.className = 't3__row'; as(li.querySelector('h3'), 't3__uni'); as(li.querySelector('.admissions__student'), 't3__who');
+      var m = as(li.querySelector('.admissions__major'), 't3__major'); if (m && m.getAttribute('aria-hidden')) li.removeChild(m);
+    });
+    var go = el('a', 't3__cta'); go.href = '#admissions-2027'; go.setAttribute('data-go', '');
+    go.innerHTML = '<span>본문에서 합격 소식 보기</span> <i aria-hidden="true">→</i>';
+    lay(root, 'admissions', h, [h, as(q('intro'), 't3__intro')], [list, as(q('note'), 't3__note')], [go, as(q('update'), 't3__fine')]);
+    root.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-close],[data-go]'), M = window.__tgPopMgr;
+      if (!b) return;
+      if (b.hasAttribute('data-close')) { M.close('admissions', 'x'); return; }
+      e.preventDefault(); M.closeAll('go');
+      section.scrollIntoView({behavior:'instant',block:'start'}); section.focus({preventScroll:true}); history.replaceState(null,'','#admissions-2027');
+    });
+    return root;
+  }
+  function skin(p, root) {                           // 수능·기말: 만들어진 글을 새 카드로 옮겨 담는다
+    if (p.id === 'admissions') return;
+    var n = p.id === 'suneung' ? '.tgs__' : '.tgp__', q = function (s) { return root.querySelector(n + s); };
+    each(root.querySelectorAll('br'), function (b) { b.parentNode.insertBefore(document.createTextNode(' '), b); });   // 좁은 칸에서는 줄바꿈을 빼고 이어 쓴다
+    var title = as(q('title'), 't3__title'), mid;
+    if (p.id === 'suneung') {
+      var ol = as(q('podium'), 't3__podium');
+      each(ol.children, function (li, i) {
+        var num = li.querySelector('.tgs__medal'), t = num.textContent.trim();
+        li.className = 't3__p t3__p--' + (i + 1); num.className = 't3__num'; num.textContent = t; num.setAttribute('aria-hidden', 'true');
+        each(li.querySelectorAll('.tgs__sr'), function (s) { s.className = 't3__sr'; }); as(li.querySelector('.tgs__mk'), 't3__mk'); as(li.querySelector('.tgs__who'), 't3__who');
+      });
+      mid = [ol, as(q('band'), 't3__band')];
+    } else {
+      var st = as(q('stats'), 't3__stats'); each(st.children, function (s) { s.className = 't3__stat'; });
+      mid = [st, as(q('lead'), 't3__lead')];
+    }
+    lay(root, p.id, title, [as(q('eyebrow'), 't3__eyebrow'), title], mid, [as(q('cta'), 't3__cta'), as(q('fine'), 't3__fine')]);
+  }
+  window.__tgPopSet = {
+    on: true, box: null, bar: null, list: [], skin: skin,
+    dress: function (L, list) {                      // 한 겹: 어두운 곳 · 카드 셋 · 아래 단추 줄
+      L.className = 't3'; L.firstChild.className = 't3__dim'; L.setAttribute('aria-label', '탑그래머 합격·성적 소식');
+      this.list = list; this.box = el('div', 't3__in'); this.bar = el('div', 't3__bar');
+      var from = null;                               // 글을 끌어 고르다 카드 밖에서 떼어도 닫히지 않게 — 누르기 시작한 곳도 본다
+      var keep = false; try { localStorage.setItem(key + '-t', '1'); keep = localStorage.getItem(key + '-t') === '1'; localStorage.removeItem(key + '-t'); } catch (e) {}
+      this.bar.innerHTML = (keep ? '<button type="button" data-day>오늘 하루 보지 않기</button>' : '') + '<button type="button">모두 닫기</button>';
+      this.box.addEventListener('pointerdown', function (e) { from = e.target; });
+      this.box.addEventListener('click', function (e) { if (e.target === e.currentTarget && from === e.currentTarget) window.__tgPopMgr.closeAll('esc'); });
+      this.bar.addEventListener('click', function (e) {
+        var b = e.target.closest('button'); if (!b) return;
+        if (b.hasAttribute('data-day')) list.forEach(function (p) { if (p.closed) p.closed('day'); });
+        window.__tgPopMgr.closeAll('x');
+      });
+      L.appendChild(this.box); L.appendChild(this.bar);
+    },
+    mark: function (ids) { this.box.setAttribute('data-has', ids.join(' ')); }   // 남은 카드에 맞춰 칸을 나눈다
+  };
+  document.addEventListener('DOMContentLoaded', function () {
+    var M = window.__tgPopMgr;
+    if (!M || !M.now) { show(); return; }
+    M.add({
+      id: 'admissions', order: 0, mini: false, card: '.t3__card', make: makeAdmissions, solo: show,
+      ok: function () { return true; }, fresh: function () { return true; }, live: function () { return true; },
+      opened: function () { window.__tgAdmissionsShown = true; },
+      closed: function (mode) { if (mode === 'day') { try { localStorage.setItem(key, today()); } catch (e) {} } }
+    });
+    M.now();
+  });
 })();
