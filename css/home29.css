@@ -221,3 +221,4 @@
 @media (max-width:339px){.t3 .t3__in{grid-template-columns:minmax(0,1fr)}.t3 .t3__cell{grid-column:1/-1}}
 @media (max-width:359px){.t3 .t3__list{grid-template-columns:1fr}.t3 .t3__row .t3__who{flex:none;margin-left:auto;font-size:12.5px}.t3 .t3__uni{font-size:16px}.t3 .t3__major{font-size:12px}}
 @media (prefers-reduced-motion:reduce){.t3,.t3 .t3__cell{transition:none}}
+@media (max-width:352px){.sn-home h2{font-size:28.5px}}
