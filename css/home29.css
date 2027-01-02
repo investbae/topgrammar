@@ -227,37 +227,50 @@
 @container (min-width:380px){.csz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.csz>div.csz-n{display:block;padding:15px 18px 14px}.csz-n+.csz-n{border-top:0!important;border-left:1px solid var(--ln)}.csz-n dd{margin-top:1px}.csz-n b{font-size:22px}.csz-r{grid-column:1/-1}.csz>div.csz-r{padding:12px 18px 13px}}
 @container (min-width:430px){.csz>div.csz-n{padding:16px 22px 15px}.csz>div.csz-r{display:flex;justify-content:space-between;gap:16px;padding:12px 22px}.csz-r dd{margin:0}}
 @media (min-width:861px){.c8-care{grid-template-columns:minmax(0,3fr) minmax(0,4fr)}}.c8-go{display:flex;flex-wrap:wrap;gap:0 26px}@media (max-width:700px){.c8-go{display:grid}}
-/* 2027-01-02 합격 명단: 대학 여섯 칸 아래에 고등학교 합격 두 명을 하늘빛 띠로. 이름표 칸이 위 첫 칸과 줄이 맞는다 */
+/* 2027-01-02 합격 명단: 대학 여섯 칸 아래에 고등학교 합격 세 명을 하늘빛 띠로. 이름표는 제목처럼 윗줄에, 세 명은 나란히 세 칸(글자를 키운 휴대폰에서는 셋째가 다음 줄로) */
 #admissions-2027 .admissions__board{border:1px solid #f0d8ce;border-radius:var(--r1);background:#fff;overflow:hidden;box-shadow:0 24px 46px -34px rgb(140 50 30/.4)}
 #admissions-2027 .admissions__board .admissions__list{margin:0;border:0;border-radius:0;box-shadow:none;background:none}
-#admissions-2027 .admissions__hs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);background:#e6f1ff;border-top:1px solid #c9def7}
-#admissions-2027 .admissions__hs .admissions__list{grid-template-columns:repeat(2,minmax(0,1fr))}
-#admissions-2027 .admissions__hs li{min-height:0;padding:29px 20px 27px 32px}
+#admissions-2027 .admissions__hs{background:#e6f1ff;border-top:1px solid #c9def7}
+#admissions-2027 .admissions__kind{font:700 18px/1.5 var(--F);letter-spacing:-.025em;color:#184f99}
+#admissions-2027 .admissions__hs li:nth-child(n){min-height:0;box-shadow:none}
 #admissions-2027 .admissions__hs li::before{content:none}
-#admissions-2027 .admissions__hs li:nth-child(n)::after{content:"";top:28px;bottom:28px;background:#c3d9f3}
+#admissions-2027 .admissions__hs li:nth-child(n)::after{background:#c3d9f3}
 #admissions-2027 .admissions__hs h3{margin-top:0}
-#admissions-2027 .admissions__hs .admissions__student{margin-top:0;padding-top:9px}
-#admissions-2027 .admissions__kind{align-self:start;padding:29px 12px 27px 32px;font:770 clamp(18px,15px + .55vw,23px)/calc(1.28*clamp(21px,17.9px + .8vw,29px)) var(--F);letter-spacing:-.035em;color:#184f99}
-#admissions-2027 .admissions__kind span{display:block;margin-top:9px;font-size:16px;font-weight:600;line-height:1.5;letter-spacing:-.02em}
+#admissions-2027 .admissions__hs .admissions__student{margin-top:0;padding-top:8px}
 #admissions-2027 .admissions__note b{font-weight:700;color:var(--ink)}
-@media (min-width:701px){#admissions-2027 .admissions__board>.admissions__list li{min-height:186px;padding-block:31px 27px}}
-@media (min-width:1024px){#admissions-2027 .admissions__content>.admissions__board{grid-area:1/2/7/3}}
+#admissions-2027 .admissions__board .admissions__student{white-space:normal;word-break:keep-all}
+#admissions-2027 .admissions__board .admissions__student strong{white-space:nowrap}
+@media (min-width:701px){#admissions-2027 .admissions__board>.admissions__list li{min-height:186px;padding-block:31px 27px}
+#admissions-2027 .admissions__kind{padding:25px 32px 0}
+#admissions-2027 .admissions__hs .admissions__list{grid-template-columns:repeat(3,minmax(0,1fr))}
+#admissions-2027 .admissions__hs li{padding:11px 20px 27px 32px}
+#admissions-2027 .admissions__hs li:nth-child(n)::after{content:"";top:15px;bottom:29px}
+#admissions-2027 .admissions__hs li:nth-child(3n+1)::after{content:none}}
+@media (min-width:1024px){#admissions-2027 .admissions__content>.admissions__board{grid-area:1/2/7/3}#admissions-2027 h2 em .tg30-nw{display:block}}
 @media (max-width:1023px){#admissions-2027 .admissions__board{margin-top:26px}}
-@media (max-width:700px){#admissions-2027 .admissions__board{margin-top:22px}#admissions-2027 .admissions__hs{display:block}#admissions-2027 .admissions__kind span{display:inline;margin:0;font-size:inherit;font-weight:inherit}#admissions-2027 .admissions__hs .admissions__student{padding-top:7px}
-#admissions-2027 .admissions__kind{padding:17px 20px 0;font-size:min(4.1vw,16px);line-height:1.4}
-#admissions-2027 .admissions__hs li{padding:7px 16px 19px 20px}
-#admissions-2027 .admissions__hs li:nth-child(n)::after{top:11px;bottom:20px}
-#admissions-2027 .admissions__hs li:nth-child(odd)::after{content:none}}
-@media (min-width:1024px){#admissions-2027 h2 em .tg30-nw{display:block}}
-/* 첫 쪽 팝업의 합격 명단(2027-01-02): 넓은 PC 는 대학 여섯을 두 칸씩 세 줄로 놓아 여덟 명이 들어가도 높이가 늘지 않게, 고등학교 둘은 하늘빛 칸 하나에 */
+@media (max-width:700px){#admissions-2027 .admissions__board{margin-top:22px}
+#admissions-2027 .admissions__kind{padding:18px 20px 0;font-size:min(4.35vw,17px)}
+#admissions-2027 .admissions__hs .admissions__list{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 11px;margin:10px 20px 0;padding:0 0 21px;clip-path:inset(-3px)}
+#admissions-2027 .admissions__hs .admissions__list::before,#admissions-2027 .admissions__hs .admissions__list::after{content:"";position:relative;left:6px;top:0;order:2;flex:none;align-self:stretch;width:1px;height:auto;margin:5px 0 4px -12px;background:#b9d2f0}
+#admissions-2027 .admissions__hs .admissions__list::after{order:4}
+#admissions-2027 .admissions__hs li:nth-child(n){order:6;flex:none;padding:0}
+#admissions-2027 .admissions__hs li:nth-child(1){order:1}#admissions-2027 .admissions__hs li:nth-child(2){order:3}#admissions-2027 .admissions__hs li:nth-child(3){order:5}
+#admissions-2027 .admissions__hs .admissions__student{padding-top:7px;line-height:1.3}
+#admissions-2027 .admissions__hs .admissions__student strong{display:block;margin:0;line-height:1.2}
+#admissions-2027 .admissions__hs li:nth-child(n)::after{content:none}}
+/* 첫 쪽 팝업의 합격 명단(2027-01-02): 넓은 PC 는 대학 여섯을 두 칸씩 세 줄로 놓아 높이가 늘지 않게, 고등학교 셋은 하늘빛 칸 하나에 — 이름표는 제목처럼 윗줄, 세 명은 나란히 세 칸(카드가 좁은 크기에서는 한 줄에 한 명) */
 .t3 .t3__board{flex:1 1 auto;display:flex;flex-direction:column}
 .t3 .t3--admissions .t3__note b{color:var(--a-ink)}
 .t3 .t3__who strong{margin-left:.12em}
-.t3 .t3__hs{flex:none;margin-top:10px;padding:9px 14px 11px;border-radius:12px;background:var(--a-sky)}
-.t3 .t3__kind{font-size:13.5px;font-weight:700;line-height:1.45;letter-spacing:-.03em;color:var(--a-link)}
-.t3 .t3__hs .t3__list.t3__list.t3__list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;column-gap:var(--cg,18px)}
-.t3 .t3__hs .t3__row.t3__row{padding:0;border:0}
-.t3 .t3__hs .t3__row .t3__who.t3__who{flex:0 0 100%;margin-left:0}
+.t3 .t3__hs{flex:none;margin-top:10px;padding:9px 14px 9px;border-radius:12px;background:var(--a-sky)}
+.t3 .t3__kind{font-size:14px;font-weight:700;line-height:1.45;letter-spacing:-.03em;color:#193f67}
+/* 세로선 둘은 목록의 ::before/::after 라서 늘 두 학생 사이 한가운데에 온다. 글자를 키운 휴대폰에서 셋이 한 줄에 안 들어가면 셋째가 다음 줄로 내려가고, 줄 끝의 선은 목록 밖 5~6px 에 그려져 clip-path(바깥 3px 까지만 보임)로 가려진다. 선의 왼쪽 여백 -12px 은 틈(11px)과 선(1px)을 지워 선만 홀로 다음 줄로 넘어가지 않게 하는 값이다 */
+.t3 .t3__hs .t3__list.t3__list.t3__list{display:flex;flex-wrap:wrap;justify-content:space-between;gap:7px 11px;margin-top:5px;clip-path:inset(-3px)}
+.t3 .t3__hs .t3__list.t3__list.t3__list::before,.t3 .t3__hs .t3__list.t3__list.t3__list::after{content:"";position:relative;left:6px;order:2;flex:none;align-self:stretch;width:1px;margin:3px 0 4px -12px;background:#b4d0f0}
+.t3 .t3__hs .t3__list.t3__list.t3__list::after{order:4}
+.t3 .t3__hs .t3__row.t3__row{order:6;flex:none;flex-flow:column;align-items:flex-start;padding:0;border:0}
+.t3 .t3__hs .t3__row.t3__row:nth-child(1){order:1}.t3 .t3__hs .t3__row.t3__row:nth-child(2){order:3}.t3 .t3__hs .t3__row.t3__row:nth-child(3){order:5}
+.t3 .t3__hs .t3__row .t3__who.t3__who{flex:none;margin-left:0}
 @media (min-width:1240px){
 .t3 .t3__board{container-type:inline-size}
 .t3 .t3__board>.t3__list{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(54px,1fr);column-gap:18px}
@@ -266,21 +279,23 @@
 .t3 .t3__hs{margin-left:-12px;margin-right:-12px;padding-left:12px;padding-right:12px}
 .t3 .t3__row .t3__who{flex:0 0 100%;margin-left:0;line-height:1.4}
 .t3 .t3--admissions .t3__note{padding-top:11px;line-height:1.48}}
-@media (min-width:1240px) and (max-height:790px){.t3 .t3__board>.t3__list{grid-auto-rows:minmax(50px,1fr)}.t3 .t3__row .t3__who{line-height:1.3}.t3 .t3__hs{margin-top:8px;padding:6px 12px 8px}.t3 .t3__kind{font-size:13px}.t3 .t3--admissions .t3__note{padding-top:8px}}
-@media (min-width:1240px) and (max-height:690px){.t3 .t3__hs{padding:5px 12px 6px}.t3 .t3__kind{line-height:1.35}.t3 .t3__hs .t3__row.t3__row{flex-wrap:wrap}.t3 .t3__hs .t3__row .t3__who.t3__who{flex:none}}
+@media (min-width:1240px) and (max-height:790px){.t3 .t3__board>.t3__list{grid-auto-rows:minmax(50px,1fr)}.t3 .t3__row .t3__who{line-height:1.3}.t3 .t3__hs{margin-top:8px;padding:7px 12px 7px}.t3 .t3__kind{font-size:13.5px}.t3 .t3__hs .t3__list.t3__list.t3__list{margin-top:4px}.t3 .t3--admissions .t3__note{padding-top:8px}}
+@media (min-width:1240px) and (max-height:690px){.t3 .t3__hs{padding:5px 12px 5px}.t3 .t3__kind{font-size:13px;line-height:1.35}}
 @media (min-width:1240px) and (max-height:620px){.t3 .t3__board>.t3__list{grid-auto-rows:minmax(42px,1fr)}.t3 .t3__uni{line-height:1.2}.t3 .t3__row .t3__who{font-size:12.5px;line-height:1.28}}
-@media (min-width:960px) and (max-width:1239px){.t3 .t3__row .t3__who{font-size:12.5px}.t3 .t3__hs{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:20px;margin:10px -10px 0;padding:9px 10px 10px}.t3 .t3__kind{width:4.3em;font-size:12.5px;line-height:1.35}.t3 .t3__hs .t3__list.t3__list.t3__list{grid-template-columns:minmax(0,1fr);row-gap:5px}.t3 .t3__hs .t3__row.t3__row{flex-wrap:wrap}.t3 .t3__hs .t3__row .t3__who.t3__who{flex:none;margin-left:auto}}
+@media (min-width:960px) and (max-width:1239px){.t3 .t3__row .t3__who{font-size:12.5px}.t3 .t3__hs{margin:10px -10px 0;padding:8px 10px 8px}.t3 .t3__kind{font-size:13px;line-height:1.4}.t3 .t3__hs .t3__list.t3__list.t3__list{display:block;margin-top:3px}.t3 .t3__hs .t3__list.t3__list.t3__list::before,.t3 .t3__hs .t3__list.t3__list.t3__list::after{content:none}.t3 .t3__hs .t3__row.t3__row{flex-flow:row wrap;align-items:baseline}.t3 .t3__hs .t3__row .t3__who.t3__who{margin-left:auto}}
 @media (min-width:960px) and (max-width:1239px) and (min-height:791px){.t3 .t3__board>.t3__list{grid-auto-rows:minmax(35px,1fr)}}
 @media (min-width:960px) and (max-width:1239px) and (max-height:790px){.t3 .t3__board>.t3__list{grid-auto-rows:minmax(29px,1fr)}.t3 .t3--admissions .t3__note{padding-top:8px}}
-@media (min-width:960px) and (max-width:1239px) and (max-height:620px){.t3 .t3__board>.t3__list{grid-auto-rows:minmax(26px,1fr)}}
-@media (min-width:960px) and (max-width:1239px) and (max-height:690px){.t3 .t3__hs{margin-top:8px;padding:5px 10px 6px}.t3 .t3__hs .t3__list.t3__list.t3__list{row-gap:0}}
-@media (min-width:641px) and (max-width:959px){.t3 .t3__hs{--cg:26px;margin:8px -12px 0;padding:7px 12px 9px}.t3 .t3__kind{line-height:1.35}.t3 .t3__hs .t3__row .t3__who.t3__who{flex:none;margin-left:auto}}
-@media (min-width:641px) and (max-width:959px) and (min-height:601px) and (max-height:1010px){.t3 .t3__in{padding-top:10px;padding-bottom:8px;gap:10px}.t3 .t3__row{padding:6px 0 7px}.t3 .t3__hs{margin-top:5px;padding:5px 12px 7px}.t3 .t3__top{padding-top:9px;padding-bottom:10px}.t3 :is(.t3--suneung,.t3--results) .t3__top{min-height:120px}.t3 .t3__end{padding-top:10px;padding-bottom:11px}.t3 .t3__bar{margin-bottom:10px}}
-@media (max-width:640px){.t3 .t3__board>.t3__list>.t3__row{column-gap:5px;padding:3px 0 5px}.t3 .t3--admissions .t3__top{padding-top:6px;padding-bottom:7px}.t3 .t3--admissions .t3__eyebrow{line-height:1.25}.t3 .t3--admissions .t3__title{line-height:1.24}.t3 .t3--admissions .t3__end{padding-top:7px;padding-bottom:8px}.t3 .t3--admissions .t3__fine{margin-top:5px;line-height:1.35}.t3 .t3__hs{--cg:10px;margin:7px -6px 0;padding:5px 6px 6px;border-radius:9px}.t3 .t3__kind{font-size:12.5px;line-height:1.4}.t3 .t3__hs .t3__list{font-size:min(4.15vw,17px)}.t3 .t3__hs .t3__row.t3__row{flex-wrap:wrap;column-gap:5px}.t3 .t3__hs .t3__row .t3__who.t3__who{flex:none}.t3 .t3--admissions .t3__note{padding-top:7px;line-height:1.38}}
-@media (max-width:640px) and (max-height:730px){.t3 .t3__board>.t3__list>.t3__row{padding:2px 0 4px}.t3 .t3__hs{margin-top:6px;padding:4px 6px 5px}.t3 .t3--admissions .t3__note{padding-top:6px}}
-@media (max-width:359px){.t3 .t3__hs .t3__list.t3__list.t3__list{grid-template-columns:minmax(0,1fr)}.t3 .t3__hs .t3__row .t3__who.t3__who{margin-left:auto}}
-@media (orientation:landscape) and (min-width:560px) and (max-width:959px) and (max-height:600px){.t3 .t3__hs{--cg:6px;margin:7px -6px 0;padding:6px 6px 8px;border-radius:9px}.t3 .t3__kind{font-size:12px}.t3 .t3__hs .t3__list.t3__list.t3__list{grid-template-columns:minmax(0,1fr)}.t3 .t3__hs .t3__row.t3__row{flex-wrap:wrap;padding:1px 0}.t3 .t3__hs .t3__row .t3__who.t3__who{flex:none;margin-left:auto}}
+@media (min-width:960px) and (max-width:1239px) and (max-height:690px){.t3 .t3__hs{margin-top:8px;padding:5px 10px 6px}.t3 .t3__hs .t3__list.t3__list.t3__list{margin-top:0}.t3 .t3__hs .t3__uni{line-height:1.24}}
+@media (min-width:960px) and (max-width:1239px) and (max-height:620px){.t3 .t3__board>.t3__list{grid-auto-rows:minmax(24px,1fr)}.t3 .t3__hs{margin-top:4px;padding:4px 10px 4px}.t3 .t3__kind{font-size:12.5px;line-height:1.3}.t3 .t3__hs .t3__uni{line-height:1.13}.t3 .t3__hs .t3__row .t3__who.t3__who{line-height:1.2}}
+@media (min-width:641px) and (max-width:959px){.t3 .t3__hs{margin:8px -12px 0;padding:7px 12px 7px}.t3 .t3__kind{line-height:1.35}.t3 .t3__hs .t3__list.t3__list.t3__list{margin-top:4px}.t3 .t3__hs .t3__list.t3__list.t3__list::before,.t3 .t3__hs .t3__list.t3__list.t3__list::after{margin-block:4px}.t3 .t3__hs .t3__row.t3__row{flex-flow:row;align-items:baseline}}
+@media (min-width:641px) and (max-width:959px) and (min-height:601px) and (max-height:1010px){.t3 .t3__in{padding-top:10px;padding-bottom:8px;gap:10px}.t3 .t3__row{padding:6px 0 7px}.t3 .t3__hs{margin-top:5px;padding:5px 12px 5px}.t3 .t3__top{padding-top:9px;padding-bottom:10px}.t3 :is(.t3--suneung,.t3--results) .t3__top{min-height:120px}.t3 .t3__end{padding-top:10px;padding-bottom:11px}.t3 .t3__bar{margin-bottom:10px}}
+@media (max-width:640px){.t3 .t3__board>.t3__list>.t3__row{column-gap:5px;padding:3px 0 5px}.t3 .t3--admissions .t3__top{padding-top:6px;padding-bottom:7px}.t3 .t3--admissions .t3__eyebrow{line-height:1.25}.t3 .t3--admissions .t3__title{line-height:1.24}.t3 .t3--admissions .t3__end{padding-top:7px;padding-bottom:8px}.t3 .t3--admissions .t3__fine{margin-top:5px;line-height:1.35}.t3 .t3__hs{margin:6px -6px 0;padding:4px 6px 4px;border-radius:9px}.t3 .t3__kind{font-size:12.5px;line-height:1.3}.t3 .t3__hs .t3__list.t3__list.t3__list{margin-top:2px;font-size:min(4.15vw,17px)}.t3 .t3__hs .t3__list.t3__list.t3__list::before,.t3 .t3__hs .t3__list.t3__list.t3__list::after{margin-block:2px 4px}.t3 .t3__hs .t3__uni{line-height:1.22}.t3 .t3__hs .t3__row .t3__who.t3__who{font-size:clamp(12.4px,3.5vw,13px);line-height:1.3}.t3 .t3--admissions .t3__note{padding-top:7px;line-height:1.38}}
+@media (max-width:640px) and (max-height:740px){.t3 .t3__board>.t3__list>.t3__row{padding:2px 0 3px}.t3 .t3--admissions .t3__uni{line-height:1.22}.t3 .t3--admissions .t3__row .t3__who.t3__who{line-height:1.28}.t3 .t3__hs{margin-top:4px;padding:3px 6px 2px}.t3 .t3__kind{line-height:1.25}.t3 .t3__hs .t3__list.t3__list.t3__list{margin-top:4px}.t3 :is(.t3--suneung,.t3--results) .t3__top{padding-top:5px;padding-bottom:6px}.t3 [data-has~=suneung][data-has~=results] :is(.t3__stats,.t3__podium){padding-top:6px}.t3 [data-has~=suneung][data-has~=results] .t3__stat{padding-top:4px}.t3 .t3--admissions .t3__note{padding-top:5px;line-height:1.33}.t3 .t3--admissions .t3__end{padding-top:6px;padding-bottom:7px}.t3 .t3--admissions .t3__fine{margin-top:4px;line-height:1.3}}
+@media (max-width:359px){.t3 .t3__hs .t3__list.t3__list.t3__list{display:block}.t3 .t3__hs .t3__list.t3__list.t3__list::before,.t3 .t3__hs .t3__list.t3__list.t3__list::after{content:none}.t3 .t3__hs .t3__row.t3__row{flex-flow:row wrap;align-items:baseline}.t3 .t3__hs .t3__row .t3__who.t3__who{margin-left:auto}}
+@media (orientation:landscape) and (min-width:560px) and (max-width:959px) and (max-height:600px){.t3 .t3__hs{margin:7px -6px 0;padding:6px 6px 8px;border-radius:9px}.t3 .t3__kind{font-size:12px}.t3 .t3__hs .t3__list.t3__list.t3__list{display:block}.t3 .t3__hs .t3__list.t3__list.t3__list::before,.t3 .t3__hs .t3__list.t3__list.t3__list::after{content:none}.t3 .t3__hs .t3__row.t3__row{flex-flow:row wrap;align-items:baseline}.t3 .t3__hs .t3__row .t3__who.t3__who{margin-left:auto}.t3 .t3__hs .t3__row.t3__row.t3__row{padding:1px 0}}
 /* 대학 명단의 맨 아랫줄은 하늘빛 칸이 경계이므로 밑줄을 지운다(두 줄로 나뉜 크기는 두 명, 한 줄씩인 크기는 한 명) */
 .t3 .t3__board>.t3__list>.t3__row:last-child{border-bottom-color:transparent}
 @media (min-width:360px) and (max-width:959px),(min-width:1240px){.t3 .t3__board>.t3__list>.t3__row:nth-last-child(2){border-bottom-color:transparent}}
 @media (orientation:landscape) and (min-width:560px) and (max-width:959px) and (max-height:600px){.t3 .t3__board>.t3__list>.t3__row:nth-last-child(2){border-bottom-color:var(--line)}}
+/* «다시 보기» 창의 제목 띠: 세 토막의 이음매를 2px 겹쳐 덮는다(화면을 80%로 줄이면 흰 점선이 비쳤다) */
+body .admissions-dialog :is(.admissions__eyebrow,h2){box-shadow:0 2px 0 var(--a-apricot)}
