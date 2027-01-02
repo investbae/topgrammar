@@ -37,6 +37,7 @@
   copy.removeAttribute('id');
   var heading = copy.querySelector('h2');
   heading.id = 'admissions-dialog-title'; heading.tabIndex = -1;
+  relabel(copy, 'admissions-dialog-hs');
   var close = document.createElement('button');
   close.type = 'button'; close.className = 'admissions-dialog__close';
   close.setAttribute('aria-label', '합격 소식 팝업 닫기'); close.textContent = '×';
@@ -60,6 +61,10 @@
     dialog.showModal(); heading.focus({preventScroll:true});
   }
   function hide() { if (dialog.open) dialog.close(); }
+  function relabel(root, id) {                       // 옮겨 담은 «고등학교 합격» 이름표와 목록이 저마다 제 짝을 가리키게 한다
+    var k = root.querySelector('.admissions__kind'); if (!k) return;
+    k.id = id; k.nextElementSibling.setAttribute('aria-labelledby', id);
+  }
   close.addEventListener('click', hide);
   footer.querySelector('[data-close]').addEventListener('click', hide);
   footer.querySelector('[data-hide]').addEventListener('click', function () { try { localStorage.setItem(key, today()); } catch (e) {} var s = window.__tgPopSet; if (s) s.list.forEach(function (p) { if (p.closed) p.closed('day'); }); else restToday(); hide(); });
@@ -110,8 +115,10 @@
     year.textContent = h.firstChild.textContent.trim() + ' ';
     h.id = 't3-admissions'; h.replaceChild(year, h.firstChild);
     each(h.querySelectorAll('br'), function (b) { h.removeChild(b); });
-    var list = as(q('list'), 't3__list');
-    each(list.children, function (li) {
+    relabel(c, 't3-hs');
+    var list = as(q('board'), 't3__board'); as(q('hs'), 't3__hs'); as(q('kind'), 't3__kind');
+    each(list.querySelectorAll('ul'), function (u) { u.className = 't3__list'; });
+    each(list.querySelectorAll('li'), function (li) {
       li.className = 't3__row'; as(li.querySelector('h3'), 't3__uni'); as(li.querySelector('.admissions__student'), 't3__who');
       var m = as(li.querySelector('.admissions__major'), 't3__major'); if (m && m.getAttribute('aria-hidden')) li.removeChild(m);
     });
